@@ -310,23 +310,26 @@ def _rewrite_mcids_to_artifacts(page_obj: pikepdf.Object, bad_mcids: set[int]) -
     return pikepdf.unparse_content_stream(out)
 
 
+def _strip_table_mcids(
+    obj: Dictionary, artifact_mcids: dict[tuple[int, int], set[int]]
+) -> None:
+    k_val = obj.get("/K")
+    if k_val is None:
+        return
+    k_list = list(k_val) if isinstance(k_val, Array) else [k_val]
+    kept = [
+        item for item in k_list if not _record_direct_mcid(obj, item, artifact_mcids)
+    ]
+    if len(kept) != len(k_list):
+        obj["/K"] = Array(kept)
+
+
 def _demote_table_grid_mcids(pdf: pikepdf.Pdf) -> None:
     """Convert Chromium collapsed table-border MCIDs on Table/TR into /Artifact."""
     artifact_mcids: dict[tuple[int, int], set[int]] = {}
     for obj in pdf.objects:
-        if not isinstance(obj, Dictionary) or obj.get("/S") not in TABLE_STRUCT_ONLY:
-            continue
-        k_val = obj.get("/K")
-        if k_val is None:
-            continue
-        k_list = list(k_val) if isinstance(k_val, Array) else [k_val]
-        kept = [
-            item
-            for item in k_list
-            if not _record_direct_mcid(obj, item, artifact_mcids)
-        ]
-        if len(kept) != len(k_list):
-            obj["/K"] = Array(kept)
+        if isinstance(obj, Dictionary) and obj.get("/S") in TABLE_STRUCT_ONLY:
+            _strip_table_mcids(obj, artifact_mcids)
     for page in pdf.pages:
         bad = artifact_mcids.get(page.obj.objgen)
         if bad:

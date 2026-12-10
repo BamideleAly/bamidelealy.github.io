@@ -257,6 +257,20 @@ def _monochrome_laser_jpeg(source: Image.Image) -> tuple[bytes, int, int]:
     return buffer.getvalue(), neutral_rgb.width, neutral_rgb.height
 
 
+def _visit_xobject(
+    xobj: pikepdf.Object, seen: set[tuple[int, int]], out: list[pikepdf.Object]
+) -> None:
+    objgen = xobj.objgen
+    if objgen != (0, 0) and objgen in seen:
+        return
+    seen.add(objgen)
+    subtype = xobj.get("/Subtype")
+    if subtype == Name("/Image") and "/SMask" not in xobj:
+        out.append(xobj)
+    elif subtype == Name("/Form"):
+        _collect_page_images(xobj, seen, out)
+
+
 def _collect_page_images(
     owner: pikepdf.Object, seen: set[tuple[int, int]], out: list[pikepdf.Object]
 ) -> None:
@@ -267,16 +281,7 @@ def _collect_page_images(
     if not isinstance(xobjs, Dictionary):
         return
     for key in list(xobjs.keys()):
-        xobj = xobjs[key]
-        objgen = xobj.objgen
-        if objgen != (0, 0) and objgen in seen:
-            continue
-        seen.add(objgen)
-        subtype = xobj.get("/Subtype")
-        if subtype == Name("/Image") and "/SMask" not in xobj:
-            out.append(xobj)
-        elif subtype == Name("/Form"):
-            _collect_page_images(xobj, seen, out)
+        _visit_xobject(xobjs[key], seen, out)
 
 
 def _optimize_pdf_images_for_laser(
