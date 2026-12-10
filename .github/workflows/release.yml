@@ -1,0 +1,100 @@
+# SPDX-FileCopyrightText: 2026 Bamidele Aly
+# SPDX-License-Identifier: MIT
+name: Release
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Build, verify reproducibility, and attest without publishing a GitHub release"
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - name: Verify version parity and tag alignment
+        run: |
+          python3 scripts/check_docs.py
+          version="$(tr -d '[:space:]' < VERSION)"
+          if [ "${GITHUB_REF_TYPE:-}" = "tag" ] && [ "$GITHUB_REF_NAME" != "v${version}" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match VERSION v${version}"
+            exit 1
+          fi
+          echo "RELEASE_VERSION=${version}" >> "$GITHUB_ENV"
+          echo "SOURCE_DATE_EPOCH=$(git log -1 --format=%ct)" >> "$GITHUB_ENV"
+      - name: Install checksummed ssg 0.0.77, run quality gate, and package release assets
+        env:
+          SSG_VERSION: "0.0.77"
+          SSG_SHA256: "4e2633b0eb55bdfeac9f585e1b1f32a8f5d4b12fcf6eaaa36593982db5a55452"
+        run: |
+          archive="ssg-v${SSG_VERSION}-x86_64-unknown-linux-musl.tar.gz"
+          curl -fsSLo "$archive" "https://github.com/sebastienrousseau/static-site-generator/releases/download/v${SSG_VERSION}/${archive}"
+          echo "${SSG_SHA256}  ${archive}" | sha256sum -c -
+          mkdir -p "$HOME/.local/bin" && tar -xzf "$archive" -C "$HOME/.local/bin" ssg && rm -f "$archive"
+          export PATH="$HOME/.local/bin:$PATH"
+          make build
+          make test
+          make quality
+          mkdir -p dist
+          python3 scripts/stage-site.py \
+            --out build/site \
+            --verify-idempotent \
+            --archive "dist/bamidelealy-site-v${RELEASE_VERSION}.tar.gz" \
+            --sbom "dist/bamidelealy-site-v${RELEASE_VERSION}.cdx.json"
+          (cd dist && sha256sum bamidelealy-site-v* > SHA256SUMS)
+      - name: Prove release archive and SBOM reproducibility
+        run: |
+          mkdir -p "$RUNNER_TEMP/rebuild"
+          python3 scripts/stage-site.py \
+            --out "$RUNNER_TEMP/site" \
+            --archive "$RUNNER_TEMP/rebuild/bamidelealy-site-v${RELEASE_VERSION}.tar.gz" \
+            --sbom "$RUNNER_TEMP/rebuild/bamidelealy-site-v${RELEASE_VERSION}.cdx.json"
+          (cd "$RUNNER_TEMP/rebuild" && sha256sum bamidelealy-site-v* > SHA256SUMS)
+          diff -u dist/SHA256SUMS "$RUNNER_TEMP/rebuild/SHA256SUMS"
+      - name: Attest build provenance
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: "dist/bamidelealy-site-v*.tar.gz"
+      - name: Attest CycloneDX SBOM
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: "dist/bamidelealy-site-v${{ env.RELEASE_VERSION }}.tar.gz"
+          sbom-path: "dist/bamidelealy-site-v${{ env.RELEASE_VERSION }}.cdx.json"
+      - name: Upload release candidate artifacts
+        if: github.ref_type != 'tag' || inputs.dry_run
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bamidelealy-site-release-candidate
+          path: dist/
+      - name: Publish GitHub Release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes="$RUNNER_TEMP/release-notes.md"
+          python3 scripts/release_notes.py --tag "$GITHUB_REF_NAME" --sums dist/SHA256SUMS --out "$notes"
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --title "$(python3 scripts/release_notes.py --tag "$GITHUB_REF_NAME" --title)" \
+            --notes-file "$notes"

@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Bamidele Aly
+# SPDX-License-Identifier: MIT
 set -euo pipefail
 
 if grep -q "REPLACE_WITH_BAMIDELE_ANALYTICS_KV_ID" analytics-wrangler.jsonc; then

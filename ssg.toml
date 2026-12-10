@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 Bamidele Aly
+# SPDX-License-Identifier: MIT
+# Site-level configuration for bamidelealy.com (Atlas theme, ssg 0.0.77).
+
+site_name = "Bamidele Aly"
+site_title = "Bamidele Aly | AI Governance, Product Control & History"
+site_description = "Bamidele Aly works on AI model risk governance, Product Control, finance transformation, West African economic history and creative studio practice."
+base_url = "https://bamidelealy.com"
+language = "en-GB"
+theme_color = "#145239"
+
+content_dir = "content"
+template_dir = "_layouts"
+output_dir = "public"
+no_taxonomy_pages = true
+
+[i18n]
+default_locale = "en"
+locales = ["en", "fr", "de"]
+url_prefix = "sub_path"
+
+[agents]
+agents_txt = true
+ai_plugin = false
+
+[agents.mcp]
+enabled = false
+
+[edge_headers]
+targets = ["cloudflare"]

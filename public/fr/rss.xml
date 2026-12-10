@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Bamidele Aly</title>
+    <link>https://bamidelealy.com/fr/</link>
+    <description>Notes de recherche et rapports par Bamidele Aly.</description>
+    <language>fr-FR</language>
+    <atom:link href="https://bamidelealy.com/fr/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Au-delà de l’IA générative en Afrique | Bamidele Aly</title>
+      <link>https://bamidelealy.com/fr/notes/afrique-ia-souverainete-numerique-transformation-economique/</link>
+      <guid isPermaLink="true">https://bamidelealy.com/fr/notes/afrique-ia-souverainete-numerique-transformation-economique/</guid>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Recherche comparative sur le Maroc, l’Égypte, le Kenya, le Nigeria et l’Afrique du Sud : protection des données, littératie IA et souveraineté numérique.</description>
+    </item>
+    <item>
+      <title>Gouverner la finance autonome (cadre RAAF) | Bamidele Aly</title>
+      <link>https://bamidelealy.com/fr/notes/gouverner-la-finance-autonome/</link>
+      <guid isPermaLink="true">https://bamidelealy.com/fr/notes/gouverner-la-finance-autonome/</guid>
+      <pubDate>Thu, 22 Oct 2026 00:00:00 +0000</pubDate>
+      <description>Étude comparant les approches BRI, Royaume-Uni, Singapour et UE et proposant le cadre RAAF pour encadrer les agents d’IA dans la gestion du collatéral ISDA/CSA.</description>
+    </item>
+    <item>
+      <title>Rapport Commercialising Quantum Global 2026 | Bamidele Aly</title>
+      <link>https://bamidelealy.com/fr/notes/commercialisation-quantique-global-2026/</link>
+      <guid isPermaLink="true">https://bamidelealy.com/fr/notes/commercialisation-quantique-global-2026/</guid>
+      <pubDate>Sun, 19 Jul 2026 00:00:00 +0000</pubDate>
+      <description>Rapport de terrain sur Commercialising Quantum Global 2026 : cryptographie post-quantique, convergence IA-quantique et feuilles de route pour la finance.</description>
+    </item>
+    <item>
+      <title>Quantum Global 2026 Jour 2 : Q-Day et finance | Bamidele Aly</title>
+      <link>https://bamidelealy.com/fr/notes/commercialisation-quantique-global-2026-jour-2/</link>
+      <guid isPermaLink="true">https://bamidelealy.com/fr/notes/commercialisation-quantique-global-2026-jour-2/</guid>
+      <pubDate>Sun, 19 Jul 2026 00:00:00 +0000</pubDate>
+      <description>Compte rendu du Jour 2 de Commercialising Quantum Global 2026 : régulation, préparation post-quantique chez HSBC, migration PQC, photonique et cas bancaires.</description>
+    </item>
+    <item>
+      <title>Quantum Global 2026 Jour 1 : plateformes &amp; IA | Bamidele Aly</title>
+      <link>https://bamidelealy.com/fr/notes/commercialisation-quantique-global-2026-jour-1/</link>
+      <guid isPermaLink="true">https://bamidelealy.com/fr/notes/commercialisation-quantique-global-2026-jour-1/</guid>
+      <pubDate>Sun, 19 Jul 2026 00:00:00 +0000</pubDate>
+      <description>Compte rendu du Jour 1 de Commercialising Quantum Global 2026 : stratégie britannique, plateformes matérielles, capteurs quantiques, normes et capital-risque.</description>
+    </item>
+    <item>
+      <title>Banque du Biafra et monnaie d’urgence 1967-70 | Bamidele Aly</title>
+      <link>https://bamidelealy.com/fr/notes/projet-banque-biafra/</link>
+      <guid isPermaLink="true">https://bamidelealy.com/fr/notes/projet-banque-biafra/</guid>
+      <pubDate>Sat, 16 May 2026 00:00:00 +0000</pubDate>
+      <description>Projet de recherche en histoire économique sur la Banque du Biafra et la Banque centrale du Nigeria : souveraineté monétaire et guerre des monnaies (1967-1970).</description>
+    </item>
+    <item>
+      <title>La gouvernance IA est la route, pas un frein | Bamidele Aly</title>
+      <link>https://bamidelealy.com/fr/notes/gouvernance-ia-comme-route/</link>
+      <guid isPermaLink="true">https://bamidelealy.com/fr/notes/gouvernance-ia-comme-route/</guid>
+      <pubDate>Sat, 16 May 2026 00:00:00 +0000</pubDate>
+      <description>Pourquoi les banques échouent en traitant la gouvernance de l’IA comme une friction, et comment des contrôles gradués permettent le passage à l’échelle.</description>
+    </item>
+    <item>
+      <title>Pourquoi huit agents IA plutôt qu’un chatbot | Bamidele Aly</title>
+      <link>https://bamidelealy.com/fr/notes/conception-ile-owo/</link>
+      <guid isPermaLink="true">https://bamidelealy.com/fr/notes/conception-ile-owo/</guid>
+      <pubDate>Sat, 16 May 2026 00:00:00 +0000</pubDate>
+      <description>Architecture d’Ile Owo expliquant pourquoi un chatbot unique échoue en doctrine comptable IFRS et comment huit agents contradictoires assurent la piste d’audit.</description>
+    </item>
+  </channel>
+</rss>

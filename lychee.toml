@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 Bamidele Aly
+# SPDX-License-Identifier: MIT
+max_concurrency = 8
+timeout = 20
+max_retries = 2
+accept = [200, 204, 206, 403, 429, 999]
+exclude = [
+  "^mailto:",
+  "^tel:",
+  "^https://www\\.linkedin\\.com/",
+  "^https://x\\.com/",
+  "^https://www\\.facebook\\.com/",
+  "^http://127\\.0\\.0\\.1",
+  "^http://localhost",
+  "^https://analytics\\.bamidelealy\\.com/?$",
+]
+exclude_path = [
+  "node_modules",
+  "build/repro-a",
+  "build/repro-b",
+]

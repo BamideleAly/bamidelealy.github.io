@@ -1,113 +1,52 @@
+<!-- SPDX-FileCopyrightText: 2026 Bamidele Aly -->
+<!-- SPDX-License-Identifier: MIT -->
+
 # Publishing System
 
-This site remains static, but v0.0.3 treats publishing as a controlled system
-rather than ad-hoc HTML editing.
+`bamidelealy.github.io` operates as a schema-validated multilingual static publishing system compiled by Rust `ssg 0.0.77` (`mise.toml`) with the `Atlas` theme (`_layouts/`) into `public/` and verified by `make check`.
 
 ## Content Types
 
 ### Standard Page
 
-Used for home, projects, historian, studio, contact, privacy, accessibility,
-and localized equivalents.
+Used for home, projects, historian, studio, contact, privacy, accessibility, and localized equivalents (`content/*.md`, `content/fr/*.md`, `content/de/*.md`).
 
-Required fields:
+Required properties:
 
-- `title`
-- `description`
-- `canonical`
-- `language`
-- `alternate_urls`
-- `nav_section`
-- `reader_content`
+- Valid TOML/YAML frontmatter conforming to `content/content.schema.toml` (`title` `30-60` chars, `description` `110-160` chars, `lang`, `permalink` `/x/`, `alternates`)
+- Reciprocal `en-GB`, `fr-FR`, `de-DE`, and `x-default` `hreflang` links and `og:url` matching `<link rel="canonical">`
+- Explicit `Content-Security-Policy` `<meta>` tag and SHA-384 Subresource Integrity on CSS/JS bundles
+- Single `<main id="main-content" class="reader-content">` and single `<h1>`
+- Shared `Atlas` header navigation, language switcher, and localized governance footer links synced from `brand.toml`
 
-### Note
+### Long-Form Note and Research Paper
 
-Used for long-form essays.
+Used for essays and research papers under `content/notes/`, `content/fr/notes/`, and `content/de/notizen/`.
 
-Required fields:
+Required properties:
 
-- all standard-page fields
-- `author`
-- `date_published`
-- `date_modified`
-- `reading_time`
-- `tags`
-- `summary`
-- `article_schema`
+- All standard-page properties plus `layout: article` (`<article role="article">`)
+- Author, publication/modification ISO dates, reading time, and `Article` + `BreadcrumbList` JSON-LD
+- Static `%PDF-2.0` (`PDF/A-4f`) asset under `assets/pdfs/`
+- Canonical `/x/` QR SVG under `assets/qr/`
+- `1200x630` JPEG social card under `assets/social/` with matching `og:image:width` and `og:image:height`
 
 ### Conference Report
 
-Used for report hubs and day/session pages.
+Used for report hubs and day/session reconstructions (`data/conference-reports/*.json` and `content/{notes,fr/notes,de/notizen}/commercialising-quantum-global-2026*.md`).
 
-Required fields:
+Required properties:
 
-- all note fields
-- `event_name`
-- `event_url`
-- `event_dates`
-- `event_location`
-- `source_documents`
-- `sessions`
-- `speakers`
-- `organisations`
-- `images`
-- `faqs`
-- `pdf_asset`
-- `qr_asset`
-- `social_image_1200x630`
+- All long-form note properties
+- Top-of-article report navigation and expandable programme map (`<details>`)
+- Responsive 3:2 photography sets (`2048x1365` master, `760x507` medium, `600x400` small) in JPEG and WebP at 300 DPI
+- At least three page-specific `<details>/<summary>` FAQs backed by `FAQPage` JSON-LD
 
-## Editorial Rules
+## Publishing Workflow
 
-- Put reader value before keyword density.
-- Keep panel and lecture names exactly as the source agenda records them.
-- Link source agendas directly when public URLs exist.
-- Use LinkedIn search links only when direct public profile URLs are ambiguous.
-- Every report page needs a top-of-page route to the report hub and day pages.
-- Every article needs a concise thesis before deep analysis.
-- Every FAQ must answer a real reader question specific to the page.
-
-## Image Rules
-
-- Keep master report images at `2048×1365`, 3:2.
-- Keep medium variants at `760×507`.
-- Keep small variants at `600×400`.
-- Use WebP and JPEG.
-- Embed 300 DPI metadata for print assets.
-- Add `<source media="print">` pointing to the master WebP.
-- Use SVG for icons and interface marks wherever possible.
-- Make FAQ and disclosure content meaningful when expanded because print export
-  opens all `<details>` answers.
-
-## Template Rules
-
-- One `<main>` per page.
-- One `<h1>` per page.
-- Standard pages use the shared header/footer pattern.
-- Article pages use `<article role="article">`.
-- Pages must include `reader-content`.
-- Pages with navigation must include the language selector.
-- Footer must include RSS, sitemap, `llms.txt`, accessibility/privacy, and maker credit where applicable.
-- Long-form article pages must expose the share/copy/PDF toolbar so readers
-  can share, print, or save the article as a PDF.
-- Printable pages must keep FAQ answers, figure captions, and source notes in
-  the document flow so tagged PDF export can include them.
-- New conference reports should start from
-  `tools/templates/conference-report.html` or
-  `tools/scaffold-conference-report.py` so agenda maps, FAQs, social previews,
-  reader-mode hooks, print support, and article metadata stay consistent.
-- Structured reports can also be drafted in
-  `content/conference-reports/*.json` and rendered with
-  `tools/build-conference-report.py`.
-- After publishing or changing an article, run `npm run assets:articles` while
-  the local server is running to refresh PDF, QR, and social-preview QA assets.
-- Run `npm run pdf:audit` for committed tagged-PDF structure checks.
-- Run `npm run pdf:a4f` before describing committed PDFs as PDF/A-4f.
-- Run `npm run pdf:ua2-a4f` only when a PDF remediation toolchain has produced
-  candidate PDF/UA-2 files.
-
-## Generation Roadmap
-
-The current v0.0.3 branch adds the gates and conventions needed to move to a
-generator safely. The next implementation step is to represent each page as
-front matter plus body content, then generate HTML, search, RSS, sitemap,
-`llms.txt`, and `ai.txt` from one source of truth.
+1. Author the English Markdown page under `content/` (`content/notes/<slug>.md`) ensuring frontmatter conforms to `content/content.schema.toml`.
+2. Add the matching French (`content/fr/notes/<slug>.md`) and German (`content/de/notizen/<slug>.md`) localized Markdown pages with reciprocal `alternates` paths.
+3. Add 300 DPI responsive photography variants (`< 256 KB` `-760.webp` web sources) and `1200x630` social preview cards under `assets/social/`.
+4. Run `make build` (`ssg 0.0.77` + `scripts/post_build.py`) to compile `public/`, update `sitemap.xml`, `rss.xml`, `fr/rss.xml`, `de/rss.xml`, `atom.xml`, `feed.json`, `search-index.json`, and `llms.txt`, and update `ai.txt` and `README.md` page counts if applicable.
+5. Start `make serve` and run `npm run assets:articles` to generate tagged `%PDF-2.0` (`PDF/A-4f`) downloads under `assets/pdfs/`, canonical `/x/` QR SVGs under `assets/qr/`, and `docs/SOCIAL_PREVIEW_QA.json`, followed by `make build` so `public/assets/` reflects the freshly generated assets.
+6. Run `make check` and `npm run pdf:a4f` before opening the `feat/v<next-version>` pull request.

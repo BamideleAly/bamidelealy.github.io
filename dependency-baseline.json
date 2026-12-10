@@ -1,0 +1,8 @@
+{
+  "npm": 0,
+  "pip": 2,
+  "inventory": {
+    "pikepdf": "PDF 2.0 XMP metadata, sRGB output intent, and PDF/A-4f remediation in tools/generate-article-assets.py",
+    "qrcode[pil]": "Canonical article QR SVG generation for print footers in tools/generate-article-assets.py"
+  }
+}

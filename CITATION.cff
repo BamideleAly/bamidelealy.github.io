@@ -1,0 +1,30 @@
+# SPDX-FileCopyrightText: 2026 Bamidele Aly
+# SPDX-License-Identifier: MIT
+cff-version: 1.2.0
+title: bamidelealy.github.io
+message: >-
+  If you cite essays, field reports, or software from this repository, please
+  use these metadata.
+type: software
+authors:
+  - given-names: Bamidele
+    family-names: Aly
+repository-code: https://github.com/BamideleAly/bamidelealy.github.io
+url: https://bamidelealy.com/
+abstract: >-
+  Multilingual static website and accessible PDF/A-4f long-form publishing
+  system for Bamidele Aly, covering AI model risk governance, Product Control,
+  finance transformation, West African economic history, and creative practice.
+keywords:
+  - accessibility
+  - ai-governance
+  - conference-report
+  - economic-history
+  - finance-transformation
+  - multilingual
+  - post-quantum-cryptography
+  - product-control
+  - static-site
+license: MIT
+version: 0.0.4
+date-released: "2026-12-10"

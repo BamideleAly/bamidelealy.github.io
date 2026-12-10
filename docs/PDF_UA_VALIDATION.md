@@ -1,68 +1,49 @@
+<!-- SPDX-FileCopyrightText: 2026 Bamidele Aly -->
+<!-- SPDX-License-Identifier: MIT -->
+
 # PDF/UA and PDF/A Validation
 
-The site generates browser-tagged article PDFs under `assets/pdfs/`. The local
-quality gate requires a structure tree, QR/source print information, and static
-PDF assets for every article.
+The site ships browser-tagged static article PDFs under `assets/pdfs/`. The quality gate (`make quality`) requires a PDF structure tree, QR/source print metadata, and `%PDF-2.0` containers for every long-form article across English, French, and German.
 
-## Important Standard Boundary
+## Standard Boundary
 
-Chrome exports tagged PDFs via Skia/PDF, then `tools/generate-article-assets.py`
-rewrites the committed article PDFs as `%PDF-2.0` containers with a structure
-tree, XMP metadata, an sRGB output intent, and PDF/A-4f identifier metadata.
-The committed PDFs pass strict `PDF/A-4f` validation in `veraPDF`.
+Headless Chrome exports tagged PDFs via Skia/PDF, and `tools/generate-article-assets.py` rewrites the committed article PDFs as `%PDF-2.0` containers with a structure tree, XMP metadata, an sRGB output intent, and `PDF/A-4f` identifier metadata. All 24 committed PDFs pass strict `PDF/A-4f` validation in `veraPDF`.
 
-Do not describe a generated PDF as `PDF/UA-2` compliant unless the strict
-combined validator command passes. Remaining `PDF/UA-2` failures are semantic
-tag-tree issues from browser PDF generation: unartifacted generated content,
-non-standard `Strong`/`Em` structure types, figure alternate text, and PDF 2.0
-namespace requirements.
+Do not describe a generated PDF as `PDF/UA-2` compliant unless the strict combined validator (`npm run pdf:ua2-a4f`) passes. Remaining `PDF/UA-2` failures are semantic tag-tree limitations from browser PDF generation: unartifacted generated content, non-standard `Strong`/`Em` structure types, figure alternate text placement, and PDF 2.0 namespace rules.
 
 ## Commands
 
-Fast structural tagged-PDF audit:
+Fast structural tagged-PDF audit (run automatically by `make quality` and `make check`):
 
 ```bash
 npm run pdf:audit
 ```
 
-Strict PDF/UA-1 and PDF/UA-2 audit with `verapdf`:
-
-```bash
-npm run pdf:ua
-```
-
-Strict PDF/A-4f target audit:
+Strict `PDF/A-4f` target audit with `verapdf`:
 
 ```bash
 npm run pdf:a4f
 ```
 
-Strict PDF/UA-2 + PDF/A-4f target audit:
+Strict `PDF/UA-1` and `PDF/UA-2` audit with `verapdf`:
+
+```bash
+npm run pdf:ua
+```
+
+Strict combined `PDF/UA-2` + `PDF/A-4f` target audit:
 
 ```bash
 npm run pdf:ua2-a4f
 ```
 
-The audit writes `docs/PDF_UA_AUDIT.json` with PDF version, structure-tree
-presence and metadata signals. Strict commands add veraPDF conformance results.
+The audit writes `docs/PDF_UA_AUDIT.json` with byte sizes, PDF header version, structure-tree presence, and XMP signals.
 
-## Remediation Path
+## Remediation Path for Full PDF/UA-2
 
-If strict PDF/UA-2 is required for publication, use a dedicated PDF remediation
-toolchain after browser export:
+If strict `PDF/UA-2` certification is required for an external submission, post-process the exported PDF with a dedicated remediation toolchain:
 
 - PAC for interactive PDF/UA inspection;
-- axesPDF for tagged-PDF remediation and verification;
+- axesPDF for tagged-PDF structure remediation;
 - Adobe Acrobat Preflight for PDF/UA and PDF/A profile checks;
-- veraPDF for machine-readable conformance reporting.
-
-Required checks:
-
-- PDF header and conformance metadata match the target profile.
-- Document catalog contains valid XMP metadata.
-- Reading order follows the article sequence.
-- Structure tree root has the correct document element and namespace.
-- Images have useful alternate text or are marked decorative.
-- Artifacts, headers, footers and generated page numbers are correctly tagged.
-- Links expose descriptive text and valid targets.
-- Output intent, colour profile and embedded-file requirements pass PDF/A-4f.
+- veraPDF (`npm run pdf:ua2-a4f`) for machine-readable conformance verification.

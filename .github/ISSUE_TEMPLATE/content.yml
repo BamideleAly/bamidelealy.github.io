@@ -1,0 +1,20 @@
+# SPDX-FileCopyrightText: 2026 Bamidele Aly
+# SPDX-License-Identifier: MIT
+name: Editorial or translation correction
+description: Suggest a factual correction, citation update, or EN/FR/DE translation improvement.
+labels: [documentation]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page URL or file path
+      description: Exact page path across English, French, or German.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Proposed correction and primary source
+      description: Quote the current text, the proposed correction, and the primary source verifying it.
+    validations:
+      required: true

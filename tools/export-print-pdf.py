@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Bamidele Aly
+# SPDX-License-Identifier: MIT
 """Export a page to PDF with headless Chrome for print-regression checks."""
 
 from __future__ import annotations
@@ -8,16 +10,16 @@ import shutil
 import subprocess
 from pathlib import Path
 
-
-CHROME_CANDIDATES = [
+CHROME_CANDIDATES = (
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
     "google-chrome",
     "chromium",
     "chromium-browser",
-]
+)
 
 
 def find_chrome() -> str:
+    """Locate an installed Chrome or Chromium executable."""
     for candidate in CHROME_CANDIDATES:
         path = Path(candidate)
         if path.exists():
@@ -28,11 +30,12 @@ def find_chrome() -> str:
     raise SystemExit("Chrome or Chromium is required for PDF export.")
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    """Render `url` to a tagged PDF at `output` and verify `/StructTreeRoot`."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("url")
     parser.add_argument("output")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     chrome = find_chrome()
     subprocess.run(
         [
@@ -51,9 +54,10 @@ def main() -> int:
     )
     output = Path(args.output)
     if not output.exists() or output.stat().st_size < 10_000:
-        raise SystemExit(f"PDF export failed or produced a suspiciously small file: {output}")
-    pdf_bytes = output.read_bytes()
-    if b"/StructTreeRoot" not in pdf_bytes:
+        raise SystemExit(
+            f"PDF export failed or produced a suspiciously small file: {output}"
+        )
+    if b"/StructTreeRoot" not in output.read_bytes():
         raise SystemExit(
             "PDF was exported, but Chrome did not include a structure tree. "
             "Tagged PDF output is required for a PDF/UA remediation workflow."

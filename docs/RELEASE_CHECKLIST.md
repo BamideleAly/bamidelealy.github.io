@@ -1,91 +1,58 @@
+<!-- SPDX-FileCopyrightText: 2026 Bamidele Aly -->
+<!-- SPDX-License-Identifier: MIT -->
+
 # Release Checklist
 
-Use this checklist for every production release and every new long-form report.
+Run this checklist before opening or tagging every `0.0.x` release on `bamidelealy.github.io`.
 
-## 1. Content Completeness
+## 1. Hygiene and Version Parity
 
-- Confirm every indexable page has one clear editorial purpose.
-- Confirm every page has exactly one `<h1>`.
-- Confirm page title, meta description, canonical URL, and localized alternates.
-- Confirm all facts, names, roles, dates, organisations, and source links.
-- Confirm all external links use the right `rel` attributes.
-- Confirm conference reports include overview, day/session reconstruction, images, FAQs, source links, and navigation back to the report hub.
+- Confirm zero open GitHub issues (`gh issue list -R BamideleAly/bamidelealy.github.io --state open`) and clean `npm audit` / `pip-audit`.
+- Confirm work sits on `feat/v<next-version>`, advancing strictly by `0.0.1`.
+- Confirm `VERSION`, `package.json`, `package-lock.json`, `CITATION.cff`, and the top `## [<version>]` section in `CHANGELOG.md` match.
 
-## 2. SEO And AI Discovery
+## 2. SSG Build, SEO, and Internationalisation
 
-- Update `sitemap.xml`.
-- Update localized search indexes.
-- Update RSS feeds when long-form content changes.
-- Update `llms.txt` and `ai.txt` when the public structure changes.
-- Confirm JSON-LD is valid and page-specific.
-- Confirm report pages include extractable summaries and source sections for AI answer engines.
+- Confirm `mise.toml` pins the expected `cargo:ssg` release (`0.0.77`) and `python3 scripts/brand_sync.py --check` exits `0`.
+- Confirm every indexable page in `public/` uses a canonical `/x/` directory URL, one `<main id="main-content" class="reader-content">`, one `<h1>`, unique title (`30-60` chars), unique description (`110-160` chars), `1200x630` social card, and Content-Security-Policy + SHA-384 SRI hashes (`python3 scripts/check_seo.py public`).
+- Confirm EN (`en-GB`), FR (`fr-FR`), DE (`de-DE`), and `x-default` `hreflang` links are reciprocal across all 48 indexable pages.
+- Confirm `404.html`, `fr/404.html`, `de/404.html`, and thank-you pages carry `noindex, follow` and are absent from `sitemap.xml`, feeds, and `search-index.json`.
+- Confirm `ssg audit -f ssg.toml -o public --severity warn --fail-on warn --skip-network` passes all 15 pillars with `0` errors and `0` warnings.
+- Confirm `_redirects`, `search-index.json`, `rss.xml`, `fr/rss.xml`, `de/rss.xml`, `atom.xml`, `feed.json`, `sitemap.xml`, `llms.txt`, `ai.txt`, `.well-known/security.txt`, and `security.txt` are current in `public/`.
 
-## 3. Accessibility
+## 3. Single Gate and Reproducibility
 
-- Run `python3 tools/quality-check.py`.
-- Run Pa11y WCAG2AAA on representative English, French, and German pages.
-- Manually test keyboard navigation for header, menu, language selector, search, FAQ rows, share controls, and contact form.
-- Test 200% and 400% zoom.
-- Test visible focus and focus-not-obscured behaviour.
-- Run WAVE manually before release.
-- Test VoiceOver or another screen reader for new templates.
-
-## 4. Performance
-
-- Run Lighthouse against the production-like local server.
-- Keep Lighthouse accessibility, best practices, and SEO at 100.
-- Keep report performance in the green band and core pages at 98+.
-- Check image waste and LCP element.
-- Confirm only the true LCP image is preloaded.
-- Confirm CSS/JS remain minified and syntax-valid.
-
-## 5. Reader Mode
-
-- Open key articles in Safari Reader Mode.
-- Open key articles in Chrome Reading Mode.
-- Confirm title, summary, author/date metadata, headings, paragraphs, figures, and captions are preserved.
-- Confirm navigation, footer chrome, search overlays, and share controls are not required to understand the article.
-
-## 6. Print
-
-- Run PDF export with `npm run print:report`.
-- Run `npm run assets:articles` after article changes.
-- Confirm article pages show the PDF icon beside share controls and that it
-  links to the static article PDF.
-- Confirm FAQ/disclosure answers are visible in print preview and exported PDF.
-- Confirm header navigation, search, language selector, share controls, and CTAs are hidden.
-- Confirm A4 pagination, no clipped text, readable type, and preserved figure captions.
-- Confirm report images carry 300 DPI metadata.
-- Confirm exported and static article PDFs contain a structure tree.
-- Run `npm run pdf:audit`.
-- Run `npm run pdf:a4f` before describing any PDF as PDF/A-4f.
-- Run `npm run pdf:ua2-a4f` before describing any PDF as PDF/UA-2.
-
-## 7. Internationalisation
-
-- Confirm EN/FR/DE pages have reciprocal `hreflang`.
-- Confirm localized nav labels, footer labels, search labels, and form labels.
-- Confirm translated slugs match `sitemap.xml` and search indexes.
-- Confirm localized trust pages exist and are linked.
-
-## 8. Release Commands
+Run the full deterministic verification suite:
 
 ```bash
-npm test
-npm run quality
-python3 tools/site-inventory.py > /tmp/site-inventory.json
-python3 tools/serve-with-headers.py --port 8081
+make check
+```
+
+Confirm:
+
+- `docs: consistent` (`README.md` matches `README-TEMPLATE.md`, zero em dashes, SHA-pinned Actions)
+- `brand_sync: templates match brand.toml`
+- `complexity: every function within {'cyclomatic': 10, 'cognitive': 15, 'halstead': 30.0, 'lines': 60}`
+- `dependencies: within baseline (npm=0, pip=2)`
+- `ssg audit` (15/15 pillars `OK`) and `check_seo: audited 54 HTML pages in public (0 error(s))`
+- Unit tests and fuzz seed corpus replay pass
+- `build/site` stages cleanly and `reproducible: both release archives byte-identical`
+- `Static quality checks passed.` and `Audited 24 PDFs`
+
+## 4. Browser, Accessibility, and PDF/A-4f Checks
+
+With `make serve` running on `http://127.0.0.1:8081`:
+
+```bash
 npm run pa11y:report
 npm run pa11y:trust
 npm run lighthouse:report
 npm run print:report
+npm run pdf:a4f
 ```
 
-## 9. Evidence To Keep
+## 5. Tagging and Post-Publish Audit (Maintainer Only)
 
-- Lighthouse JSON.
-- Pa11y output.
-- PDF export.
-- Site inventory JSON.
-- Screenshot of changed page templates.
-- WAVE manual audit notes.
+- Tag format: `v<VERSION>` with signed annotated message `bamidelealy.github.io v<VERSION>`.
+- GitHub Release title: `bamidelealy.github.io <VERSION>` (no leading `v`).
+- After release publication, inspect `gh release view v<VERSION> --json name,body` and verify live checks in [`docs/WEBSITE-RUNBOOK.md`](WEBSITE-RUNBOOK.md).

@@ -1,0 +1,43 @@
+// SPDX-FileCopyrightText: 2026 Bamidele Aly
+// SPDX-License-Identifier: MIT
+// Serves the compiled public site (public/) from Cloudflare Workers static
+// assets in Team Bamidele Account. The top level deploys bamidelealy-preview
+// to workers.dev; env.production binds bamidelealy.com/*.
+{
+  "name": "bamidelealy-preview",
+  "account_id": "85025fbd5f99d3e8b5a876155f6d35e7",
+  "compatibility_date": "2026-11-30",
+  "main": "workers/notFound.js",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/404",
+      "/404/",
+      "/404.html",
+      "/fr/404",
+      "/fr/404/",
+      "/fr/404.html",
+      "/de/404",
+      "/de/404/",
+      "/de/404.html"
+    ],
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "send_metrics": false,
+  "workers_dev": true,
+  "preview_urls": false,
+  "env": {
+    "production": {
+      "name": "bamidelealy",
+      "workers_dev": false,
+      "routes": [
+        {
+          "pattern": "bamidelealy.com/*",
+          "zone_name": "bamidelealy.com"
+        }
+      ]
+    }
+  }
+}

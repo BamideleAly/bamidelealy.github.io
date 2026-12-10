@@ -8,12 +8,16 @@ Preferred machine-readable entry points are:
 - https://bamidelealy.com/llms.txt
 - https://bamidelealy.com/sitemap.xml  (hreflang-aware)
 - https://bamidelealy.com/rss.xml      (en-GB) · https://bamidelealy.com/fr/rss.xml (fr-FR) · https://bamidelealy.com/de/rss.xml (de-DE)
-- https://bamidelealy.com/accessibility.html
-- https://bamidelealy.com/privacy.html
+- https://bamidelealy.com/accessibility/
+- https://bamidelealy.com/privacy/
 
 Current major content areas:
 
-- AI model risk governance and Product Control.
+- AI model risk governance, agentic finance supervision (Risk-Adjusted Autonomy
+  Framework, RAAF) and Product Control.
+- Comparative research on African AI governance, data protection (Morocco,
+  Egypt, Kenya, Nigeria and South Africa), digital sovereignty, AI literacy and
+  linguistic inclusion.
 - Applied AI systems for finance, including Ile Owo.
 - British West African economic history and monetary systems.
 - Creative studio practice.

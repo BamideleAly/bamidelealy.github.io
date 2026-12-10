@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="{{language}}" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+    <title>{{title}}</title>
+
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self';
+               base-uri 'self';
+               object-src 'none';
+               script-src 'self';
+               style-src 'self';
+               img-src 'self' data:;
+               font-src 'self';
+               connect-src 'self' https://formspree.io https://analytics.bamidelealy.com;
+               manifest-src 'self';
+               form-action 'self' {{form_origin}}"
+    />
+
+    {{!primary}}
+    {{!opengraph}}
+    {{!twitter}}
+    {{!apple}}
+    {{!microsoft}}
+
+    <meta property="og:site_name" content="{{name}}" />
+    <meta property="og:image" content="{{site_url}}assets/social/{{og_image}}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:alt" content="{{og_image_alt}}" />
+    <meta name="twitter:image" content="{{site_url}}assets/social/{{og_image}}" />
+    <meta name="twitter:image:alt" content="{{og_image_alt}}" />
+
+    <link rel="canonical" href="{{permalink}}" />
+
+    <link rel="alternate" type="application/rss+xml" title="{{name}} — RSS" href="{{locale_path}}rss.xml" />
+    <link rel="alternate" type="application/atom+xml" title="{{name}} — Atom" href="{{site_path}}atom.xml" />
+    <link rel="alternate" type="application/feed+json" title="{{name}} — JSON Feed" href="{{site_path}}feed.json" />
+    <link rel="manifest" href="{{site_path}}manifest.json" />
+    <link rel="icon" href="{{site_path}}favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="{{site_path}}favicon.svg" />
+    <link rel="apple-touch-icon" href="{{site_path}}assets/icons/apple-touch-icon.png" />
+
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fcfcfb" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0e0c" media="(prefers-color-scheme: dark)" />
+    <meta name="view-transition" content="same-origin" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "{{site_url}}#website",
+            "url": "{{site_url}}",
+            "name": "{{name}}",
+            "description": "{{description}}",
+            "inLanguage": "{{language}}"
+          },
+          {
+            "@type": "Person",
+            "@id": "{{site_url}}#person",
+            "name": "Bamidele Aly",
+            "gender": "Female",
+            "jobTitle": "Automation and Innovation SME, Product Control",
+            "url": "{{site_url}}",
+            "image": "{{site_url}}assets/bamidele-aly-studio.webp",
+            "sameAs": [
+              "https://www.linkedin.com/in/bamidelealy/"
+            ],
+            "knowsAbout": [
+              "AI Model Risk Governance",
+              "Product Control",
+              "Finance Transformation",
+              "Credit Risk",
+              "West African Economic History"
+            ]
+          },
+          {{#if is_article}}
+          {
+            "@type": "Article",
+            "@id": "{{permalink}}#article",
+            "headline": "{{headline}}",
+            "description": "{{description}}",
+            "datePublished": "{{date}}",
+            "dateModified": "{{date}}",
+            "url": "{{permalink}}",
+            "inLanguage": "{{language}}",
+            "author": { "@id": "{{site_url}}#person" },
+            "publisher": { "@id": "{{site_url}}#person" },
+            "image": "{{site_url}}assets/social/{{og_image}}",
+            "mainEntityOfPage": { "@id": "{{permalink}}#webpage" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "{{permalink}}#breadcrumb",
+            "itemListElement": [
+              { "@type": "ListItem", "position": 1, "name": "{{label_home}}", "item": "{{site_url}}{{locale_root}}" },
+              { "@type": "ListItem", "position": 2, "name": "{{label_notes}}", "item": "{{site_url}}{{locale_root}}{{slug_notes}}" },
+              { "@type": "ListItem", "position": 3, "name": "{{headline}}", "item": "{{permalink}}" }
+            ]
+          },
+          {{/if}}
+          {
+            "@type": "WebPage",
+            "@id": "{{permalink}}#webpage",
+            "url": "{{permalink}}",
+            "name": "{{title}}",
+            "description": "{{description}}",
+            "inLanguage": "{{language}}",
+            "isPartOf": { "@id": "{{site_url}}#website" },
+            "about": { "@id": "{{site_url}}#person" },
+            "datePublished": "{{date}}"
+          }
+        ]
+      }
+    </script>
+
+    <link rel="stylesheet" href="{{site_path}}skeletonic.min.css" />
+    <link rel="stylesheet" href="{{site_path}}styles.css" />
+    <script src="{{site_path}}theme-init.js"></script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">{{label_skip}}</a>
+
+    {{> header}}
+
+    <main id="main" class="reader-content">
+      {{#block "main"}}{{/block}}
+    </main>
+
+    {{> footer}}
+
+    <script src="{{site_path}}main.js" defer></script>
+  </body>
+</html>

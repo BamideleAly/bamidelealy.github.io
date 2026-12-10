@@ -1,0 +1,28 @@
+# SPDX-FileCopyrightText: 2026 Bamidele Aly
+# SPDX-License-Identifier: MIT
+name: Site or tooling defect
+description: Report a broken page, accessibility regression, PDF export error, or quality-gate failure.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The page URL or command you ran, what you expected, and what actually happened.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence or command output
+      description: Browser/device details, HTTP response, or terminal output from `make check`.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: locale
+    attributes:
+      label: Affected locale or path
+      description: For example `/notes/commercialising-quantum-global-2026.html`, `/fr/`, or `tools/quality-check.py`.
+    validations:
+      required: true

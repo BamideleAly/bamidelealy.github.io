@@ -1,0 +1,25 @@
+# Bamidele Aly
+
+> Automation and Innovation SME in Product Control at HSBC, working on AI model risk governance, applied financial AI, West African economic history and creative studio practice.
+
+## Canonical English Pages & Research Notes
+- [Bamidele Aly | AI Governance, Product Control & History](https://bamidelealy.com/): Bamidele Aly leads AI model risk governance and Product Control innovation at HSBC, building applied AI for finance and researching African monetary history.
+- [Accessibility Statement & WCAG 2.2 AAA | Bamidele Aly](https://bamidelealy.com/accessibility/): Accessibility statement for bamidelealy.com covering WCAG 2.2 AAA contrast commitments, semantic HTML landmarks, PDF/A-4f tagging, testing gates and feedback.
+- [Contact for Speaking, Advisory & Research | Bamidele Aly](https://bamidelealy.com/contact/): Contact Bamidele Aly for keynote speaking, panel discussions, AI model risk governance advisory conversations and West African economic history collaboration.
+- [West African Economic & Monetary Historian | Bamidele Aly](https://bamidelealy.com/historian/): Research by Bamidele Aly on British West African monetary systems, colonial financial infrastructure, central banking, the Bank of Biafra and diaspora networks.
+- [Research Notes & Field Reports on Finance AI | Bamidele Aly](https://bamidelealy.com/notes/): Long-form research papers, field reports and essays by Bamidele Aly on agentic finance governance, African digital sovereignty, quantum readiness and history.
+- [Beyond Generative AI & Digital Sovereignty | Bamidele Aly](https://bamidelealy.com/notes/africa-ai-digital-sovereignty-economic-transformation/): Comparative research examining how Morocco, Egypt, Kenya, Nigeria and South Africa build data protection, AI literacy, linguistic inclusion and digital agency.
+- [AI Governance Is the Road, Not the Speed Bump | Bamidele Aly](https://bamidelealy.com/notes/ai-governance-as-road/): Why regulated financial institutions stall when treating AI governance as friction, and how risk-tiered controls enable safe production deployment at scale.
+- [Bank of Biafra & Emergency Money (1967-1970) | Bamidele Aly](https://bamidelealy.com/notes/bank-of-biafra-project/): Economic history research on the Bank of Biafra and the Central Bank of Nigeria examining monetary sovereignty and wartime currency competition (1967-1970).
+- [Quantum Global 2026 Day 1: Platforms & AI | Bamidele Aly](https://bamidelealy.com/notes/commercialising-quantum-global-2026-day-1/): Day 1 proceedings from Commercialising Quantum Global 2026 covering UK quantum strategy, hardware platforms, qubit modalities, sensing, standards and capital.
+- [Quantum Global 2026 Day 2: Q-Day & Finance | Bamidele Aly](https://bamidelealy.com/notes/commercialising-quantum-global-2026-day-2/): Day 2 proceedings from Commercialising Quantum Global 2026 covering regulation, HSBC post-quantum readiness, PQC migration, photonics and banking use cases.
+- [Commercialising Quantum Global 2026 Report | Bamidele Aly](https://bamidelealy.com/notes/commercialising-quantum-global-2026/): Field report from Commercialising Quantum Global 2026 on post-quantum cryptography, AI-quantum compute convergence and operating models for financial controls.
+- [Governing Autonomous Finance (RAAF Paper) | Bamidele Aly](https://bamidelealy.com/notes/governing-autonomous-finance/): Research paper comparing BIS, UK, Singapore and EU rules and proposing the Risk-Adjusted Autonomy Framework (RAAF) for ISDA/CSA agentic collateral workflows.
+- [Why Eight AI Agents Beat One IFRS Chatbot | Bamidele Aly](https://bamidelealy.com/notes/ile-owo-design/): Design rationale for Ile Owo showing why a single chatbot fails accounting policy review and how eight specialised adversarial agents create an auditable trail.
+- [Privacy Notice & Zero-Cookie Analytics | Bamidele Aly](https://bamidelealy.com/privacy/): Privacy notice for bamidelealy.com explaining zero-cookie first-party aggregate telemetry, local theme storage, Formspree enquiry handling and server logs.
+- [Applied AI Projects for Finance & Risk | Bamidele Aly](https://bamidelealy.com/projects/): Explore Bamidele Aly’s applied AI projects: Ile Owo, an eight-agent IFRS and IAS accounting policy system, and geospatial credit and collateral risk analysis.
+- [Studio Practice: Watercolour & Printmaking | Bamidele Aly](https://bamidelealy.com/studio/): Bamidele Aly’s visual studio practice across watercolour, Chinese painting, acrylics, gouache and printmaking alongside technical AI and historical research.
+
+## Multilingual Editions
+- [Français](https://bamidelealy.com/fr/): Édition française complète (16 pages et articles).
+- [Deutsch](https://bamidelealy.com/de/): Vollständige deutsche Ausgabe (16 Seiten und Artikel).
