@@ -29,6 +29,13 @@ INLINE_TAGS = {
     "/Reference",
 }
 GROUPING_NO_INLINE = {"/Document", "/Sect", "/Aside", "/Div", "/Part", "/Art"}
+TABLE_STRUCT_ONLY = {
+    Name("/Table"),
+    Name("/TR"),
+    Name("/THead"),
+    Name("/TBody"),
+    Name("/TFoot"),
+}
 STATE_BOUNDARY_OPS = {"q", "Q", "BT", "ET"}
 DRAW_OPS = {
     "m",
@@ -274,9 +281,64 @@ def _walk_struct(
             _walk_struct(pdf, child, ns2, title, eff_group, visited)
 
 
+def _record_direct_mcid(
+    owner: Dictionary,
+    item: object,
+    artifact_mcids: dict[tuple[int, int], set[int]],
+) -> bool:
+    if isinstance(item, int) and "/Pg" in owner:
+        artifact_mcids.setdefault(owner["/Pg"].objgen, set()).add(int(item))
+        return True
+    if (
+        isinstance(item, Dictionary)
+        and item.get("/Type") == Name("/MCR")
+        and "/Pg" in item
+    ):
+        artifact_mcids.setdefault(item["/Pg"].objgen, set()).add(int(item["/MCID"]))
+        return True
+    return False
+
+
+def _rewrite_mcids_to_artifacts(page_obj: pikepdf.Object, bad_mcids: set[int]) -> bytes:
+    out: list[tuple[list[object], Operator]] = []
+    for operands, op in pikepdf.parse_content_stream(page_obj):
+        props = operands[1] if str(op) == "BDC" and len(operands) == 2 else None
+        if isinstance(props, Dictionary) and props.get("/MCID") in bad_mcids:
+            out.append(([Name("/Artifact")], Operator("BMC")))
+        else:
+            out.append((list(operands), op))
+    return pikepdf.unparse_content_stream(out)
+
+
+def _demote_table_grid_mcids(pdf: pikepdf.Pdf) -> None:
+    """Convert Chromium collapsed table-border MCIDs on Table/TR into /Artifact."""
+    artifact_mcids: dict[tuple[int, int], set[int]] = {}
+    for obj in pdf.objects:
+        if not isinstance(obj, Dictionary) or obj.get("/S") not in TABLE_STRUCT_ONLY:
+            continue
+        k_val = obj.get("/K")
+        if k_val is None:
+            continue
+        k_list = list(k_val) if isinstance(k_val, Array) else [k_val]
+        kept = [
+            item
+            for item in k_list
+            if not _record_direct_mcid(obj, item, artifact_mcids)
+        ]
+        if len(kept) != len(k_list):
+            obj["/K"] = Array(kept)
+    for page in pdf.pages:
+        bad = artifact_mcids.get(page.obj.objgen)
+        if bad:
+            page.obj.Contents = pdf.make_stream(
+                _rewrite_mcids_to_artifacts(page.obj, bad)
+            )
+
+
 def remediate_pdf_ua2(pdf: pikepdf.Pdf, title: str) -> None:
     """Remediate an open pikepdf.Pdf to ISO 14289-2:2024 (PDF/UA-2) compliance."""
     wrap_untagged_as_artifacts(pdf)
+    _demote_table_grid_mcids(pdf)
     root = pdf.Root
     if "/StructTreeRoot" not in root:
         return

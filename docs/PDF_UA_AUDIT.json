@@ -7,7 +7,7 @@
   "pdfs": [
     {
       "file": "assets/pdfs/de-notizen-afrika-ki-digitale-souveraenitaet-wirtschaftliche-transformation.pdf",
-      "bytes": 1887020,
+      "bytes": 1176573,
       "pdf_header": "%PDF-2.0",
       "is_pdf_2": true,
       "has_structure_tree": true,
@@ -27,7 +27,7 @@
     },
     {
       "file": "assets/pdfs/de-notizen-autonome-finanzsysteme-regulieren.pdf",
-      "bytes": 2386938,
+      "bytes": 1731475,
       "pdf_header": "%PDF-2.0",
       "is_pdf_2": true,
       "has_structure_tree": true,
@@ -47,7 +47,7 @@
     },
     {
       "file": "assets/pdfs/de-notizen-commercialising-quantum-global-2026-tag-1.pdf",
-      "bytes": 2002462,
+      "bytes": 1031494,
       "pdf_header": "%PDF-2.0",
       "is_pdf_2": true,
       "has_structure_tree": true,
@@ -67,7 +67,7 @@
     },
     {
       "file": "assets/pdfs/de-notizen-commercialising-quantum-global-2026-tag-2.pdf",
-      "bytes": 1799729,
+      "bytes": 854008,
       "pdf_header": "%PDF-2.0",
       "is_pdf_2": true,
       "has_structure_tree": true,
@@ -87,7 +87,7 @@
     },
     {
       "file": "assets/pdfs/de-notizen-commercialising-quantum-global-2026.pdf",
-      "bytes": 3443440,
+      "bytes": 1505281,
       "pdf_header": "%PDF-2.0",
       "is_pdf_2": true,
       "has_structure_tree": true,
@@ -107,7 +107,7 @@
     },
     {
       "file": "assets/pdfs/de-notizen-ile-owo-konzept.pdf",
-      "bytes": 209197,
+      "bytes": 192939,
       "pdf_header": "%PDF-2.0",
       "is_pdf_2": true,
       "has_structure_tree": true,
@@ -127,7 +127,7 @@
     },
     {
       "file": "assets/pdfs/de-notizen-ki-governance-als-strasse.pdf",
-      "bytes": 211584,
+      "bytes": 197880,
       "pdf_header": "%PDF-2.0",
       "is_pdf_2": true,
       "has_structure_tree": true,
@@ -147,7 +147,7 @@
     },
     {
       "file": "assets/pdfs/de-notizen-projekt-bank-von-biafra.pdf",
-      "bytes": 188437,
+      "bytes": 172827,
       "pdf_header": "%PDF-2.0",
       "is_pdf_2": true,
       "has_structure_tree": true,
@@ -167,7 +167,7 @@
     },
     {
       "file": "assets/pdfs/fr-notes-afrique-ia-souverainete-numerique-transformation-economique.pdf",
-      "bytes": 1873644,
+      "bytes": 1161252,
       "pdf_header": "%PDF-2.0",
       "is_pdf_2": true,
       "has_structure_tree": true,
@@ -187,7 +187,7 @@
     },
     {
       "file": "assets/pdfs/fr-notes-commercialisation-quantique-global-2026-jour-1.pdf",
-      "bytes": 1999256,
+      "bytes": 1017343,
       "pdf_header": "%PDF-2.0",
       "is_pdf_2": true,
       "has_structure_tree": true,
@@ -207,7 +207,7 @@
     },
     {
       "file": "assets/pdfs/fr-notes-commercialisation-quantique-global-2026-jour-2.pdf",
-      "bytes": 1794622,
+      "bytes": 838081,
       "pdf_header": "%PDF-2.0",
       "is_pdf_2": true,
       "has_structure_tree": true,
@@ -227,7 +227,7 @@
     },
     {
       "file": "assets/pdfs/fr-notes-commercialisation-quantique-global-2026.pdf",
-      "bytes": 3424901,
+      "bytes": 1486942,
       "pdf_header": "%PDF-2.0",
       "is_pdf_2": true,
       "has_structure_tree": true,
@@ -247,7 +247,7 @@
     },
     {
       "file": "assets/pdfs/fr-notes-conception-ile-owo.pdf",
-      "bytes": 202646,
+      "bytes": 183363,
       "pdf_header": "%PDF-2.0",
       "is_pdf_2": true,
       "has_structure_tree": true,
@@ -267,7 +267,7 @@
     },
     {
       "file": "assets/pdfs/fr-notes-gouvernance-ia-comme-route.pdf",
-      "bytes": 205226,
+      "bytes": 184450,
       "pdf_header": "%PDF-2.0",
       "is_pdf_2": true,
       "has_structure_tree": true,
@@ -287,7 +287,7 @@
     },
     {
       "file": "assets/pdfs/fr-notes-gouverner-la-finance-autonome.pdf",
-      "bytes": 2390988,
+      "bytes": 1720234,
       "pdf_header": "%PDF-2.0",
       "is_pdf_2": true,
       "has_structure_tree": true,
@@ -307,7 +307,7 @@
     },
     {
       "file": "assets/pdfs/fr-notes-projet-banque-biafra.pdf",
-      "bytes": 193655,
+      "bytes": 176214,
       "pdf_header": "%PDF-2.0",
       "is_pdf_2": true,
       "has_structure_tree": true,
@@ -327,7 +327,7 @@
     },
     {
       "file": "assets/pdfs/notes-africa-ai-digital-sovereignty-economic-transformation.pdf",
-      "bytes": 1863740,
+      "bytes": 1150269,
       "pdf_header": "%PDF-2.0",
       "is_pdf_2": true,
       "has_structure_tree": true,
@@ -347,7 +347,7 @@
     },
     {
       "file": "assets/pdfs/notes-ai-governance-as-road.pdf",
-      "bytes": 197989,
+      "bytes": 181283,
       "pdf_header": "%PDF-2.0",
       "is_pdf_2": true,
       "has_structure_tree": true,
@@ -367,7 +367,7 @@
     },
     {
       "file": "assets/pdfs/notes-bank-of-biafra-project.pdf",
-      "bytes": 178624,
+      "bytes": 164474,
       "pdf_header": "%PDF-2.0",
       "is_pdf_2": true,
       "has_structure_tree": true,
@@ -387,7 +387,7 @@
     },
     {
       "file": "assets/pdfs/notes-commercialising-quantum-global-2026-day-1.pdf",
-      "bytes": 2076601,
+      "bytes": 1077042,
       "pdf_header": "%PDF-2.0",
       "is_pdf_2": true,
       "has_structure_tree": true,
@@ -407,7 +407,7 @@
     },
     {
       "file": "assets/pdfs/notes-commercialising-quantum-global-2026-day-2.pdf",
-      "bytes": 1841771,
+      "bytes": 878335,
       "pdf_header": "%PDF-2.0",
       "is_pdf_2": true,
       "has_structure_tree": true,
@@ -427,7 +427,7 @@
     },
     {
       "file": "assets/pdfs/notes-commercialising-quantum-global-2026.pdf",
-      "bytes": 3437131,
+      "bytes": 1496623,
       "pdf_header": "%PDF-2.0",
       "is_pdf_2": true,
       "has_structure_tree": true,
@@ -447,7 +447,7 @@
     },
     {
       "file": "assets/pdfs/notes-governing-autonomous-finance.pdf",
-      "bytes": 2368689,
+      "bytes": 1688614,
       "pdf_header": "%PDF-2.0",
       "is_pdf_2": true,
       "has_structure_tree": true,
@@ -467,7 +467,7 @@
     },
     {
       "file": "assets/pdfs/notes-ile-owo-design.pdf",
-      "bytes": 195163,
+      "bytes": 175185,
       "pdf_header": "%PDF-2.0",
       "is_pdf_2": true,
       "has_structure_tree": true,

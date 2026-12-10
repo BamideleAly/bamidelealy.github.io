@@ -194,13 +194,13 @@ Berücksichtigt wird ebenso die [AI for Low-Resource Languages Discovery Series]
 <section class="essay-chapter no-drop" id="literatur">
 <h2>Literatur und Quellen</h2>
 
-- [Nature Computational Science — An alternative path for artificial intelligence in Africa (2026)](https://www.nature.com/articles/s43588-026-01084-9)
-- [Afrikanische Union — Continental Artificial Intelligence Strategy](https://au.int/en/documents/20240809/continental-artificial-intelligence-strategy)
-- [Lagos Studies Association — Teaching Critical AI Literacy](https://www.lagosstudies.org/teaching-pedagogy-workshop)
-- [AI for Low-Resource Languages Discovery Series](https://isoc.live/22720/)
-- [The Conversation — Smarter healthcare, unequal outcomes: The risks of AI in southern Africa](https://theconversation.com/smarter-healthcare-unequal-outcomes-the-risks-of-ai-in-southern-africa-295757)
-- [Jeune Afrique — IA et médecine traditionnelle : le M-Pesa de la santé africaine ? (gesponserter Beitrag)](https://www.jeuneafrique.com/brandcontent/1851461/ia-et-medecine-traditionnelle-le-m-pesa-de-la-sante-africaine/)
-- [Royal African Society und AI-MindShift — AI & Africa: From Extraction to Empowerment (23. November 2026, Veranstaltung an der SOAS University of London)](https://royalafricansociety.org/event/royal-african-society-x-ai-mindshift-present-ai-africa-from-extraction-to-empowerment/)
+- Nature Computational Science (2026). *An alternative path for artificial intelligence in Africa*. <https://www.nature.com/articles/s43588-026-01084-9>
+- Afrikanische Union (2024). *Continental Artificial Intelligence Strategy*. <https://au.int/en/documents/20240809/continental-artificial-intelligence-strategy>
+- Lagos Studies Association. *Teaching Critical AI Literacy*. <https://www.lagosstudies.org/teaching-pedagogy-workshop>
+- Internet Society. *AI for Low-Resource Languages Discovery Series*. <https://isoc.live/22720/>
+- The Conversation. *Smarter healthcare, unequal outcomes: The risks of AI in southern Africa*. <https://theconversation.com/smarter-healthcare-unequal-outcomes-the-risks-of-ai-in-southern-africa-295757>
+- Jeune Afrique. *IA et médecine traditionnelle : le M-Pesa de la santé africaine ?* (gesponserter Beitrag). <https://www.jeuneafrique.com/brandcontent/1851461/ia-et-medecine-traditionnelle-le-m-pesa-de-la-sante-africaine/>
+- Royal African Society und AI-MindShift (2026). *AI & Africa: From Extraction to Empowerment* (23. November 2026, Veranstaltung an der SOAS University of London). <https://royalafricansociety.org/event/royal-african-society-x-ai-mindshift-present-ai-africa-from-extraction-to-empowerment/>
 
 </section>
 <section class="essay-chapter no-drop apple-faq" id="faq">

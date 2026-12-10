@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import importlib.util
+import io
 import json
 import os
 import re
@@ -17,13 +18,19 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 try:
+    from PIL import Image, ImageFilter, ImageOps
+except ImportError:  # pragma: no cover - installed via qrcode[pil].
+    Image = None  # type: ignore[assignment]
+    ImageFilter = None  # type: ignore[assignment]
+    ImageOps = None  # type: ignore[assignment]
+try:
     import qrcode
     import qrcode.image.svg
 except ImportError:  # pragma: no cover - dependency guidance is tested via CLI use.
     qrcode = None
 try:
     import pikepdf
-    from pikepdf import Array, Dictionary, Name, String
+    from pikepdf import Array, Dictionary, Name, PdfImage, String
 except ImportError:  # pragma: no cover - dependency guidance is tested via CLI use.
     pikepdf = None
 
@@ -50,6 +57,20 @@ OG_META_FIELDS = {
     "og:image:width": "og_width",
     "og:image:height": "og_height",
 }
+LASER_MAX_WIDTH = 1620
+LASER_TONAL_LUT = [10 + round(238 * ((i / 255.0) ** 0.88)) for i in range(256)]
+
+
+def resolve_master_report_image(src: str) -> Path | None:
+    """Map an article figure `src` URL to its 2048px master JPEG when present."""
+    raw_path = urlparse(src).path
+    if "/assets/reports/" not in raw_path:
+        return None
+    unhashed = re.sub(r"\.[0-9a-f]{8}(\.(?:webp|jpg|jpeg))$", r"\1", raw_path)
+    master_rel = re.sub(r"-(?:600|760)\.(?:webp|jpg|jpeg)$", ".jpg", unhashed)
+    master_rel = re.sub(r"\.webp$", ".jpg", master_rel)
+    candidate = ROOT / master_rel.lstrip("/")
+    return candidate if candidate.exists() else None
 
 
 class ArticleParser(HTMLParser):
@@ -57,7 +78,7 @@ class ArticleParser(HTMLParser):
 
     def __init__(self) -> None:
         super().__init__()
-        self.in_article = False
+        self.article_depth = 0
         self.in_title = False
         self.in_description = False
         self.title_parts: list[str] = []
@@ -66,13 +87,15 @@ class ArticleParser(HTMLParser):
         self.og_image = ""
         self.og_width = ""
         self.og_height = ""
+        self.report_images: list[Path] = []
 
     def _update_content_flags(
         self, tag: str, data: dict[str, str], classes: set[str]
     ) -> None:
-        self.in_article = self.in_article or (
-            tag == "article" and data.get("role") == "article"
-        )
+        if tag == "article" and (
+            self.article_depth > 0 or data.get("role") == "article"
+        ):
+            self.article_depth += 1
         self.in_title = self.in_title or (tag == "h1" and "essay-title" in classes)
         self.in_description = self.in_description or (
             tag == "p" and "essay-dek" in classes
@@ -87,14 +110,18 @@ class ArticleParser(HTMLParser):
             target_attr = OG_META_FIELDS.get(data.get("property", ""))
             if target_attr:
                 setattr(self, target_attr, data.get("content", ""))
+        elif tag == "img" and self.article_depth > 0:
+            master = resolve_master_report_image(data.get("src", ""))
+            if master is not None:
+                self.report_images.append(master)
 
     def handle_endtag(self, tag: str) -> None:
         if tag == "h1":
             self.in_title = False
         elif tag == "p":
             self.in_description = False
-        elif tag == "article":
-            self.in_article = False
+        elif tag == "article" and self.article_depth > 0:
+            self.article_depth -= 1
 
     def handle_data(self, data: str) -> None:
         if self.in_title:
@@ -211,11 +238,80 @@ def generate_pdf(
     data = output.read_bytes()
     if len(data) < 10_000 or b"/StructTreeRoot" not in data:
         raise SystemExit(f"PDF export failed size or structure-tree gate: {output}")
-    rewrite_pdf_2(output, article.title)
+    rewrite_pdf_2(output, article.title, article.report_images)
 
 
-def rewrite_pdf_2(output: Path, title: str) -> None:
-    """Attach XMP metadata, sRGB OutputIntent, and %PDF-2.0 header for PDF/A-4f."""
+def _monochrome_laser_jpeg(source: Image.Image) -> tuple[bytes, int, int]:
+    """Convert a raster image to 300-DPI B&W-laser-calibrated neutral grayscale."""
+    img = source.convert("RGB")
+    if img.width > LASER_MAX_WIDTH:
+        height = max(1, round(img.height * LASER_MAX_WIDTH / img.width))
+        img = img.resize((LASER_MAX_WIDTH, height), Image.Resampling.LANCZOS)
+    gray = ImageOps.autocontrast(img.convert("L"), cutoff=0.5)
+    toned = gray.point(LASER_TONAL_LUT).filter(
+        ImageFilter.UnsharpMask(radius=1.0, percent=110, threshold=3)
+    )
+    neutral_rgb = Image.merge("RGB", (toned, toned, toned))
+    buffer = io.BytesIO()
+    neutral_rgb.save(buffer, format="JPEG", quality=84, optimize=True)
+    return buffer.getvalue(), neutral_rgb.width, neutral_rgb.height
+
+
+def _collect_page_images(
+    owner: pikepdf.Object, seen: set[tuple[int, int]], out: list[pikepdf.Object]
+) -> None:
+    resources = owner.get("/Resources")
+    if not isinstance(resources, Dictionary) or "/XObject" not in resources:
+        return
+    xobjs = resources["/XObject"]
+    if not isinstance(xobjs, Dictionary):
+        return
+    for key in list(xobjs.keys()):
+        xobj = xobjs[key]
+        objgen = xobj.objgen
+        if objgen != (0, 0) and objgen in seen:
+            continue
+        seen.add(objgen)
+        subtype = xobj.get("/Subtype")
+        if subtype == Name("/Image") and "/SMask" not in xobj:
+            out.append(xobj)
+        elif subtype == Name("/Form"):
+            _collect_page_images(xobj, seen, out)
+
+
+def _optimize_pdf_images_for_laser(
+    pdf: pikepdf.Pdf, default_rgb: Array, report_images: list[Path] | None
+) -> None:
+    if Image is None:
+        return
+    images: list[pikepdf.Object] = []
+    seen: set[tuple[int, int]] = set()
+    for page in pdf.pages:
+        _collect_page_images(page.obj, seen, images)
+    masters = (
+        report_images
+        if report_images and len(report_images) == len(images)
+        else [None] * len(images)
+    )
+    for xobj, master in zip(images, masters):
+        pil_source = (
+            Image.open(master) if master is not None else PdfImage(xobj).as_pil_image()
+        )
+        with pil_source:
+            jpeg_bytes, width, height = _monochrome_laser_jpeg(pil_source)
+        if "/DecodeParms" in xobj:
+            del xobj["/DecodeParms"]
+        xobj.write(jpeg_bytes, filter=Name("/DCTDecode"))
+        xobj["/Width"] = width
+        xobj["/Height"] = height
+        xobj["/BitsPerComponent"] = 8
+        xobj["/ColorSpace"] = default_rgb
+
+
+def rewrite_pdf_2(
+    output: Path, title: str, report_images: list[Path] | None = None
+) -> None:
+    """Attach XMP metadata, sRGB OutputIntent, 300-DPI monochrome imagery, and %PDF-2.0."""
     if pikepdf is None:
         raise SystemExit(
             "Install pikepdf with `python3 -m pip install -r requirements-dev.txt` to write PDF 2.0 assets."
@@ -247,6 +343,7 @@ def rewrite_pdf_2(output: Path, title: str) -> None:
             resources = page_obj.get("/Resources", Dictionary())
             page_obj.Resources = resources
             resources.DefaultRGB = default_rgb
+        _optimize_pdf_images_for_laser(pdf, default_rgb, report_images)
         names = root.get("/Names", Dictionary())
         root.Names = names
         names.EmbeddedFiles = Dictionary({"/Names": Array([])})
