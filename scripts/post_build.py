@@ -17,15 +17,17 @@ from pathlib import Path
 BASE_URL = "https://bamidelealy.com"
 FIXED_TS = "2026-11-24T00:00:00Z"
 DEV_HOSTS = re.compile(r"https?://(?:127\.0\.0\.1|localhost)(?::\d+)?")
-NOINDEX_RELS = {
-    "404.html",
-    "fr/404.html",
-    "de/404.html",
-    "thanks/index.html",
-    "fr/merci/index.html",
-    "de/danke/index.html",
-}
-PRUNE_DIRS = (
+NOINDEX_RELS = frozenset(
+    [
+        "404.html",
+        "fr/404.html",
+        "de/404.html",
+        "thanks/index.html",
+        "fr/merci/index.html",
+        "de/danke/index.html",
+    ]
+)
+PRUNE_DIRS = [
     "404",
     "fr/404",
     "de/404",
@@ -36,8 +38,8 @@ PRUNE_DIRS = (
     ".meta",
     ".ssg",
     ".ssg-cache",
-)
-PRUNE_ROOT_FILES = (
+]
+PRUNE_ROOT_FILES = [
     ".ssg-plugin-cache.json",
     "CNAME",
     "_headers",
@@ -48,14 +50,14 @@ PRUNE_ROOT_FILES = (
     "sitemap-en.xml",
     "sitemap-fr.xml",
     "sitemap-de.xml",
-)
-NESTED_STRAYS = (
+]
+NESTED_STRAYS = [
     "manifest.json",
     "robots.txt",
     "sitemap.xml",
     "news-sitemap.xml",
     "rss.xml",
-)
+]
 STRIP_HEAD_RE = re.compile(
     r'\s*(?:<meta[^>]*\bname="(?:robots|author)"[^>]*>'
     r'|<link[^>]*\brel="canonical"[^>]*>'
@@ -64,7 +66,7 @@ STRIP_HEAD_RE = re.compile(
     r"|og:locale:alternate|article:published_time|article:modified_time|article:author"
     r'|twitter:card|twitter:title|twitter:description)"[^>]*>)'
 )
-ROBOT_AGENTS = (
+ROBOT_AGENTS = [
     "*",
     "Googlebot",
     "Bingbot",
@@ -75,7 +77,7 @@ ROBOT_AGENTS = (
     "PerplexityBot",
     "Google-Extended",
     "Applebot-Extended",
-)
+]
 
 
 def copy_static_files(root: Path, pub: Path) -> None:
@@ -223,6 +225,13 @@ def normalize_html_file(html_path: Path, pub: Path) -> dict[str, object] | None:
     text = re.sub(
         r"<picture>\s*(?:<source[^>]*>\s*)*(<img\b[^>]*>)\s*</picture>", r"\1", text
     )
+    text = re.sub(
+        r'<script src="(/_csp/[0-9a-f]+\.js)"', r'<script defer src="\1"', text
+    )
+    if '"@type": "Article"' in text:
+        text = text.replace('fetchpriority="high"', 'fetchpriority="low"').replace(
+            'loading="eager"', 'loading="lazy"'
+        )
     url = _canonical_url_for_rel(rel)
     title_m = re.search(r"<title>(.*?)</title>", text, re.DOTALL)
     desc_m = re.search(r'<meta name="description" content="([^"]*)"', text)
@@ -300,21 +309,12 @@ def _rfc2822(iso_date: str) -> str:
 def write_rss_feeds(pub: Path, articles: list[dict[str, object]]) -> None:
     """Write localized RSS 2.0 feeds for EN, FR, and DE."""
     rss_specs = (
-        ("en-GB", "rss.xml", f"{BASE_URL}/", "Research notes by Bamidele Aly."),
-        (
-            "fr-FR",
-            "fr/rss.xml",
-            f"{BASE_URL}/fr/",
-            "Notes de recherche par Bamidele Aly.",
-        ),
-        (
-            "de-DE",
-            "de/rss.xml",
-            f"{BASE_URL}/de/",
-            "Forschungsnotizen von Bamidele Aly.",
-        ),
+        ("en-GB", "rss.xml", "Research notes by Bamidele Aly."),
+        ("fr-FR", "fr/rss.xml", "Notes de recherche par Bamidele Aly."),
+        ("de-DE", "de/rss.xml", "Forschungsnotizen von Bamidele Aly."),
     )
-    for lang, rel_out, home_url, channel_desc in rss_specs:
+    for lang, rel_out, channel_desc in rss_specs:
+        home_url = f"{BASE_URL}/{rel_out.removesuffix('rss.xml')}"
         loc_items = [a for a in articles if a["lang"] == lang]
         self_url = f"{BASE_URL}/{rel_out}"
         items_xml = "".join(
