@@ -1,0 +1,267 @@
+# SPDX-FileCopyrightText: 2026 Bamidele Aly
+# SPDX-License-Identifier: MIT
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  SSG_VERSION: "0.0.77"
+  SSG_SHA256_LINUX: "4e2633b0eb55bdfeac9f585e1b1f32a8f5d4b12fcf6eaaa36593982db5a55452"
+  SSG_SHA256_MACOS: "4347fb343a3f13ea5df9abbf5b36fe1ddae3d410f13d042afb1918c35f273e24"
+
+jobs:
+  lint:
+    name: Lint, format, complexity, README and docs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - name: Install lint tooling
+        run: python3 -m pip install --quiet ruff==0.15.2 codespell==2.4.2 reuse==6.2.0 radon==6.0.1 complexipy==5.2.0
+      - name: Run ruff lint and format checks
+        run: |
+          ruff check tools scripts tests fuzz
+          ruff format --check tools scripts tests fuzz
+      - name: Validate README template, docs, brand sync, complexity, and dependency lock
+        run: |
+          python3 scripts/check_docs.py
+          python3 scripts/brand_sync.py brand.toml content --check
+          python3 scripts/check_complexity.py
+          python3 scripts/check_lock.py
+      - name: Run codespell, REUSE SPDX lint, markdownlint, and JS syntax checks
+        run: |
+          codespell
+          reuse lint --quiet
+          npx --yes markdownlint-cli2@0.24.1
+          node --check _layouts/main.js
+          node --check _layouts/theme-init.js
+          node --check workers/analytics-worker.js
+          node --check workers/notFound.js
+
+  test:
+    name: Test and coverage (${{ matrix.os }}, Python ${{ matrix.python-version }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python-version: ["3.11", "3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - name: Install checksummed ssg 0.0.77 and coverage runner
+        run: |
+          if [ "$RUNNER_OS" = "macOS" ]; then
+            archive="ssg-v${SSG_VERSION}-aarch64-apple-darwin.tar.gz"
+            curl -fsSLo "$archive" "https://github.com/sebastienrousseau/static-site-generator/releases/download/v${SSG_VERSION}/${archive}"
+            echo "${SSG_SHA256_MACOS}  ${archive}" | shasum -a 256 -c -
+          else
+            archive="ssg-v${SSG_VERSION}-x86_64-unknown-linux-musl.tar.gz"
+            curl -fsSLo "$archive" "https://github.com/sebastienrousseau/static-site-generator/releases/download/v${SSG_VERSION}/${archive}"
+            echo "${SSG_SHA256_LINUX}  ${archive}" | sha256sum -c -
+          fi
+          mkdir -p "$HOME/.local/bin" && tar -xzf "$archive" -C "$HOME/.local/bin" ssg && rm -f "$archive"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          python3 -m pip install --quiet coverage==7.13.4
+      - name: Build site with SSG, verify committed public/ parity, and run quality gates
+        run: |
+          make build
+          if [ -n "$(git status --porcelain -- public)" ]; then
+            git status --short -- public | head -50
+            echo "::error::public/ differs from a fresh make build. Run make build and commit public/."
+            exit 1
+          fi
+          make quality
+          make reproducible
+      - name: Run unit tests with coverage baseline and replay fuzz corpus
+        run: |
+          coverage run -m unittest discover -s tests -p 'test_*.py'
+          coverage report --fail-under=85
+          make test
+          make fuzz
+      - name: Verify GNUmakefile staged install and README Quick Start snippet
+        run: |
+          make DESTDIR="$RUNNER_TEMP/stage" install
+          test -s "$RUNNER_TEMP/stage/usr/local/share/bamidelealy.github.io/index.html"
+          test -s "$RUNNER_TEMP/stage/usr/local/share/bamidelealy.github.io/.well-known/security.txt"
+          awk '/^## Quick Start/{f=1} f && /^```bash/{c=1; next} c && /^```/{exit} c' README.md > "$RUNNER_TEMP/quickstart.sh"
+          bash -euo pipefail "$RUNNER_TEMP/quickstart.sh"
+
+  browser-and-pdf:
+    name: Browser WCAG2AAA, Lighthouse, 300 DPI and PDF/A checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          cache: "npm"
+      - name: Install metadata and Python asset tooling
+        run: |
+          npm ci
+          sudo apt-get update && sudo apt-get install -y exiftool
+          python3 -m pip install --quiet -r requirements-dev.txt
+      - name: Verify report image 300 DPI metadata
+        run: |
+          exiftool -XResolution -YResolution -ResolutionUnit assets/reports/*/*.{jpg,webp} \
+            | awk '/^========/ {count++} /X Resolution/ {if ($NF != "300") bad=1} /Y Resolution/ {if ($NF != "300") bad=1} /Resolution Unit/ {if ($0 !~ /inches/) bad=1} END {print "checked files:", count; if (bad) exit 1}'
+      - name: Start production-header local server
+        run: |
+          python3 tools/serve-with-headers.py --host 127.0.0.1 --port 8081 &
+          for i in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:8081/accessibility/ >/dev/null && exit 0
+            sleep 1
+          done
+          exit 1
+      - name: Verify article asset generator idempotence and PDF audit
+        run: |
+          npm run pdf:audit
+          npm run assets:articles
+          git diff --exit-code -- assets/pdfs assets/qr docs/SOCIAL_PREVIEW_QA.json
+      - name: Resolve Chrome for Pa11y and Lighthouse
+        run: |
+          CHROME="$(command -v google-chrome-stable || command -v google-chrome || command -v chromium-browser || command -v chromium || true)"
+          if [ -z "$CHROME" ]; then
+            npx --yes puppeteer@24.15.0 browsers install chrome
+          else
+            echo "PUPPETEER_EXECUTABLE_PATH=$CHROME" >> "$GITHUB_ENV"
+          fi
+      - name: Run Pa11y WCAG2AAA checks
+        run: |
+          npm run pa11y:report
+          npm run pa11y:trust
+      - name: Run Lighthouse and enforce budgets
+        run: |
+          npm run lighthouse:report
+          node - <<'NODE'
+          const report = require('/tmp/cqg-lighthouse.json');
+          const required = {
+            performance: 0.95,
+            accessibility: 1,
+            'best-practices': 1,
+            seo: 1
+          };
+          for (const [name, minimum] of Object.entries(required)) {
+            const score = report.categories[name].score;
+            console.log(`${name}: ${Math.round(score * 100)}`);
+            if (score < minimum) process.exitCode = 1;
+          }
+          NODE
+      - name: Export tagged print PDF
+        run: npm run print:report
+
+  links:
+    name: Link check (lychee)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: --config lychee.toml '*.md' 'docs/**/*.md'
+          fail: true
+      - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: --config lychee.toml --root-dir "${{ github.workspace }}/public" 'public/**/*.html'
+          fail: true
+
+  supply-chain:
+    name: Dependency advisory audit and SBOM
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - name: Run npm audit, pip-audit, and CycloneDX SBOM generation
+        run: |
+          npm audit
+          python3 -m pip install --quiet pip-audit==2.9.0
+          pip-audit -r requirements-dev.txt
+          make sbom
+
+  dependency-review:
+    name: Dependency review
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: probe
+        name: Check whether GitHub Dependency Graph is enabled on repository
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          code="$(curl -s -o /dev/null -w '%{http_code}' \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/dependency-graph/compare/${{ github.event.pull_request.base.sha }}...${{ github.event.pull_request.head.sha }}")"
+          if [ "$code" = "200" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::GitHub Dependency Graph returned HTTP ${code} (not yet enabled by repository owner); enforcing committed dependency-baseline.json lock check instead."
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.probe.outputs.enabled == 'true'
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: low
+      - name: Enforce committed dependency lock baseline
+        run: python3 scripts/check_lock.py
+
+  validate:
+    name: validate
+    if: always()
+    needs: [lint, test, browser-and-pdf, links, supply-chain, dependency-review]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require all CI jobs to succeed or skip cleanly
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          echo "$NEEDS" | python3 -c '
+          import json, sys
+          bad = {k: v["result"] for k, v in json.load(sys.stdin).items() if v["result"] not in ("success", "skipped")}
+          print(bad or "all jobs passed")
+          sys.exit(1 if bad else 0)'

@@ -1,0 +1,19 @@
+# SPDX-FileCopyrightText: 2026 Bamidele Aly
+# SPDX-License-Identifier: MIT
+config:
+  default: true
+  MD013: false
+  MD024:
+    siblings_only: true
+  MD033:
+    allowed_elements: [a, br, h1, img, p]
+  MD036: false
+  MD041: false
+globs:
+  - "**/*.md"
+ignores:
+  - "build/**"
+  - "content/**"
+  - "dist/**"
+  - "node_modules/**"
+  - "public/**"

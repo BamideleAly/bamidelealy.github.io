@@ -1,0 +1,5 @@
+Contact: https://github.com/BamideleAly/bamidelealy.github.io/security/advisories/new
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en, fr, de
+Canonical: https://bamidelealy.com/.well-known/security.txt
+Policy: https://github.com/BamideleAly/bamidelealy.github.io/blob/main/SECURITY.md

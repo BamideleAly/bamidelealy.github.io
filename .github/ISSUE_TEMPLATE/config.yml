@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Bamidele Aly
+# SPDX-License-Identifier: MIT
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/BamideleAly/bamidelealy.github.io/security/advisories/new
+    about: Report security issues privately, never in a public issue.

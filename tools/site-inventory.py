@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Bamidele Aly
+# SPDX-License-Identifier: MIT
 """Generate a machine-readable site inventory for release reviews."""
 
 from __future__ import annotations
@@ -7,11 +9,25 @@ import json
 from html.parser import HTMLParser
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
+SKIP_PARTS = {
+    ".git",
+    ".github",
+    ".lighthouseci",
+    "build",
+    "dist",
+    "docs",
+    "fuzz",
+    "node_modules",
+    "scripts",
+    "tests",
+    "tools",
+}
 
 
 class InventoryParser(HTMLParser):
+    """Extract language, title, description, canonical link, and counts from HTML."""
+
     def __init__(self) -> None:
         super().__init__()
         self.title = ""
@@ -24,25 +40,26 @@ class InventoryParser(HTMLParser):
         self.reader_content = False
         self.article = False
 
+    def _handle_meta_or_link(self, tag: str, data: dict[str, str]) -> None:
+        if tag == "meta" and data.get("name") == "description":
+            self.description = data.get("content", "")
+        elif tag == "link" and data.get("rel") == "canonical":
+            self.canonical = data.get("href", "")
+
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         data = {key: value or "" for key, value in attrs}
         classes = set(data.get("class", "").split())
         if tag == "html":
             self.lang = data.get("lang", "")
-        if tag == "title":
+        elif tag == "title":
             self._in_title = True
-        if tag == "meta" and data.get("name") == "description":
-            self.description = data.get("content", "")
-        if tag == "link" and data.get("rel") == "canonical":
-            self.canonical = data.get("href", "")
-        if tag == "h1":
-            self.h1_count += 1
-        if tag == "img":
-            self.images += 1
-        if "reader-content" in classes:
-            self.reader_content = True
-        if tag == "article" and data.get("role") == "article":
-            self.article = True
+        self.h1_count += int(tag == "h1")
+        self.images += int(tag == "img")
+        self.reader_content = self.reader_content or ("reader-content" in classes)
+        self.article = self.article or (
+            tag == "article" and data.get("role") == "article"
+        )
+        self._handle_meta_or_link(tag, data)
 
     def handle_endtag(self, tag: str) -> None:
         if tag == "title":
@@ -54,11 +71,11 @@ class InventoryParser(HTMLParser):
 
 
 def page_inventory(path: Path) -> dict[str, object]:
+    """Summarize metadata for one public HTML page."""
     parser = InventoryParser()
-    parser.feed(path.read_text(errors="replace"))
-    rel = path.relative_to(ROOT).as_posix()
+    parser.feed(path.read_text(encoding="utf-8", errors="replace"))
     return {
-        "path": rel,
+        "path": path.relative_to(ROOT).as_posix(),
         "lang": parser.lang,
         "title": parser.title,
         "description": parser.description,
@@ -71,10 +88,12 @@ def page_inventory(path: Path) -> dict[str, object]:
 
 
 def main() -> int:
+    """Print JSON inventory for all public HTML pages."""
+    public_dir = ROOT / "public"
     pages = [
         page_inventory(path)
-        for path in sorted(ROOT.rglob("*.html"))
-        if ".git" not in path.parts and ".lighthouseci" not in path.parts
+        for path in sorted(public_dir.rglob("*.html"))
+        if not SKIP_PARTS.intersection(path.parts)
     ]
     inventory = {
         "html_pages": len(pages),

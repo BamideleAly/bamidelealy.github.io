@@ -1,0 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bamidele Aly
+# SPDX-License-Identifier: MIT
+# Toolchain for bamidelealy.com. The ssg pin is the single source of truth:
+# CI downloads the checksummed release archive for the exact same version.
+[tools]
+"cargo:ssg" = "0.0.77"

@@ -1,4 +1,14 @@
+# SPDX-FileCopyrightText: 2026 Bamidele Aly
+# SPDX-License-Identifier: MIT
+.coverage
 .DS_Store
-node_modules/
-*.log
+.lighthouseci/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
 _qa/
+build/
+dist/
+node_modules/
+public.build-tmp/
+*.log

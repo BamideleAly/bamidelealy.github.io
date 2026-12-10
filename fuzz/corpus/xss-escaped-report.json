@@ -1,0 +1,16 @@
+{
+  "_expect_valid": true,
+  "slug": "xss-escape-check",
+  "title": "<script>alert(1)</script>",
+  "description": "Quote \" and angle < check",
+  "canonical_path": "notes/xss-escape-check/",
+  "dek": "Escaped summary",
+  "date": "2026-12-10",
+  "sessions": [{"title": "<b>Panel</b>", "speakers": "A & B"}],
+  "chapters": [{"id": "c1", "heading": "H2", "paragraphs": ["P1"]}],
+  "faqs": [
+    {"question": "Q1?", "answer": "A1"},
+    {"question": "Q2?", "answer": "A2"},
+    {"question": "Q3?", "answer": "A3"}
+  ]
+}

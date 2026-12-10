@@ -1,0 +1,12 @@
+{
+  "_expect_valid": false,
+  "slug": "too-few-faqs",
+  "title": "Incomplete",
+  "description": "Missing FAQ floor",
+  "canonical_path": "notes/incomplete.html",
+  "dek": "Incomplete",
+  "date": "2026-12-10",
+  "sessions": [{"title": "S1"}],
+  "chapters": [{"id": "c1", "heading": "H", "paragraphs": ["P"]}],
+  "faqs": [{"question": "Only one?", "answer": "Fails floor"}]
+}

@@ -1,0 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Bamidele Aly
+# SPDX-License-Identifier: MIT
+[codespell]
+skip = ./.git,./node_modules,./build,./dist,./assets,./content/fr,./content/de,./public,./brand.toml,./_layouts/tera,*.min.js,*.min.css,./docs/SOCIAL_PREVIEW_QA.json,./llms.txt
+ignore-words-list = adresse,blocs,correspondants,lene,lien,objet,oder,sie,sme,toyin,projets,historienne,accessibilite,confidentialite,notizen,barrierefreiheit,datenschutz,historikerin,projekte,kontakt,danke,ueber,ist

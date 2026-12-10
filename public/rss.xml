@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Bamidele Aly</title>
+    <link>https://bamidelealy.com/</link>
+    <description>Research notes by Bamidele Aly.</description>
+    <language>en-GB</language>
+    <atom:link href="https://bamidelealy.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Beyond Generative AI &amp; Digital Sovereignty | Bamidele Aly</title>
+      <link>https://bamidelealy.com/notes/africa-ai-digital-sovereignty-economic-transformation/</link>
+      <guid isPermaLink="true">https://bamidelealy.com/notes/africa-ai-digital-sovereignty-economic-transformation/</guid>
+      <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Comparative research examining how Morocco, Egypt, Kenya, Nigeria and South Africa build data protection, AI literacy, linguistic inclusion and digital agency.</description>
+    </item>
+    <item>
+      <title>Governing Autonomous Finance (RAAF Paper) | Bamidele Aly</title>
+      <link>https://bamidelealy.com/notes/governing-autonomous-finance/</link>
+      <guid isPermaLink="true">https://bamidelealy.com/notes/governing-autonomous-finance/</guid>
+      <pubDate>Thu, 22 Oct 2026 00:00:00 +0000</pubDate>
+      <description>Research paper comparing BIS, UK, Singapore and EU rules and proposing the Risk-Adjusted Autonomy Framework (RAAF) for ISDA/CSA agentic collateral workflows.</description>
+    </item>
+    <item>
+      <title>Commercialising Quantum Global 2026 Report | Bamidele Aly</title>
+      <link>https://bamidelealy.com/notes/commercialising-quantum-global-2026/</link>
+      <guid isPermaLink="true">https://bamidelealy.com/notes/commercialising-quantum-global-2026/</guid>
+      <pubDate>Sun, 19 Jul 2026 00:00:00 +0000</pubDate>
+      <description>Field report from Commercialising Quantum Global 2026 on post-quantum cryptography, AI-quantum compute convergence and operating models for financial controls.</description>
+    </item>
+    <item>
+      <title>Quantum Global 2026 Day 2: Q-Day &amp; Finance | Bamidele Aly</title>
+      <link>https://bamidelealy.com/notes/commercialising-quantum-global-2026-day-2/</link>
+      <guid isPermaLink="true">https://bamidelealy.com/notes/commercialising-quantum-global-2026-day-2/</guid>
+      <pubDate>Sun, 19 Jul 2026 00:00:00 +0000</pubDate>
+      <description>Day 2 proceedings from Commercialising Quantum Global 2026 covering regulation, HSBC post-quantum readiness, PQC migration, photonics and banking use cases.</description>
+    </item>
+    <item>
+      <title>Quantum Global 2026 Day 1: Platforms &amp; AI | Bamidele Aly</title>
+      <link>https://bamidelealy.com/notes/commercialising-quantum-global-2026-day-1/</link>
+      <guid isPermaLink="true">https://bamidelealy.com/notes/commercialising-quantum-global-2026-day-1/</guid>
+      <pubDate>Sun, 19 Jul 2026 00:00:00 +0000</pubDate>
+      <description>Day 1 proceedings from Commercialising Quantum Global 2026 covering UK quantum strategy, hardware platforms, qubit modalities, sensing, standards and capital.</description>
+    </item>
+    <item>
+      <title>Why Eight AI Agents Beat One IFRS Chatbot | Bamidele Aly</title>
+      <link>https://bamidelealy.com/notes/ile-owo-design/</link>
+      <guid isPermaLink="true">https://bamidelealy.com/notes/ile-owo-design/</guid>
+      <pubDate>Sat, 16 May 2026 00:00:00 +0000</pubDate>
+      <description>Design rationale for Ile Owo showing why a single chatbot fails accounting policy review and how eight specialised adversarial agents create an auditable trail.</description>
+    </item>
+    <item>
+      <title>Bank of Biafra &amp; Emergency Money (1967-1970) | Bamidele Aly</title>
+      <link>https://bamidelealy.com/notes/bank-of-biafra-project/</link>
+      <guid isPermaLink="true">https://bamidelealy.com/notes/bank-of-biafra-project/</guid>
+      <pubDate>Sat, 16 May 2026 00:00:00 +0000</pubDate>
+      <description>Economic history research on the Bank of Biafra and the Central Bank of Nigeria examining monetary sovereignty and wartime currency competition (1967-1970).</description>
+    </item>
+    <item>
+      <title>AI Governance Is the Road, Not the Speed Bump | Bamidele Aly</title>
+      <link>https://bamidelealy.com/notes/ai-governance-as-road/</link>
+      <guid isPermaLink="true">https://bamidelealy.com/notes/ai-governance-as-road/</guid>
+      <pubDate>Sat, 16 May 2026 00:00:00 +0000</pubDate>
+      <description>Why regulated financial institutions stall when treating AI governance as friction, and how risk-tiered controls enable safe production deployment at scale.</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,392 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "Bamidele Aly",
+  "home_page_url": "https://bamidelealy.com/",
+  "feed_url": "https://bamidelealy.com/feed.json",
+  "items": [
+    {
+      "id": "https://bamidelealy.com/notes/africa-ai-digital-sovereignty-economic-transformation/",
+      "url": "https://bamidelealy.com/notes/africa-ai-digital-sovereignty-economic-transformation/",
+      "title": "Beyond Generative AI & Digital Sovereignty | Bamidele Aly",
+      "summary": "Comparative research examining how Morocco, Egypt, Kenya, Nigeria and South Africa build data protection, AI literacy, linguistic inclusion and digital agency.",
+      "content_text": "Comparative research examining how Morocco, Egypt, Kenya, Nigeria and South Africa build data protection, AI literacy, linguistic inclusion and digital agency.",
+      "date_published": "2026-11-24T00:00:00Z",
+      "date_modified": "2026-11-24T00:00:00Z",
+      "language": "en-GB",
+      "authors": [
+        {
+          "name": "Bamidele Aly",
+          "url": "https://bamidelealy.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://bamidelealy.com/fr/notes/afrique-ia-souverainete-numerique-transformation-economique/",
+      "url": "https://bamidelealy.com/fr/notes/afrique-ia-souverainete-numerique-transformation-economique/",
+      "title": "Au-delà de l’IA générative en Afrique | Bamidele Aly",
+      "summary": "Recherche comparative sur le Maroc, l’Égypte, le Kenya, le Nigeria et l’Afrique du Sud : protection des données, littératie IA et souveraineté numérique.",
+      "content_text": "Recherche comparative sur le Maroc, l’Égypte, le Kenya, le Nigeria et l’Afrique du Sud : protection des données, littératie IA et souveraineté numérique.",
+      "date_published": "2026-11-24T00:00:00Z",
+      "date_modified": "2026-11-24T00:00:00Z",
+      "language": "fr-FR",
+      "authors": [
+        {
+          "name": "Bamidele Aly",
+          "url": "https://bamidelealy.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://bamidelealy.com/de/notizen/afrika-ki-digitale-souveraenitaet-wirtschaftliche-transformation/",
+      "url": "https://bamidelealy.com/de/notizen/afrika-ki-digitale-souveraenitaet-wirtschaftliche-transformation/",
+      "title": "Jenseits generativer KI in Afrika | Bamidele Aly",
+      "summary": "Vergleichende Studie zu Marokko, Ägypten, Kenia, Nigeria und Südafrika über Datenschutz, maschinelles Lernen, KI-Kompetenz und digitale Souveränität.",
+      "content_text": "Vergleichende Studie zu Marokko, Ägypten, Kenia, Nigeria und Südafrika über Datenschutz, maschinelles Lernen, KI-Kompetenz und digitale Souveränität.",
+      "date_published": "2026-11-24T00:00:00Z",
+      "date_modified": "2026-11-24T00:00:00Z",
+      "language": "de-DE",
+      "authors": [
+        {
+          "name": "Bamidele Aly",
+          "url": "https://bamidelealy.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://bamidelealy.com/notes/governing-autonomous-finance/",
+      "url": "https://bamidelealy.com/notes/governing-autonomous-finance/",
+      "title": "Governing Autonomous Finance (RAAF Paper) | Bamidele Aly",
+      "summary": "Research paper comparing BIS, UK, Singapore and EU rules and proposing the Risk-Adjusted Autonomy Framework (RAAF) for ISDA/CSA agentic collateral workflows.",
+      "content_text": "Research paper comparing BIS, UK, Singapore and EU rules and proposing the Risk-Adjusted Autonomy Framework (RAAF) for ISDA/CSA agentic collateral workflows.",
+      "date_published": "2026-10-22T00:00:00Z",
+      "date_modified": "2026-10-22T00:00:00Z",
+      "language": "en-GB",
+      "authors": [
+        {
+          "name": "Bamidele Aly",
+          "url": "https://bamidelealy.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://bamidelealy.com/fr/notes/gouverner-la-finance-autonome/",
+      "url": "https://bamidelealy.com/fr/notes/gouverner-la-finance-autonome/",
+      "title": "Gouverner la finance autonome (cadre RAAF) | Bamidele Aly",
+      "summary": "Étude comparant les approches BRI, Royaume-Uni, Singapour et UE et proposant le cadre RAAF pour encadrer les agents d’IA dans la gestion du collatéral ISDA/CSA.",
+      "content_text": "Étude comparant les approches BRI, Royaume-Uni, Singapour et UE et proposant le cadre RAAF pour encadrer les agents d’IA dans la gestion du collatéral ISDA/CSA.",
+      "date_published": "2026-10-22T00:00:00Z",
+      "date_modified": "2026-10-22T00:00:00Z",
+      "language": "fr-FR",
+      "authors": [
+        {
+          "name": "Bamidele Aly",
+          "url": "https://bamidelealy.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://bamidelealy.com/de/notizen/autonome-finanzsysteme-regulieren/",
+      "url": "https://bamidelealy.com/de/notizen/autonome-finanzsysteme-regulieren/",
+      "title": "Autonome Finanzsysteme regulieren (RAAF) | Bamidele Aly",
+      "summary": "Forschungspapier zu BIZ-, UK-, Singapur- und EU-Aufsicht mit dem Risk-Adjusted Autonomy Framework (RAAF) für agentische ISDA/CSA-Sicherheitenprozesse.",
+      "content_text": "Forschungspapier zu BIZ-, UK-, Singapur- und EU-Aufsicht mit dem Risk-Adjusted Autonomy Framework (RAAF) für agentische ISDA/CSA-Sicherheitenprozesse.",
+      "date_published": "2026-10-22T00:00:00Z",
+      "date_modified": "2026-10-22T00:00:00Z",
+      "language": "de-DE",
+      "authors": [
+        {
+          "name": "Bamidele Aly",
+          "url": "https://bamidelealy.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://bamidelealy.com/notes/commercialising-quantum-global-2026/",
+      "url": "https://bamidelealy.com/notes/commercialising-quantum-global-2026/",
+      "title": "Commercialising Quantum Global 2026 Report | Bamidele Aly",
+      "summary": "Field report from Commercialising Quantum Global 2026 on post-quantum cryptography, AI-quantum compute convergence and operating models for financial controls.",
+      "content_text": "Field report from Commercialising Quantum Global 2026 on post-quantum cryptography, AI-quantum compute convergence and operating models for financial controls.",
+      "date_published": "2026-07-19T00:00:00Z",
+      "date_modified": "2026-07-19T00:00:00Z",
+      "language": "en-GB",
+      "authors": [
+        {
+          "name": "Bamidele Aly",
+          "url": "https://bamidelealy.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://bamidelealy.com/notes/commercialising-quantum-global-2026-day-2/",
+      "url": "https://bamidelealy.com/notes/commercialising-quantum-global-2026-day-2/",
+      "title": "Quantum Global 2026 Day 2: Q-Day & Finance | Bamidele Aly",
+      "summary": "Day 2 proceedings from Commercialising Quantum Global 2026 covering regulation, HSBC post-quantum readiness, PQC migration, photonics and banking use cases.",
+      "content_text": "Day 2 proceedings from Commercialising Quantum Global 2026 covering regulation, HSBC post-quantum readiness, PQC migration, photonics and banking use cases.",
+      "date_published": "2026-07-19T00:00:00Z",
+      "date_modified": "2026-07-19T00:00:00Z",
+      "language": "en-GB",
+      "authors": [
+        {
+          "name": "Bamidele Aly",
+          "url": "https://bamidelealy.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://bamidelealy.com/notes/commercialising-quantum-global-2026-day-1/",
+      "url": "https://bamidelealy.com/notes/commercialising-quantum-global-2026-day-1/",
+      "title": "Quantum Global 2026 Day 1: Platforms & AI | Bamidele Aly",
+      "summary": "Day 1 proceedings from Commercialising Quantum Global 2026 covering UK quantum strategy, hardware platforms, qubit modalities, sensing, standards and capital.",
+      "content_text": "Day 1 proceedings from Commercialising Quantum Global 2026 covering UK quantum strategy, hardware platforms, qubit modalities, sensing, standards and capital.",
+      "date_published": "2026-07-19T00:00:00Z",
+      "date_modified": "2026-07-19T00:00:00Z",
+      "language": "en-GB",
+      "authors": [
+        {
+          "name": "Bamidele Aly",
+          "url": "https://bamidelealy.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://bamidelealy.com/fr/notes/commercialisation-quantique-global-2026/",
+      "url": "https://bamidelealy.com/fr/notes/commercialisation-quantique-global-2026/",
+      "title": "Rapport Commercialising Quantum Global 2026 | Bamidele Aly",
+      "summary": "Rapport de terrain sur Commercialising Quantum Global 2026 : cryptographie post-quantique, convergence IA-quantique et feuilles de route pour la finance.",
+      "content_text": "Rapport de terrain sur Commercialising Quantum Global 2026 : cryptographie post-quantique, convergence IA-quantique et feuilles de route pour la finance.",
+      "date_published": "2026-07-19T00:00:00Z",
+      "date_modified": "2026-07-19T00:00:00Z",
+      "language": "fr-FR",
+      "authors": [
+        {
+          "name": "Bamidele Aly",
+          "url": "https://bamidelealy.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://bamidelealy.com/fr/notes/commercialisation-quantique-global-2026-jour-2/",
+      "url": "https://bamidelealy.com/fr/notes/commercialisation-quantique-global-2026-jour-2/",
+      "title": "Quantum Global 2026 Jour 2 : Q-Day et finance | Bamidele Aly",
+      "summary": "Compte rendu du Jour 2 de Commercialising Quantum Global 2026 : régulation, préparation post-quantique chez HSBC, migration PQC, photonique et cas bancaires.",
+      "content_text": "Compte rendu du Jour 2 de Commercialising Quantum Global 2026 : régulation, préparation post-quantique chez HSBC, migration PQC, photonique et cas bancaires.",
+      "date_published": "2026-07-19T00:00:00Z",
+      "date_modified": "2026-07-19T00:00:00Z",
+      "language": "fr-FR",
+      "authors": [
+        {
+          "name": "Bamidele Aly",
+          "url": "https://bamidelealy.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://bamidelealy.com/fr/notes/commercialisation-quantique-global-2026-jour-1/",
+      "url": "https://bamidelealy.com/fr/notes/commercialisation-quantique-global-2026-jour-1/",
+      "title": "Quantum Global 2026 Jour 1 : plateformes & IA | Bamidele Aly",
+      "summary": "Compte rendu du Jour 1 de Commercialising Quantum Global 2026 : stratégie britannique, plateformes matérielles, capteurs quantiques, normes et capital-risque.",
+      "content_text": "Compte rendu du Jour 1 de Commercialising Quantum Global 2026 : stratégie britannique, plateformes matérielles, capteurs quantiques, normes et capital-risque.",
+      "date_published": "2026-07-19T00:00:00Z",
+      "date_modified": "2026-07-19T00:00:00Z",
+      "language": "fr-FR",
+      "authors": [
+        {
+          "name": "Bamidele Aly",
+          "url": "https://bamidelealy.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://bamidelealy.com/de/notizen/commercialising-quantum-global-2026/",
+      "url": "https://bamidelealy.com/de/notizen/commercialising-quantum-global-2026/",
+      "title": "Commercialising Quantum Global 2026 Bericht | Bamidele Aly",
+      "summary": "Fachbericht zur Commercialising Quantum Global 2026 über Post-Quanten-Kryptografie, KI-Quanten-Konvergenz und Betriebsmodelle für Finanzinstitute.",
+      "content_text": "Fachbericht zur Commercialising Quantum Global 2026 über Post-Quanten-Kryptografie, KI-Quanten-Konvergenz und Betriebsmodelle für Finanzinstitute.",
+      "date_published": "2026-07-19T00:00:00Z",
+      "date_modified": "2026-07-19T00:00:00Z",
+      "language": "de-DE",
+      "authors": [
+        {
+          "name": "Bamidele Aly",
+          "url": "https://bamidelealy.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://bamidelealy.com/de/notizen/commercialising-quantum-global-2026-tag-2/",
+      "url": "https://bamidelealy.com/de/notizen/commercialising-quantum-global-2026-tag-2/",
+      "title": "Quantum Global 2026 Tag 2: Q-Day und Finanz | Bamidele Aly",
+      "summary": "Tag-2-Protokoll der Commercialising Quantum Global 2026 zu Regulierung, Post-Quanten-Bereitschaft bei HSBC, PQC-Migration, Photonik und Finanzanwendungen.",
+      "content_text": "Tag-2-Protokoll der Commercialising Quantum Global 2026 zu Regulierung, Post-Quanten-Bereitschaft bei HSBC, PQC-Migration, Photonik und Finanzanwendungen.",
+      "date_published": "2026-07-19T00:00:00Z",
+      "date_modified": "2026-07-19T00:00:00Z",
+      "language": "de-DE",
+      "authors": [
+        {
+          "name": "Bamidele Aly",
+          "url": "https://bamidelealy.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://bamidelealy.com/de/notizen/commercialising-quantum-global-2026-tag-1/",
+      "url": "https://bamidelealy.com/de/notizen/commercialising-quantum-global-2026-tag-1/",
+      "title": "Quantum Global 2026 Tag 1: Plattformen & KI | Bamidele Aly",
+      "summary": "Tag-1-Protokoll der Commercialising Quantum Global 2026 zu britischer Quantenstrategie, Hardware-Plattformen, Sensorik, Standards und Risikokapital.",
+      "content_text": "Tag-1-Protokoll der Commercialising Quantum Global 2026 zu britischer Quantenstrategie, Hardware-Plattformen, Sensorik, Standards und Risikokapital.",
+      "date_published": "2026-07-19T00:00:00Z",
+      "date_modified": "2026-07-19T00:00:00Z",
+      "language": "de-DE",
+      "authors": [
+        {
+          "name": "Bamidele Aly",
+          "url": "https://bamidelealy.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://bamidelealy.com/notes/ile-owo-design/",
+      "url": "https://bamidelealy.com/notes/ile-owo-design/",
+      "title": "Why Eight AI Agents Beat One IFRS Chatbot | Bamidele Aly",
+      "summary": "Design rationale for Ile Owo showing why a single chatbot fails accounting policy review and how eight specialised adversarial agents create an auditable trail.",
+      "content_text": "Design rationale for Ile Owo showing why a single chatbot fails accounting policy review and how eight specialised adversarial agents create an auditable trail.",
+      "date_published": "2026-05-16T00:00:00Z",
+      "date_modified": "2026-05-16T00:00:00Z",
+      "language": "en-GB",
+      "authors": [
+        {
+          "name": "Bamidele Aly",
+          "url": "https://bamidelealy.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://bamidelealy.com/notes/bank-of-biafra-project/",
+      "url": "https://bamidelealy.com/notes/bank-of-biafra-project/",
+      "title": "Bank of Biafra & Emergency Money (1967-1970) | Bamidele Aly",
+      "summary": "Economic history research on the Bank of Biafra and the Central Bank of Nigeria examining monetary sovereignty and wartime currency competition (1967-1970).",
+      "content_text": "Economic history research on the Bank of Biafra and the Central Bank of Nigeria examining monetary sovereignty and wartime currency competition (1967-1970).",
+      "date_published": "2026-05-16T00:00:00Z",
+      "date_modified": "2026-05-16T00:00:00Z",
+      "language": "en-GB",
+      "authors": [
+        {
+          "name": "Bamidele Aly",
+          "url": "https://bamidelealy.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://bamidelealy.com/notes/ai-governance-as-road/",
+      "url": "https://bamidelealy.com/notes/ai-governance-as-road/",
+      "title": "AI Governance Is the Road, Not the Speed Bump | Bamidele Aly",
+      "summary": "Why regulated financial institutions stall when treating AI governance as friction, and how risk-tiered controls enable safe production deployment at scale.",
+      "content_text": "Why regulated financial institutions stall when treating AI governance as friction, and how risk-tiered controls enable safe production deployment at scale.",
+      "date_published": "2026-05-16T00:00:00Z",
+      "date_modified": "2026-05-16T00:00:00Z",
+      "language": "en-GB",
+      "authors": [
+        {
+          "name": "Bamidele Aly",
+          "url": "https://bamidelealy.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://bamidelealy.com/fr/notes/projet-banque-biafra/",
+      "url": "https://bamidelealy.com/fr/notes/projet-banque-biafra/",
+      "title": "Banque du Biafra et monnaie d’urgence 1967-70 | Bamidele Aly",
+      "summary": "Projet de recherche en histoire économique sur la Banque du Biafra et la Banque centrale du Nigeria : souveraineté monétaire et guerre des monnaies (1967-1970).",
+      "content_text": "Projet de recherche en histoire économique sur la Banque du Biafra et la Banque centrale du Nigeria : souveraineté monétaire et guerre des monnaies (1967-1970).",
+      "date_published": "2026-05-16T00:00:00Z",
+      "date_modified": "2026-05-16T00:00:00Z",
+      "language": "fr-FR",
+      "authors": [
+        {
+          "name": "Bamidele Aly",
+          "url": "https://bamidelealy.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://bamidelealy.com/fr/notes/gouvernance-ia-comme-route/",
+      "url": "https://bamidelealy.com/fr/notes/gouvernance-ia-comme-route/",
+      "title": "La gouvernance IA est la route, pas un frein | Bamidele Aly",
+      "summary": "Pourquoi les banques échouent en traitant la gouvernance de l’IA comme une friction, et comment des contrôles gradués permettent le passage à l’échelle.",
+      "content_text": "Pourquoi les banques échouent en traitant la gouvernance de l’IA comme une friction, et comment des contrôles gradués permettent le passage à l’échelle.",
+      "date_published": "2026-05-16T00:00:00Z",
+      "date_modified": "2026-05-16T00:00:00Z",
+      "language": "fr-FR",
+      "authors": [
+        {
+          "name": "Bamidele Aly",
+          "url": "https://bamidelealy.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://bamidelealy.com/fr/notes/conception-ile-owo/",
+      "url": "https://bamidelealy.com/fr/notes/conception-ile-owo/",
+      "title": "Pourquoi huit agents IA plutôt qu’un chatbot | Bamidele Aly",
+      "summary": "Architecture d’Ile Owo expliquant pourquoi un chatbot unique échoue en doctrine comptable IFRS et comment huit agents contradictoires assurent la piste d’audit.",
+      "content_text": "Architecture d’Ile Owo expliquant pourquoi un chatbot unique échoue en doctrine comptable IFRS et comment huit agents contradictoires assurent la piste d’audit.",
+      "date_published": "2026-05-16T00:00:00Z",
+      "date_modified": "2026-05-16T00:00:00Z",
+      "language": "fr-FR",
+      "authors": [
+        {
+          "name": "Bamidele Aly",
+          "url": "https://bamidelealy.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://bamidelealy.com/de/notizen/projekt-bank-von-biafra/",
+      "url": "https://bamidelealy.com/de/notizen/projekt-bank-von-biafra/",
+      "title": "Bank von Biafra und Notgeld (1967 bis 1970) | Bamidele Aly",
+      "summary": "Wirtschaftshistorisches Forschungsprojekt zur Bank von Biafra und der Zentralbank Nigerias über Währungssouveränität in Kriegszeiten zwischen 1967 und 1970.",
+      "content_text": "Wirtschaftshistorisches Forschungsprojekt zur Bank von Biafra und der Zentralbank Nigerias über Währungssouveränität in Kriegszeiten zwischen 1967 und 1970.",
+      "date_published": "2026-05-16T00:00:00Z",
+      "date_modified": "2026-05-16T00:00:00Z",
+      "language": "de-DE",
+      "authors": [
+        {
+          "name": "Bamidele Aly",
+          "url": "https://bamidelealy.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://bamidelealy.com/de/notizen/ki-governance-als-strasse/",
+      "url": "https://bamidelealy.com/de/notizen/ki-governance-als-strasse/",
+      "title": "KI-Governance ist die Straße, keine Bremse | Bamidele Aly",
+      "summary": "Warum regulierte Banken scheitern, wenn sie KI-Governance als Hindernis betrachten, und wie risikogestufte Kontrollen skalierbare Finanz-KI ermöglichen.",
+      "content_text": "Warum regulierte Banken scheitern, wenn sie KI-Governance als Hindernis betrachten, und wie risikogestufte Kontrollen skalierbare Finanz-KI ermöglichen.",
+      "date_published": "2026-05-16T00:00:00Z",
+      "date_modified": "2026-05-16T00:00:00Z",
+      "language": "de-DE",
+      "authors": [
+        {
+          "name": "Bamidele Aly",
+          "url": "https://bamidelealy.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://bamidelealy.com/de/notizen/ile-owo-konzept/",
+      "url": "https://bamidelealy.com/de/notizen/ile-owo-konzept/",
+      "title": "Warum acht KI-Agenten einen Chatbot schlagen | Bamidele Aly",
+      "summary": "Designbegründung für Ile Owo: Warum ein einzelner Chatbot bei IFRS-Bilanzierungsfragen scheitert und acht spezialisierte Agenten prüfbare Ergebnisse liefern.",
+      "content_text": "Designbegründung für Ile Owo: Warum ein einzelner Chatbot bei IFRS-Bilanzierungsfragen scheitert und acht spezialisierte Agenten prüfbare Ergebnisse liefern.",
+      "date_published": "2026-05-16T00:00:00Z",
+      "date_modified": "2026-05-16T00:00:00Z",
+      "language": "de-DE",
+      "authors": [
+        {
+          "name": "Bamidele Aly",
+          "url": "https://bamidelealy.com/"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+# SPDX-FileCopyrightText: 2026 Bamidele Aly
+# SPDX-License-Identifier: MIT
+version = 1
+
+[[annotations]]
+path = [
+  "**/*.html",
+  "**/*.css",
+  "**/*.js",
+  "**/*.json",
+  "**/*.jsonc",
+  "**/*.xml",
+  "**/*.txt",
+  "**/*.svg",
+  "**/*.ico",
+  "**/*.png",
+  "**/*.jpg",
+  "**/*.jpeg",
+  "**/*.webp",
+  "**/*.avif",
+  "**/*.woff2",
+  "**/*.pdf",
+  "**/*.gif",
+  "CNAME",
+  "LICENSE",
+  "VERSION",
+  "_headers",
+  "_redirects",
+  "content/**/*.md",
+  "public/**",
+  ".github/pull_request_template.md",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Bamidele Aly"
+SPDX-License-Identifier = "MIT"

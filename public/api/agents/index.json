@@ -1,0 +1,21 @@
+{
+  "api": "ssg-agent-api",
+  "counts": {
+    "posts": 51,
+    "topics": 0
+  },
+  "links": {
+    "index": "https://bamidelealy.com/api/agents/index.json",
+    "person": "https://bamidelealy.com/api/agents/person.json",
+    "posts": "https://bamidelealy.com/api/agents/posts.json",
+    "topics": "https://bamidelealy.com/api/agents/topics.json"
+  },
+  "site": {
+    "description": "Bamidele Aly works on AI model risk governance, Product Control, finance transformation, West African economic history and creative studio practice.",
+    "language": "en-GB",
+    "name": "Bamidele Aly",
+    "title": "Bamidele Aly | AI Governance, Product Control & History",
+    "url": "https://bamidelealy.com"
+  },
+  "version": "0.0.77"
+}
