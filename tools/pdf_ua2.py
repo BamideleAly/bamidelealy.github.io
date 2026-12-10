@@ -184,17 +184,21 @@ def _wrap_grouping_inlines(
     return new_k
 
 
+def _is_lbl(item: object) -> bool:
+    return _is_struct_elem(item) and str(item.get("/S")) == "/Lbl"
+
+
+def _is_lbl_or_lbody(item: object) -> bool:
+    return _is_struct_elem(item) and str(item.get("/S")) in ("/Lbl", "/LBody")
+
+
 def _normalize_list_item(
     pdf: pikepdf.Pdf, elem: Dictionary, ns2: Dictionary, k_list: list[object]
 ) -> list[object]:
-    if not k_list or all(
-        _is_struct_elem(c) and str(c.get("/S")) in ("/Lbl", "/LBody") for c in k_list
-    ):
+    if not k_list or all(_is_lbl_or_lbody(c) for c in k_list):
         return k_list
-    lbls = [c for c in k_list if _is_struct_elem(c) and str(c.get("/S")) == "/Lbl"]
-    rest = [
-        c for c in k_list if not (_is_struct_elem(c) and str(c.get("/S")) == "/Lbl")
-    ]
+    lbls = [c for c in k_list if _is_lbl(c)]
+    rest = [c for c in k_list if not _is_lbl(c)]
     out = list(lbls)
     if rest:
         out.append(_make_elem(pdf, "/LBody", ns2, elem, rest))
