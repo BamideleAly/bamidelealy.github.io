@@ -16,7 +16,7 @@
   <a href="https://bamidelealy.com/"><img src="https://img.shields.io/website?url=https%3A%2F%2Fbamidelealy.com%2F&style=for-the-badge&labelColor=555555&label=bamidelealy.com" alt="Website" height="28" /></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/BamideleAly/bamidelealy.github.io"><img src="https://img.shields.io/ossf-scorecard/github.com/BamideleAly/bamidelealy.github.io?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge" alt="License: MIT" height="28" /></a>
-  <a href="https://github.com/BamideleAly/bamidelealy.github.io/blob/main/docs/POLICIES.md"><img src="https://img.shields.io/badge/SSG-0.0.77-145239.svg?style=for-the-badge&logo=rust" alt="SSG 0.0.77" height="28" /></a>
+  <a href="docs/POLICIES.md"><img src="https://img.shields.io/badge/SSG-0.0.77-145239.svg?style=for-the-badge&logo=rust" alt="SSG 0.0.77" height="28" /></a>
 </p>
 
 <p align="center">

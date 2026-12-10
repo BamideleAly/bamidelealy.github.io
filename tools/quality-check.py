@@ -13,11 +13,6 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
-ROOT = Path(__file__).resolve().parents[1]
-PUBLIC_DIR = ROOT / "public"
-if str(ROOT / "tools") not in sys.path:
-    sys.path.insert(0, str(ROOT / "tools"))
-
 from quality_media import (
     check_article_assets,
     check_contrast_tokens,
@@ -29,6 +24,9 @@ from quality_media import (
     jpeg_dimensions,
     webp_dimensions,
 )
+
+ROOT = Path(__file__).resolve().parents[1]
+PUBLIC_DIR = ROOT / "public"
 
 __all__ = [
     "PageParser",

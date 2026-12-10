@@ -62,6 +62,19 @@ class StandardsScriptsTests(unittest.TestCase):
             ),
             0,
         )
+        with tempfile.TemporaryDirectory() as tmp:
+            pub = Path(tmp)
+            sample = pub / "404.html"
+            sample.write_text(
+                '<!DOCTYPE html><html lang="en-GB"><head><title>404</title>'
+                '<link rel="sbom" href="/sbom.cdx.json">\n</head><body></body></html>',
+                encoding="utf-8",
+            )
+            post_build.normalize_html_file(sample, pub)
+            pass_one = sample.read_text(encoding="utf-8")
+            post_build.normalize_html_file(sample, pub)
+            pass_two = sample.read_text(encoding="utf-8")
+            self.assertEqual(pass_one, pass_two)
         self.assertEqual(post_build.main(), 0)
         self.assertEqual(check_seo.main([str(ROOT / "public")]), 0)
 

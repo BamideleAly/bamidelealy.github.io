@@ -60,6 +60,7 @@ label_theme: "Design"
 label_theme_system: "System"
 label_theme_light: "Hell"
 label_theme_dark: "Dunkel"
+label_by: "Von"
 label_published: "Veröffentlicht am"
 label_download_pdf: "PDF herunterladen (PDF/A-4f)"
 label_print_digital: "Barrierefreie digitale Version"
@@ -102,48 +103,48 @@ form_reveal_aria: "E-Mail-Adresse anzeigen"
 <span class="essay-eyebrow">KI-Governance &amp; Forschung</span>
 <h2>Jenseits generativer KI: Datenschutz, technologische Handlungsfähigkeit und inklusive wirtschaftliche Transformation in Afrika.</h2>
 <p>Interdisziplinäres Forschungsprojekt dazu, wie Marokko, Ägypten, Kenia, Nigeria und Südafrika Fortschritte in Datenschutz, maschinellem Lernen, KI-Kompetenz und sprachlicher Inklusion nutzen können, um digitale Souveränität und inklusive wirtschaftliche Transformation zu stärken.</p>
-<span class="note-meta">Laufende Forschung · 5 Min. · November 2026</span>
+<span class="note-meta">Bamidele Aly · Laufende Forschung · 5 Min. · November 2026</span>
 </a>
 <a class="note-card" href="/de/notizen/autonome-finanzsysteme-regulieren/">
 <span class="essay-eyebrow">Forschungspapier</span>
 <h2>Autonome Finanzsysteme regulieren: Datenvertrauen, Verantwortlichkeit von KI-Agenten und aufsichtliche Resilienz.</h2>
 <p>Vergleichende Untersuchung von BIZ-Analysen sowie Regulierungsansätzen aus Großbritannien, Singapur und der EU mit dem vorgeschlagenen Risk-Adjusted Autonomy Framework (RAAF) am Beispiel eines ISDA/CSA-Sicherheitenprozesses.</p>
-<span class="note-meta">22 Min. · Oktober 2026</span>
+<span class="note-meta">Bamidele Aly · 22 Min. · Oktober 2026</span>
 </a>
 <a class="note-card" href="/de/notizen/commercialising-quantum-global-2026/">
 <span class="essay-eyebrow">Feldbericht</span>
 <h2>Commercialising Quantum Global 2026: Was die Finanzfunktion jetzt tun sollte.</h2>
 <p>Eine thesenorientierte Synthese aus zwei Tagen Quanten-Vorträgen, Interviews und Panels, mit praktischen Implikationen für Product Control, Financial Control und Business Finance.</p>
-<span class="note-meta">18 Min. · Juli 2026</span>
+<span class="note-meta">Bamidele Aly · 18 Min. · Juli 2026</span>
 </a>
 <a class="note-card" href="/de/notizen/commercialising-quantum-global-2026-tag-1/">
 <span class="essay-eyebrow">Bericht</span>
 <h2>Tag 1: Versprechen, Plattformen und Ökosysteme.</h2>
 <p>Chronologische Rekonstruktion des ersten Tages: UK-Strategie, Plattformen, Ökosysteme, KI-Konvergenz, Sensorik, Standards und Risikokapital.</p>
-<span class="note-meta">12 Min. · Juli 2026</span>
+<span class="note-meta">Bamidele Aly · 12 Min. · Juli 2026</span>
 </a>
 <a class="note-card" href="/de/notizen/commercialising-quantum-global-2026-tag-2/">
 <span class="essay-eyebrow">Bericht</span>
 <h2>Tag 2: Regulierung, Q-Day und Finance.</h2>
 <p>Chronologische Rekonstruktion des zweiten Tages: Regulierung, HSBC-Reife, PQC, Photonik, Software, Finance Use Cases und KI-Konvergenz.</p>
-<span class="note-meta">13 Min. · Juli 2026</span>
+<span class="note-meta">Bamidele Aly · 13 Min. · Juli 2026</span>
 </a>
 <a class="note-card" href="/de/notizen/ile-owo-konzept/">
 <span class="essay-eyebrow">Angewandte KI</span>
 <h2>Warum acht Agenten und nicht ein Chatbot.</h2>
 <p>Das Einzel-Chatbot-Muster scheitert an genau den Prüfungen, die ein Bilanzierungs-Policy-Team einem Junior abverlangt. Acht Agenten bestehen drei davon.</p>
-<span class="note-meta">7 Min. · Mai 2026</span>
+<span class="note-meta">Bamidele Aly · 7 Min. · Mai 2026</span>
 </a>
 <a class="note-card" href="/de/notizen/ki-governance-als-strasse/">
 <span class="essay-eyebrow">KI-Governance</span>
 <h2>Governance ist die Straße, nicht die Bremsschwelle.</h2>
 <p>Der häufigste Fehlerfall bei der Einführung regulierter KI ist, Governance als Reibung zu behandeln. Der Rahmenwechsel, der es zum Laufen bringt.</p>
-<span class="note-meta">6 Min. · Mai 2026</span>
+<span class="note-meta">Bamidele Aly · 6 Min. · Mai 2026</span>
 </a>
 <a class="note-card" href="/de/notizen/projekt-bank-von-biafra/">
 <span class="essay-eyebrow">Wirtschaftsgeschichte</span>
 <h2>Notgeld und Gegen-Geld, 1967–1970.</h2>
 <p>Was geschieht mit einer Währung, wenn die territoriale Kontrolle der Emittentin bestritten wird? Eine Projektseite zur Forschung.</p>
-<span class="note-meta">In Vorbereitung · Mai 2026</span>
+<span class="note-meta">Bamidele Aly · In Vorbereitung · Mai 2026</span>
 </a>
 </div>

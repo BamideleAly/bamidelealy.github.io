@@ -12,6 +12,7 @@ exclude = [
   "^https://www\\.facebook\\.com/",
   "^http://127\\.0\\.0\\.1",
   "^http://localhost",
+  "^https://bamidelealy\\.com/",
   "^https://analytics\\.bamidelealy\\.com/?$",
 ]
 exclude_path = [

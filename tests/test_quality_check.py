@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import sys
 import unittest
 from pathlib import Path
 
@@ -14,6 +15,9 @@ PUBLIC = ROOT / "public"
 
 
 def _load_module(name: str, rel_path: str):
+    parent = str((ROOT / rel_path).parent)
+    if parent not in sys.path:
+        sys.path.insert(0, parent)
     spec = importlib.util.spec_from_file_location(name, ROOT / rel_path)
     assert spec and spec.loader
     module = importlib.util.module_from_spec(spec)

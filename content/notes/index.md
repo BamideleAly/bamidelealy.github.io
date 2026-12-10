@@ -60,6 +60,7 @@ label_theme: "Theme"
 label_theme_system: "System"
 label_theme_light: "Light"
 label_theme_dark: "Dark"
+label_by: "By"
 label_published: "Published"
 label_download_pdf: "Download PDF (PDF/A-4f)"
 label_print_digital: "Accessible digital version"
@@ -102,48 +103,48 @@ form_reveal_aria: "Reveal email address"
 <span class="essay-eyebrow">AI Governance &amp; Research</span>
 <h2>Beyond Generative AI: Data Protection, Technological Agency and Inclusive Economic Transformation in Africa.</h2>
 <p>An interdisciplinary research project examining how Morocco, Egypt, Kenya, Nigeria and South Africa can leverage advancements in data protection, machine learning, AI literacy and linguistic inclusion to strengthen digital sovereignty and achieve inclusive economic transformation. The research moves beyond generative AI and homogeneous representations of Africa to examine national capabilities, domestic innovation and citizen empowerment.</p>
-<span class="note-meta">Ongoing research · 5 min read · November 2026</span>
+<span class="note-meta">Bamidele Aly · Ongoing research · 5 min read · November 2026</span>
 </a>
 <a class="note-card" href="/notes/governing-autonomous-finance/">
 <span class="essay-eyebrow">Research Paper</span>
 <h2>Governing Autonomous Finance: Data Trust, AI Agent Accountability and Prudential Resilience.</h2>
 <p>Comparative analysis of BIS insights and regulatory approaches in the UK, Singapore and the EU, proposing a Risk-Adjusted Autonomy Framework (RAAF) illustrated through an ISDA/CSA collateral-management workflow.</p>
-<span class="note-meta">22 min read · October 2026</span>
+<span class="note-meta">Bamidele Aly · 22 min read · October 2026</span>
 </a>
 <a class="note-card" href="/notes/commercialising-quantum-global-2026/">
 <span class="essay-eyebrow">Field Report</span>
 <h2>Commercialising Quantum Global 2026: what finance should do now.</h2>
 <p>A thesis-led synthesis of two days of quantum lectures, interviews and panels, with practical implications for Product Control, Financial Control and Business Finance.</p>
-<span class="note-meta">18 min read · July 2026</span>
+<span class="note-meta">Bamidele Aly · 18 min read · July 2026</span>
 </a>
 <a class="note-card" href="/notes/commercialising-quantum-global-2026-day-1/">
 <span class="essay-eyebrow">Proceedings</span>
 <h2>Day 1: promise, platforms and ecosystems.</h2>
 <p>A chronological reconstruction of the first day: UK strategy, platform choices, qubit villages, AI convergence, sensing, standards and venture capital.</p>
-<span class="note-meta">16 min read · July 2026</span>
+<span class="note-meta">Bamidele Aly · 16 min read · July 2026</span>
 </a>
 <a class="note-card" href="/notes/commercialising-quantum-global-2026-day-2/">
 <span class="essay-eyebrow">Proceedings</span>
 <h2>Day 2: regulation, Q-Day and finance.</h2>
 <p>A chronological reconstruction of the second day: regulation, HSBC readiness, PQC, photonics, software abstraction, finance use cases and AI convergence.</p>
-<span class="note-meta">17 min read · July 2026</span>
+<span class="note-meta">Bamidele Aly · 17 min read · July 2026</span>
 </a>
 <a class="note-card" href="/notes/ile-owo-design/">
 <span class="essay-eyebrow">Applied AI</span>
 <h2>Why eight agents, and not one chatbot.</h2>
 <p>The single-chatbot pattern fails the specific tests an accounting policy team puts a junior member through. Eight agents pass three of them.</p>
-<span class="note-meta">7 min read · May 2026</span>
+<span class="note-meta">Bamidele Aly · 7 min read · May 2026</span>
 </a>
 <a class="note-card" href="/notes/ai-governance-as-road/">
 <span class="essay-eyebrow">AI Governance</span>
 <h2>Governance is the road, not the speed bump.</h2>
 <p>The most common failure mode in regulated AI adoption is treating governance as friction. The framing flip that makes it work.</p>
-<span class="note-meta">6 min read · May 2026</span>
+<span class="note-meta">Bamidele Aly · 6 min read · May 2026</span>
 </a>
 <a class="note-card" href="/notes/bank-of-biafra-project/">
 <span class="essay-eyebrow">Economic History</span>
 <h2>Emergency money and counter-money, 1967–1970.</h2>
 <p>What happens to a currency when the issuing authority's territorial control is contested? A research project page.</p>
-<span class="note-meta">In preparation · May 2026</span>
+<span class="note-meta">Bamidele Aly · In preparation · May 2026</span>
 </a>
 </div>

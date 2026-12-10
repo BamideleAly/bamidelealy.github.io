@@ -57,7 +57,7 @@ NESTED_STRAYS = (
     "rss.xml",
 )
 STRIP_HEAD_RE = re.compile(
-    r'\s*(?:<meta[^>]*\bname="robots"[^>]*>'
+    r'\s*(?:<meta[^>]*\bname="(?:robots|author)"[^>]*>'
     r'|<link[^>]*\brel="canonical"[^>]*>'
     r"|<link[^>]*\bhreflang=[^>]*>"
     r'|<meta[^>]*\b(?:property|name)="(?:og:title|og:description|og:type|og:url|og:locale'
@@ -151,7 +151,10 @@ def _build_robots_and_links(url: str, rel: str, alts: dict[str, str]) -> list[st
         if is_noindex
         else "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
     )
-    tags = [f'<meta name="robots" content="{robots}" />']
+    tags = [
+        f'<meta name="robots" content="{robots}" />',
+        '<meta name="author" content="Bamidele Aly" />',
+    ]
     if not is_404:
         tags.append(f'<link rel="canonical" href="{url}" />')
     if not is_noindex and {"en-GB", "fr-FR", "de-DE"} <= alts.keys():
@@ -224,7 +227,7 @@ def normalize_html_file(html_path: Path, pub: Path) -> dict[str, object] | None:
 
     head_end = text.find("</head>")
     if head_end != -1:
-        head_clean = STRIP_HEAD_RE.sub("", text[:head_end])
+        head_clean = STRIP_HEAD_RE.sub("", text[:head_end]).rstrip()
         meta = (
             html.escape(title_raw, quote=True),
             html.escape(desc_raw, quote=True),
