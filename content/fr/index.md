@@ -29,9 +29,28 @@ card_three_eyebrow: "Rapport de terrain"
 card_three_title: "Commercialising Quantum Global 2026"
 card_three_url: "/fr/notes/commercialisation-quantique-global-2026/"
 card_three_blurb: "Cryptographie post-quantique, convergence IA-quantique et modèle opérationnel pour les fonctions finance et contrôle."
+nav_home: "true"
 # --- brand keys (scripts/brand_sync.py) ---
 name: "Bamidele Aly"
 short_name: "BA"
+alt_base_url: "https://bamidelealy.com"
+brand_label: "BAMIDELE ALY"
+hero_image: "bamidele-aly-studio.webp"
+studio_image: "bamidele-studio.webp"
+og_image_type: "image/jpeg"
+favicon_ico: "favicon.ico"
+icon_apple: "assets/icons/apple-touch-icon.png"
+csp_connect: "https://formspree.io https://analytics.bamidelealy.com"
+analytics_endpoint: "https://analytics.bamidelealy.com/"
+social_url: "https://www.linkedin.com/in/bamidelealy/"
+maker_url: "https://sebastienrousseau.com/"
+maker_label: "Website by Sébastien Rousseau"
+form_mailto_b64: "ZGVsZV9hbHlAeWFob28uZnI="
+person_gender: "Female"
+person_job_title: "Automation and Innovation SME, Product Control"
+person_knows_about: "[\"AI Model Risk Governance\", \"Product Control\", \"Finance Transformation\", \"Credit Risk\", \"West African Economic History\"]"
+has_de: "true"
+has_pdf: "true"
 author: "Bamidele Aly"
 copyright_year: "2026"
 base_path: "/"
@@ -48,6 +67,9 @@ fr_current: " aria-current=\"true\""
 de_current: ""
 label_made_with: "Réalisé avec SSG"
 label_skip: "Aller au contenu principal"
+label_nav: "Navigation principale"
+label_open_nav: "Ouvrir la navigation"
+label_to_dark: "Passer au thème sombre"
 label_home: "Accueil"
 label_langs: "Langue"
 label_projects: "Projets"
@@ -113,7 +135,8 @@ form_reveal: "Afficher l’e-mail"
 form_reveal_aria: "Révéler l’adresse e-mail"
 ---
 
-<div class="stack">
+<section class="trusted-section" aria-label="Institutions et événements sélectionnés">
+<div class="container">
 <p class="trusted-label">Institutions et événements sélectionnés</p>
 <div class="trusted-strip">
 <span class="trusted-item">HSBC</span>
@@ -124,13 +147,19 @@ form_reveal_aria: "Révéler l’adresse e-mail"
 <span class="trusted-item">UK Endorsement Board</span>
 </div>
 </div>
-<div class="stack">
+</section>
+
+<section class="intro" aria-labelledby="welcome-heading">
+<div class="container intro-body">
 <p class="section-eyebrow">Bienvenue</p>
 <h2 id="welcome-heading">Je travaille au croisement des contrôles financiers, de l’IA appliquée et de l’histoire économique.</h2>
 <p>Chez HSBC, je suis Automation and Innovation SME au Product Control, centrée sur la gouvernance du risque de modèles d’IA : la question pratique de l’adoption de l’IA générative par les banques sans rompre avec les cadres prudentiels qui assurent leur solvabilité.</p>
 <p>Je développe également Ile Owo, un système-conseiller IFRS et IAS à huit agents qui reproduit le fonctionnement d’une équipe professionnelle de doctrine comptable.</p>
 </div>
-<div class="stack">
+</section>
+
+<section class="expertise" aria-labelledby="expertise-heading">
+<div class="container">
 <p class="section-eyebrow">Expertises clés</p>
 <h2 id="expertise-heading" class="section-title">Gouvernance, transformation et risque.</h2>
 <div class="grid grid-cols-12 card-grid">
@@ -148,7 +177,34 @@ form_reveal_aria: "Révéler l’adresse e-mail"
 </article>
 </div>
 </div>
-<div class="stack">
+</section>
+
+<section class="content-section" aria-labelledby="recent-notes-heading">
+<div class="container">
+<p class="section-eyebrow">Recherches &amp; Rapports récents</p>
+<h2 id="recent-notes-heading" class="section-title">Publications récentes par Bamidele Aly.</h2>
+<div class="grid grid-cols-12 card-grid">
+<article class="card feature-card col-span-4">
+<p class="section-eyebrow">Gouvernance de l’IA &amp; Recherche</p>
+<h3><a href="/fr/notes/afrique-ia-souverainete-numerique-transformation-economique/">Au-delà de l’IA générative en Afrique</a></h3>
+<p>Recherche comparative sur le Maroc, l’Égypte, le Kenya, le Nigeria et l’Afrique du Sud autour de la protection des données et de la souveraineté numérique.</p>
+</article>
+<article class="card feature-card col-span-4">
+<p class="section-eyebrow">Document de recherche</p>
+<h3><a href="/fr/notes/gouverner-la-finance-autonome/">Gouverner la finance autonome (RAAF)</a></h3>
+<p>Analyse comparative BRI, Royaume-Uni, Singapour et UE proposant le cadre d’autonomie ajustée au risque appliqué aux flux de collatéral ISDA/CSA.</p>
+</article>
+<article class="card feature-card col-span-4">
+<p class="section-eyebrow">Rapport de terrain</p>
+<h3><a href="/fr/notes/commercialisation-quantique-global-2026/">Commercialising Quantum Global 2026</a></h3>
+<p>Cryptographie post-quantique, convergence IA-quantique et préparation opérationnelle pour Product Control et Business Finance.</p>
+</article>
+</div>
+</div>
+</section>
+
+<section class="feature-project" aria-labelledby="featured-heading">
+<div class="container grid grid-cols-12 split-grid">
 <div class="col-span-5">
 <p class="section-eyebrow">Projet phare</p>
 <h2 id="featured-heading">Ile Owo</h2>
@@ -160,14 +216,20 @@ form_reveal_aria: "Révéler l’adresse e-mail"
 <a class="text-link" href="/fr/projets/#architecture-ile-owo">Explorer l’architecture <span aria-hidden="true">→</span></a>
 </div>
 </div>
-<div class="stack">
+</section>
+
+<section class="approach" aria-labelledby="approach-heading">
+<div class="container narrow">
 <p class="section-eyebrow">Ma méthode</p>
 <h2 id="approach-heading">Les systèmes financiers sont des infrastructures.</h2>
 <p>L’essentiel des conseils sur « l’IA pour la finance » relève de deux camps : des ingénieurs qui ne comprennent pas pourquoi les régulateurs s’inquiètent, ou des professionnels du risque qui ne comprennent pas ce que la technologie peut réellement faire. Les deux camps publient ensuite des cadres que l’autre camp ne peut pas utiliser.</p>
 <p>Mon travail repose sur une conviction précise : la question qui compte à l’arrivée d’une nouvelle technologie est la même que celle qui se posait quand le papier-monnaie a remplacé l’espèce, quand les banques coloniales ont remplacé les maisons de commerce, ou quand SWIFT a remplacé le télex. Comment ce système absorbe-t-il un choc pour lequel il n’avait pas été conçu ?</p>
 <p><a class="text-link" href="/fr/notes/gouvernance-ia-comme-route/">Lire la suite : la gouvernance est la route, pas le ralentisseur <span aria-hidden="true">→</span></a></p>
 </div>
-<div class="stack">
+</section>
+
+<section class="speaking" aria-labelledby="speaking-heading">
+<div class="container">
 <p class="section-eyebrow">Prises de parole</p>
 <h2 id="speaking-heading" class="section-title">Participations choisies à des tables rondes.</h2>
 <div class="timeline">
@@ -188,10 +250,14 @@ form_reveal_aria: "Révéler l’adresse e-mail"
 </article>
 </div>
 </div>
-<div class="stack">
+</section>
+
+<section class="contact-band" aria-labelledby="contact-heading">
+<div class="container contact-inner">
 <div>
 <p class="section-eyebrow">Contact</p>
 <h2 id="contact-heading">Ouverte à un petit nombre d’échanges extérieurs chaque trimestre.</h2>
 </div>
 <a class="btn-primary light" href="/fr/contact/">Prendre contact</a>
 </div>
+</section>

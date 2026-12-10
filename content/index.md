@@ -29,9 +29,28 @@ card_three_eyebrow: "Field Report"
 card_three_title: "Commercialising Quantum Global 2026"
 card_three_url: "/notes/commercialising-quantum-global-2026/"
 card_three_blurb: "Post-quantum cryptography, AI-quantum compute convergence and practical readiness for Product Control and Business Finance."
+nav_home: "true"
 # --- brand keys (scripts/brand_sync.py) ---
 name: "Bamidele Aly"
 short_name: "BA"
+alt_base_url: "https://bamidelealy.com"
+brand_label: "BAMIDELE ALY"
+hero_image: "bamidele-aly-studio.webp"
+studio_image: "bamidele-studio.webp"
+og_image_type: "image/jpeg"
+favicon_ico: "favicon.ico"
+icon_apple: "assets/icons/apple-touch-icon.png"
+csp_connect: "https://formspree.io https://analytics.bamidelealy.com"
+analytics_endpoint: "https://analytics.bamidelealy.com/"
+social_url: "https://www.linkedin.com/in/bamidelealy/"
+maker_url: "https://sebastienrousseau.com/"
+maker_label: "Website by Sébastien Rousseau"
+form_mailto_b64: "ZGVsZV9hbHlAeWFob28uZnI="
+person_gender: "Female"
+person_job_title: "Automation and Innovation SME, Product Control"
+person_knows_about: "[\"AI Model Risk Governance\", \"Product Control\", \"Finance Transformation\", \"Credit Risk\", \"West African Economic History\"]"
+has_de: "true"
+has_pdf: "true"
 author: "Bamidele Aly"
 copyright_year: "2026"
 base_path: "/"
@@ -48,6 +67,9 @@ fr_current: ""
 de_current: ""
 label_made_with: "Made with SSG"
 label_skip: "Skip to main content"
+label_nav: "Primary navigation"
+label_open_nav: "Open navigation"
+label_to_dark: "Switch to dark theme"
 label_home: "Home"
 label_langs: "Language"
 label_projects: "Projects"
@@ -113,7 +135,8 @@ form_reveal: "Show email"
 form_reveal_aria: "Reveal email address"
 ---
 
-<div class="stack">
+<section class="trusted-section" aria-label="Selected institutions and venues">
+<div class="container">
 <p class="trusted-label">Selected venues and institutions</p>
 <div class="trusted-strip">
 <span class="trusted-item">HSBC</span>
@@ -124,13 +147,19 @@ form_reveal_aria: "Reveal email address"
 <span class="trusted-item">UK Endorsement Board</span>
 </div>
 </div>
-<div class="stack">
+</section>
+
+<section class="intro" aria-labelledby="welcome-heading">
+<div class="container intro-body">
 <p class="section-eyebrow">Welcome</p>
 <h2 id="welcome-heading">I work at the intersection of financial controls, applied AI and economic history.</h2>
 <p>At HSBC, I am the Automation and Innovation SME in Product Control, focused on AI Model Risk Governance: the practical question of how banks adopt generative AI without breaking the regulatory frameworks that keep them solvent.</p>
 <p>I am also developing Ile Owo, an eight-agent IFRS and IAS advisory system that mirrors the workflow of a professional accounting policy team.</p>
 </div>
-<div class="stack">
+</section>
+
+<section class="expertise" aria-labelledby="expertise-heading">
+<div class="container">
 <p class="section-eyebrow">Core Expertise</p>
 <h2 id="expertise-heading" class="section-title">Governance, transformation and risk.</h2>
 <div class="grid grid-cols-12 card-grid">
@@ -148,7 +177,34 @@ form_reveal_aria: "Reveal email address"
 </article>
 </div>
 </div>
-<div class="stack">
+</section>
+
+<section class="content-section" aria-labelledby="recent-notes-heading">
+<div class="container">
+<p class="section-eyebrow">Latest Research &amp; Field Reports</p>
+<h2 id="recent-notes-heading" class="section-title">Recent papers and notes by Bamidele Aly.</h2>
+<div class="grid grid-cols-12 card-grid">
+<article class="card feature-card col-span-4">
+<p class="section-eyebrow">AI Governance &amp; Research</p>
+<h3><a href="/notes/africa-ai-digital-sovereignty-economic-transformation/">Beyond Generative AI in Africa</a></h3>
+<p>Comparative research examining how Morocco, Egypt, Kenya, Nigeria and South Africa build data protection, AI literacy, linguistic inclusion and digital sovereignty.</p>
+</article>
+<article class="card feature-card col-span-4">
+<p class="section-eyebrow">Research Paper</p>
+<h3><a href="/notes/governing-autonomous-finance/">Governing Autonomous Finance (RAAF)</a></h3>
+<p>Comparative BIS, UK, Singapore and EU analysis proposing the Risk-Adjusted Autonomy Framework for ISDA/CSA agentic collateral workflows.</p>
+</article>
+<article class="card feature-card col-span-4">
+<p class="section-eyebrow">Field Report</p>
+<h3><a href="/notes/commercialising-quantum-global-2026/">Commercialising Quantum Global 2026</a></h3>
+<p>Post-quantum cryptography, AI-quantum compute convergence and practical readiness for Product Control and Business Finance.</p>
+</article>
+</div>
+</div>
+</section>
+
+<section class="feature-project" aria-labelledby="featured-heading">
+<div class="container grid grid-cols-12 split-grid">
 <div class="col-span-5">
 <p class="section-eyebrow">Featured Project</p>
 <h2 id="featured-heading">Ile Owo</h2>
@@ -160,14 +216,20 @@ form_reveal_aria: "Reveal email address"
 <a class="text-link" href="/projects/#ile-owo-architecture">Explore the architecture <span aria-hidden="true">→</span></a>
 </div>
 </div>
-<div class="stack">
+</section>
+
+<section class="approach" aria-labelledby="approach-heading">
+<div class="container narrow">
 <p class="section-eyebrow">How I Work</p>
 <h2 id="approach-heading">Financial systems are infrastructure.</h2>
 <p>Most "AI for finance" advice falls into one of two camps: engineers who do not understand why regulators are nervous, or risk professionals who do not understand what the technology can actually do. Both camps then write frameworks the other camp cannot use.</p>
 <p>My work is grounded in a specific belief: the question that matters when new technology arrives is the same one that mattered when paper money replaced specie, when colonial banks replaced trading houses and when SWIFT replaced telex. How does this absorb a shock it was not designed for?</p>
 <p><a class="text-link" href="/notes/ai-governance-as-road/">Read more: governance is the road, not the speed bump <span aria-hidden="true">→</span></a></p>
 </div>
-<div class="stack">
+</section>
+
+<section class="speaking" aria-labelledby="speaking-heading">
+<div class="container">
 <p class="section-eyebrow">Speaking</p>
 <h2 id="speaking-heading" class="section-title">Selected panel engagements.</h2>
 <div class="timeline">
@@ -188,10 +250,14 @@ form_reveal_aria: "Reveal email address"
 </article>
 </div>
 </div>
-<div class="stack">
+</section>
+
+<section class="contact-band" aria-labelledby="contact-heading">
+<div class="container contact-inner">
 <div>
 <p class="section-eyebrow">Contact</p>
 <h2 id="contact-heading">Open to a small number of outside conversations each quarter.</h2>
 </div>
 <a class="btn-primary light" href="/contact/">Get in touch</a>
 </div>
+</section>

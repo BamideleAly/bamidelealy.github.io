@@ -1,7 +1,7 @@
 <!-- SPDX-FileCopyrightText: 2026 Bamidele Aly -->
 <!-- SPDX-License-Identifier: MIT -->
 
-# ADR 0001: Rust SSG 0.0.77 and Atlas Theme Static Compilation with Cloudflare Workers and PDF/A-4f Assets
+# ADR 0001: Rust SSG 0.0.77 and Counsel Theme Static Compilation with Cloudflare Workers and PDF/A-4f Assets
 
 - **Status**: Accepted
 - **Date**: 2026-12-10
@@ -19,13 +19,13 @@ Three architectural requirements governed the `v0.0.4` platform upgrade under `s
 
 ## Decision
 
-1. **Compile the site with Rust `ssg 0.0.77` pinned in `mise.toml` (`"cargo:ssg" = "0.0.77"`) and the `Atlas` theme (`_layouts/`, adapted from `themes/atlas` in `sebastienrousseau/ssg-themes.github.io`)**, backed by `brand.toml` (`scripts/brand_sync.py`) and schema-validated Markdown sources (`content/**/*.md` + `content/content.schema.toml`).
-2. **Standardize on canonical `/x/` directory URLs in committed `public/` (`244` files)** via `scripts/post_build.py`, shipping 64 `301` legacy `.html` and retired-route rules in `_redirects` and enforcing 100% Search Console parity via `ssg audit --severity warn --fail-on warn` and `scripts/check_seo.py public`.
+1. **Compile the site with Rust `ssg 0.0.77` pinned in `mise.toml` (`"cargo:ssg" = "0.0.77"`) and the `Counsel` theme (`_layouts/`, adapted from `themes/counsel` in `sebastienrousseau/ssg-themes.github.io`)**, backed by `brand.toml` (`scripts/brand_sync.py`) and schema-validated Markdown sources (`content/**/*.md` + `content/content.schema.toml`).
+2. **Standardize on canonical `/x/` directory URLs in committed `public/` (`243` files)** via `scripts/post_build.py`, shipping 64 `301` legacy `.html` and retired-route rules in `_redirects` and enforcing 100% Search Console parity via `ssg audit --severity warn --fail-on warn` and `scripts/check_seo.py public`.
 3. **Target Cloudflare Workers static assets (`wrangler.jsonc` serving `./public` + `workers/notFound.js`) in Team Bamidele Account (`85025fbd5f99d3e8b5a876155f6d35e7`)** alongside an explicit SHA-pinned GitHub Pages Actions workflow (`deploy-pages.yml`) and `SOURCE_DATE_EPOCH`-reproducible release archives (`scripts/stage-site.py`).
-4. **Retain headless Chrome tagged-PDF export post-processed with `pikepdf`** against the `Atlas`-styled `public/` output to guarantee `%PDF-2.0` (`PDF/A-4f`) compliance across all 24 localized articles (`24/24` passing `veraPDF` `4f`) without overclaiming `PDF/UA-2` compliance.
+4. **Retain headless Chrome tagged-PDF export post-processed with `pikepdf`** against the `Counsel`-styled `public/` output to guarantee `%PDF-2.0` (`PDF/A-4f`) compliance across all 24 localized articles (`24/24` passing `veraPDF` `4f`) without overclaiming `PDF/UA-2` compliance.
 
 ## Consequences
 
-- Every HTML page shares fingerprinted SHA-384 SRI CSS and JS bundles (`48.3 KB` uncompressed total) with `7.95:1` light and `8.18:1` dark minimum WCAG 2.2 AAA contrast.
+- Every HTML page shares fingerprinted SHA-384 SRI CSS and JS bundles (`62.3 KB` uncompressed total) with `7.75:1` light and `7.45:1` dark minimum WCAG 2.2 AAA contrast.
 - `dependency-baseline.json` holds runtime/build npm packages at `0` and offline asset-generation Python packages at `2` (`pikepdf`, `qrcode[pil]`).
 - All 54 compiled HTML pages, 15 `ssg audit` pillars, Search Console SEO rules, and 24 `PDF/A-4f` documents are verified deterministically by `make check`.

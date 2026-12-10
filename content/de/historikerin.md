@@ -17,6 +17,24 @@ nav_historian: "true"
 # --- brand keys (scripts/brand_sync.py) ---
 name: "Bamidele Aly"
 short_name: "BA"
+alt_base_url: "https://bamidelealy.com"
+brand_label: "BAMIDELE ALY"
+hero_image: "bamidele-aly-studio.webp"
+studio_image: "bamidele-studio.webp"
+og_image_type: "image/jpeg"
+favicon_ico: "favicon.ico"
+icon_apple: "assets/icons/apple-touch-icon.png"
+csp_connect: "https://formspree.io https://analytics.bamidelealy.com"
+analytics_endpoint: "https://analytics.bamidelealy.com/"
+social_url: "https://www.linkedin.com/in/bamidelealy/"
+maker_url: "https://sebastienrousseau.com/"
+maker_label: "Website by Sébastien Rousseau"
+form_mailto_b64: "ZGVsZV9hbHlAeWFob28uZnI="
+person_gender: "Female"
+person_job_title: "Automation and Innovation SME, Product Control"
+person_knows_about: "[\"AI Model Risk Governance\", \"Product Control\", \"Finance Transformation\", \"Credit Risk\", \"West African Economic History\"]"
+has_de: "true"
+has_pdf: "true"
 author: "Bamidele Aly"
 copyright_year: "2026"
 base_path: "/"
@@ -33,6 +51,9 @@ fr_current: ""
 de_current: " aria-current=\"true\""
 label_made_with: "Erstellt mit SSG"
 label_skip: "Zum Hauptinhalt springen"
+label_nav: "Hauptnavigation"
+label_open_nav: "Navigation öffnen"
+label_to_dark: "Zum dunklen Design wechseln"
 label_home: "Startseite"
 label_langs: "Sprache"
 label_projects: "Projekte"
@@ -98,7 +119,8 @@ form_reveal: "E-Mail anzeigen"
 form_reveal_aria: "E-Mail-Adresse anzeigen"
 ---
 
-<div class="stack">
+<section class="content-section" aria-labelledby="research-heading">
+<div class="container">
 <p class="section-eyebrow">Laufende Forschung</p>
 <h2 id="research-heading" class="section-title">Drei verbundene Forschungsprojekte.</h2>
 <div class="grid grid-cols-12 card-grid">
@@ -116,7 +138,10 @@ form_reveal_aria: "E-Mail-Adresse anzeigen"
 </article>
 </div>
 </div>
-<div class="stack">
+</section>
+
+<section class="content-section alt" aria-labelledby="published-heading">
+<div class="container narrow rich-text">
 <p class="section-eyebrow">Veröffentlichungen</p>
 <h2 id="published-heading">Ausgewählte Publikationen und Arbeiten in Vorbereitung.</h2>
 <article class="publication">
@@ -126,28 +151,25 @@ form_reveal_aria: "E-Mail-Adresse anzeigen"
 <article class="publication">
 <h3>Monetary Sovereignty, Sovereign Identities, Monetary Identities in Ghana and Nigeria in the Late 1950s to Early 1960s</h3>
 <p>Erschienen in <span lang="en">Identity Transformation and Politicization in Africa: Shifting Mobilization</span>, herausgegeben von Toyin Falola und Céline A. Jacquemin. Rowman &amp; Littlefield, 15. Juli 2022.</p>
-
-[Amazon](https://www.amazon.co.uk/Identity-Transformation-Politicization-Africa-Mobilization/dp/1666917923) · [Bloomsbury](https://www.bloomsbury.com/uk/identity-transformation-and-politicization-in-africa-9781666917949/)
-
+<p>[Amazon](https://www.amazon.co.uk/Identity-Transformation-Politicization-Africa-Mobilization/dp/1666917923) · [Bloomsbury](https://www.bloomsbury.com/uk/identity-transformation-and-politicization-in-africa-9781666917949/)</p>
 </article>
 <article class="publication">
 <h3>The Status of the West African Sterling in Southern Nigeria in 1916</h3>
 <p>Erschienen in <span lang="en">There Came a Time: Essays on the Great War in Africa</span>, herausgegeben von Anne Samson, Ana Paula Pires und Dan Gilfoyle. TSL Books, 5. November 2018.</p>
 <p>Das Kapitel analysiert die Einführung von Banknoten im südlichen Nigeria 1916 durch das West African Currency Board und die Kolonialbehörden während des Ersten Weltkriegs.</p>
-
-[TSL Books](https://tslbooks.uk/there-came-a-time-essays-on-the-great-war-in-africa/) · [Great War in Africa Association](https://gweaa.com/product/there-came-a-time-essays-on-the-great-war-in-africa-edited-collection/) · [Amazon](https://www.amazon.co.uk/There-Came-Time-Essays-Africa/dp/1912416360)
-
+<p>[TSL Books](https://tslbooks.uk/there-came-a-time-essays-on-the-great-war-in-africa/) · [Great War in Africa Association](https://gweaa.com/product/there-came-a-time-essays-on-the-great-war-in-africa-edited-collection/) · [Amazon](https://www.amazon.co.uk/There-Came-Time-Essays-Africa/dp/1912416360)</p>
 </article>
 <article class="publication">
 <h3>„Top Up, Pay as You Go!" Mobiltelefonie und die Internet-Revolutionen in Subsahara-Afrika</h3>
 <p>Erschienen in <span lang="en">Urban Challenges and Survival Strategies in Africa</span> von Adeshina Afolayan und Toyin Falola. Carolina Academic Press, 17. Oktober 2017.</p>
 <p>Das Kapitel analysiert die Wirkung von Mobiltelefonie und Internet-Revolutionen auf Finanz- und Agrarsektor, E-Commerce und Bildung in ausgewählten afrikanischen Ländern.</p>
-
-[Carolina Academic Press](https://cap-press.com/books/isbn/9781531000608/Urban-Challenges-and-Survival-Strategies-in-Africa) · [Amazon](https://www.amazon.co.uk/Challenges-Survival-Strategies-Africa-African-ebook/dp/B078WGRN1P/)
-
+<p>[Carolina Academic Press](https://cap-press.com/books/isbn/9781531000608/Urban-Challenges-and-Survival-Strategies-in-Africa) · [Amazon](https://www.amazon.co.uk/Challenges-Survival-Strategies-Africa-African-ebook/dp/B078WGRN1P/)</p>
 </article>
 </div>
-<div class="stack">
+</section>
+
+<section class="content-section" aria-labelledby="education-heading">
+<div class="container grid grid-cols-12 split-grid">
 <div class="col-span-5">
 <p class="section-eyebrow">Ausbildung &amp; Auszeichnungen</p>
 <h2 id="education-heading">Akademische Grundlage.</h2>
@@ -158,3 +180,4 @@ form_reveal_aria: "E-Mail-Adresse anzeigen"
 <p>Laufende Einreichungen in Zeitschriften zu Wirtschaftsgeschichte, Afrikastudien und Unternehmensgeschichte.</p>
 </div>
 </div>
+</section>

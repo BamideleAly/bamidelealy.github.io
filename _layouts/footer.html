@@ -1,45 +1,6 @@
 <footer class="site-footer">
-  <div class="container">
-    <div class="footer-cols">
-      <div>
-        <h2>{{footer_writing}}</h2>
-        <ul>
-          <li><a href="{{locale_path}}{{slug_notes}}">{{label_notes}}</a></li>
-          <li><a href="{{locale_path}}{{slug_projects}}">{{label_projects}}</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>{{footer_hub}}</h2>
-        <ul>
-          <li><a href="{{locale_path}}{{slug_historian}}">{{label_historian}}</a></li>
-          <li><a href="{{locale_path}}{{slug_studio}}">{{label_studio}}</a></li>
-          <li><a href="{{locale_path}}{{slug_contact}}">{{label_contact}}</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>{{footer_trust}}</h2>
-        <ul>
-          <li><a href="{{locale_path}}{{slug_accessibility}}">{{label_accessibility}}</a></li>
-          <li><a href="{{locale_path}}{{slug_privacy}}">{{label_privacy}}</a></li>
-          <li><a href="https://www.linkedin.com/in/bamidelealy/" rel="noopener noreferrer me">LinkedIn</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>{{footer_feeds}}</h2>
-        <ul>
-          <li><a href="{{locale_path}}rss.xml">RSS</a></li>
-          <li><a href="{{site_path}}atom.xml">Atom</a></li>
-          <li><a href="{{site_path}}feed.json">JSON Feed</a></li>
-          <li><a href="{{site_path}}sitemap.xml">{{footer_sitemap}}</a></li>
-          <li><a href="{{site_path}}llms.txt">LLMs.txt</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="footer-legal">
-      <span>&copy; {{copyright_year}} {{name}}. {{footer_licence}}</span>
-      <span>{{footer_colophon}}</span>
-      <span class="footer-credit">Website by <a href="https://sebastienrousseau.com/" rel="noopener noreferrer">Sébastien Rousseau</a> · Built with <a class="made-with-ssg" href="https://static-site-generator.com/" rel="noopener noreferrer">SSG</a> and <a href="https://skeletonic.com/" rel="noopener noreferrer">Skeletonic CSS</a>.</span>
-    </div>
+  <div class="container footer-inner">
+    <p>© <span id="year">{{copyright_year}}</span> {{name}}. {{footer_licence}}</p>
+    <p><a href="{{locale_path}}rss.xml">RSS</a> · <a href="{{site_path}}sitemap.xml">{{footer_sitemap}}</a> · <a href="{{site_path}}llms.txt">LLMs.txt</a> · <a href="{{locale_path}}{{slug_accessibility}}">{{label_accessibility}}</a> · <a href="{{locale_path}}{{slug_privacy}}">{{label_privacy}}</a>{{#if maker_url}} · <a href="{{maker_url}}" rel="noopener noreferrer">{{maker_label}}</a>{{/if}} · <a class="made-with-ssg" href="https://static-site-generator.com/" rel="noopener noreferrer">SSG</a></p>
   </div>
 </footer>

@@ -17,6 +17,24 @@ nav_projects: "true"
 # --- brand keys (scripts/brand_sync.py) ---
 name: "Bamidele Aly"
 short_name: "BA"
+alt_base_url: "https://bamidelealy.com"
+brand_label: "BAMIDELE ALY"
+hero_image: "bamidele-aly-studio.webp"
+studio_image: "bamidele-studio.webp"
+og_image_type: "image/jpeg"
+favicon_ico: "favicon.ico"
+icon_apple: "assets/icons/apple-touch-icon.png"
+csp_connect: "https://formspree.io https://analytics.bamidelealy.com"
+analytics_endpoint: "https://analytics.bamidelealy.com/"
+social_url: "https://www.linkedin.com/in/bamidelealy/"
+maker_url: "https://sebastienrousseau.com/"
+maker_label: "Website by Sébastien Rousseau"
+form_mailto_b64: "ZGVsZV9hbHlAeWFob28uZnI="
+person_gender: "Female"
+person_job_title: "Automation and Innovation SME, Product Control"
+person_knows_about: "[\"AI Model Risk Governance\", \"Product Control\", \"Finance Transformation\", \"Credit Risk\", \"West African Economic History\"]"
+has_de: "true"
+has_pdf: "true"
 author: "Bamidele Aly"
 copyright_year: "2026"
 base_path: "/"
@@ -33,6 +51,9 @@ fr_current: " aria-current=\"true\""
 de_current: ""
 label_made_with: "Réalisé avec SSG"
 label_skip: "Aller au contenu principal"
+label_nav: "Navigation principale"
+label_open_nav: "Ouvrir la navigation"
+label_to_dark: "Passer au thème sombre"
 label_home: "Accueil"
 label_langs: "Langue"
 label_projects: "Projets"
@@ -98,7 +119,8 @@ form_reveal: "Afficher l’e-mail"
 form_reveal_aria: "Révéler l’adresse e-mail"
 ---
 
-<section class="essay-chapter" id="ile-owo">
+<section class="project-detail" aria-labelledby="ile-owo-heading" id="ile-owo">
+<div class="container grid grid-cols-12 split-grid">
 <div class="col-span-5">
 <p class="section-eyebrow">Projet phare</p>
 <h2 id="ile-owo-heading">Ile Owo</h2>
@@ -118,15 +140,20 @@ form_reveal_aria: "Révéler l’adresse e-mail"
 <li>Systèmes multi-agents</li>
 </ul>
 </div>
+</div>
 </section>
-<section class="essay-chapter" id="architecture-ile-owo">
+
+<section class="agents-section" aria-labelledby="architecture-heading" id="architecture-ile-owo">
+<div class="container">
 <p class="section-eyebrow">Architecture</p>
 <h2 id="architecture-heading">Les huit agents d’Ile Owo.</h2>
 <p>L’Orchestrateur achemine chaque requête en trois étapes — sourcing, revue adversariale et synthèse — pour produire une position défendable.</p>
+
 <figure class="agent-diagram-wrap">
 <figcaption class="visually-hidden">Schéma d’architecture du système Ile Owo à huit agents. L’Orchestrateur coordonne le Filtre et le Synthéticien à l’étape de sourcing ; l’Historien, le Préparateur et le Contradicteur à l’étape de revue adversariale ; l’Auditeur et le Rédacteur à l’étape de synthèse.</figcaption>
 <img class="mermaid-svg" src="/assets/diagrams/ile-owo-fr.svg" alt="Schéma d’architecture du système Ile Owo à huit agents" width="1104" height="533" loading="lazy" decoding="async">
 </figure>
+
 <h3 class="visually-hidden" id="agent-legend-heading">Rôles des agents</h3>
 <ul class="agent-legend">
 <li><strong>Orchestrateur</strong> — répartit le travail entre les étapes.</li>
@@ -138,8 +165,11 @@ form_reveal_aria: "Révéler l’adresse e-mail"
 <li><strong>Auditeur</strong> — tranche l’échange au regard de la norme.</li>
 <li><strong>Rédacteur</strong> — produit la note de doctrine finale.</li>
 </ul>
+</div>
 </section>
-<section class="essay-chapter" id="geo-heading">
+
+<section class="project-detail alt" aria-labelledby="geo-heading">
+<div class="container grid grid-cols-12 split-grid">
 <div class="col-span-5">
 <p class="section-eyebrow">Projet de hackathon</p>
 <h2 id="geo-heading">Analyse géospatiale du risque</h2>
@@ -155,5 +185,6 @@ form_reveal_aria: "Révéler l’adresse e-mail"
 <li>Résilience du bilan</li>
 <li>Stress climatique et régional</li>
 </ul>
+</div>
 </div>
 </section>

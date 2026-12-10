@@ -86,8 +86,36 @@ def render(data: dict[str, object]) -> str:
 """
 
 
+def _validate_locale_sources(locales: object) -> None:
+    if locales is None:
+        return
+    if not isinstance(locales, dict) or set(locales.keys()) != {
+        "en-GB",
+        "fr-FR",
+        "de-DE",
+    }:
+        raise SystemExit(
+            "Conference report locales must declare en-GB, fr-FR, and de-DE"
+        )
+    for lang, rel_path in locales.items():
+        md_path = ROOT / str(rel_path)
+        if not md_path.is_file():
+            raise SystemExit(
+                f"Missing localized conference report Markdown ({lang}): {rel_path}"
+            )
+        text = md_path.read_text(encoding="utf-8")
+        if 'is_article: "true"' not in text or "pdf_stem:" not in text:
+            raise SystemExit(
+                f"Localized conference report missing article/pdf metadata: {rel_path}"
+            )
+        if text.count("<details") < 3:
+            raise SystemExit(
+                f"Localized conference report requires >= 3 disclosure blocks: {rel_path}"
+            )
+
+
 def validate(data: dict[str, object]) -> None:
-    """Assert required fields, FAQ floor, and session presence on report JSON."""
+    """Assert required fields, canonical /x/ path, FAQ floor, and trilingual Markdown parity."""
     required = (
         "slug",
         "title",
@@ -102,12 +130,17 @@ def validate(data: dict[str, object]) -> None:
     missing = [key for key in required if not data.get(key)]
     if missing:
         raise SystemExit(f"Missing required fields: {', '.join(missing)}")
+    if not str(data["canonical_path"]).endswith("/"):
+        raise SystemExit(
+            "Conference report canonical_path must use canonical /x/ directory form"
+        )
     faqs = data["faqs"]
     sessions = data["sessions"]
     if not isinstance(faqs, list) or len(faqs) < 3:
         raise SystemExit("Conference reports require at least three FAQs")
     if not isinstance(sessions, list) or len(sessions) < 1:
         raise SystemExit("Conference reports require at least one session")
+    _validate_locale_sources(data.get("locales"))
 
 
 def main(argv: list[str] | None = None) -> int:

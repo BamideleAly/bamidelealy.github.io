@@ -48,9 +48,9 @@ measured 2026-12-10 evidence.
 
 ## 3. Build
 
-- [x] ssg at the latest release, pinned in mise. 2026-12-10: `mise.toml` pins `"cargo:ssg" = "0.0.77"`, compiling 54 trilingual Markdown pages (`content/`) with the `Atlas` theme (`_layouts/`, from `sebastienrousseau/ssg-themes.github.io`) into `public/` and passing all 15 `ssg audit --severity warn --fail-on warn` pillars with `0` warnings.
-- [x] Post-build script idempotent; drops unpublished outputs. 2026-12-10: `scripts/post_build.py` normalizes `public/` (`244` files) idempotently, and `scripts/stage-site.py --out build/site --verify-idempotent` verifies identical double-pass SHA-256 tree digests with zero unpublished files.
-- [x] No development host in the output. 2026-12-10: `scripts/check_seo.py` and `scripts/stage-site.py` verified zero `127.0.0.1`, `localhost`, or `0.0.0.0` strings across all 244 files in `public/`.
+- [x] ssg at the latest release, pinned in mise. 2026-12-10: `mise.toml` pins `"cargo:ssg" = "0.0.77"`, compiling 54 trilingual Markdown pages (`content/`) with the `Counsel` theme (`_layouts/`, from `sebastienrousseau/ssg-themes.github.io`) into `public/` and passing all 15 `ssg audit --severity warn --fail-on warn` pillars with `0` warnings.
+- [x] Post-build script idempotent; drops unpublished outputs. 2026-12-10: `scripts/post_build.py` normalizes `public/` (`243` files) idempotently, and `scripts/stage-site.py --out build/site --verify-idempotent` verifies identical double-pass SHA-256 tree digests with zero unpublished files.
+- [x] No development host in the output. 2026-12-10: `scripts/check_seo.py` and `scripts/stage-site.py` verified zero `127.0.0.1`, `localhost`, or `0.0.0.0` strings across all 243 files in `public/`.
 
 ## 4. Pages and SEO
 
@@ -80,4 +80,4 @@ measured 2026-12-10 evidence.
 
 ## Log
 
-- 2026-12-10: Migrated `bamidelealy.github.io` (`feat/v0.0.4`) to Rust `ssg 0.0.77` (`mise.toml`) with the `Atlas` theme (`themes/atlas` from `sebastienrousseau/ssg-themes.github.io`), canonical `/x/` directory URLs (`54` compiled HTML pages, `244` files in `public/`, `_redirects` `301` map), two new trilingual research papers (*Beyond Generative AI* and *Governing Autonomous Finance*), 24 regenerated canonical `/x/` QR SVGs, and 24 `Atlas`-styled `%PDF-2.0` (`PDF/A-4f`) downloads (`24/24` passing `veraPDF` `4f`). Verified 15/15 `ssg audit` pillars (`0` warnings), `scripts/check_seo.py` (`0` errors across 54 pages), live DNSSEC/HSTS/SPF/DMARC/CAA posture, and SHA-pinned GitHub Actions workflows.
+- 2026-12-10: Migrated `bamidelealy.github.io` (`feat/v0.0.4`) to Rust `ssg 0.0.77` (`mise.toml`) with the `Counsel` theme (`themes/counsel` from `sebastienrousseau/ssg-themes.github.io`), canonical `/x/` directory URLs (`54` compiled HTML pages, `243` files in `public/`, `_redirects` `301` map), two new trilingual research papers (*Beyond Generative AI* and *Governing Autonomous Finance*), 24 regenerated canonical `/x/` QR SVGs, and 24 `Counsel`-styled `%PDF-2.0` (`PDF/A-4f`) downloads (`24/24` passing `veraPDF` `4f`). Verified 15/15 `ssg audit` pillars (`0` warnings), `scripts/check_seo.py` (`0` errors across 54 pages), live DNSSEC/HSTS/SPF/DMARC/CAA posture, and SHA-pinned GitHub Actions workflows.

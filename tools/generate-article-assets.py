@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import os
 import re
@@ -251,6 +252,13 @@ def rewrite_pdf_2(output: Path, title: str) -> None:
         names.EmbeddedFiles = Dictionary({"/Names": Array([])})
         if "/Info" in pdf.trailer:
             del pdf.trailer["/Info"]
+        spec = importlib.util.spec_from_file_location(
+            "pdf_ua2", ROOT / "tools" / "pdf_ua2.py"
+        )
+        if spec and spec.loader:
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            mod.remediate_pdf_ua2(pdf, title)
         pdf.save(output, force_version="2.0")
     data = output.read_bytes()
     if not data.startswith(b"%PDF-2.0") or b"/StructTreeRoot" not in data:

@@ -6,9 +6,9 @@
 from __future__ import annotations
 
 import argparse
+import functools
 import gzip
 import io
-import os
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -42,6 +42,8 @@ def _resolve_index(path: Path) -> Path | None:
 
 class HeaderHandler(SimpleHTTPRequestHandler):
     """Simple static handler applying production cache and security headers."""
+
+    no_cache: bool = False
 
     def _serve_bytes(
         self, content_type: str, data: bytes, *, compressed: bool
@@ -78,7 +80,9 @@ class HeaderHandler(SimpleHTTPRequestHandler):
     def end_headers(self) -> None:
         path = self.path.split("?", 1)[0]
         suffix = Path(path).suffix.lower()
-        if path.startswith("/assets/") or suffix in STATIC_EXTENSIONS:
+        if self.no_cache:
+            self.send_header("Cache-Control", "no-store, max-age=0")
+        elif path.startswith("/assets/") or suffix in STATIC_EXTENSIONS:
             self.send_header("Cache-Control", "public, max-age=31536000, immutable")
         elif path == "/" or path.endswith("/") or suffix == ".html":
             self.send_header("Cache-Control", "public, max-age=300, must-revalidate")
@@ -97,10 +101,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", default=8081, type=int)
     parser.add_argument("--dir", type=Path, default=ROOT / "public")
+    parser.add_argument("--no-cache", action="store_true")
     args = parser.parse_args(argv)
-    serve_root = args.dir if args.dir.is_dir() else ROOT
-    os.chdir(serve_root)
-    server = ThreadingHTTPServer((args.host, args.port), HeaderHandler)
+    serve_root = (args.dir if args.dir.is_dir() else ROOT).resolve()
+    HeaderHandler.no_cache = bool(args.no_cache)
+    handler = functools.partial(HeaderHandler, directory=str(serve_root))
+    server = ThreadingHTTPServer((args.host, args.port), handler)
     print(f"Serving {serve_root} at http://{args.host}:{args.port}/")
     server.serve_forever()
     return 0

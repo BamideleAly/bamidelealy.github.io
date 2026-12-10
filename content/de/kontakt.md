@@ -14,9 +14,30 @@ de_url: "/de/kontakt/"
 og_image: "bamidele-aly.jpg"
 og_image_alt: "Kontakt zu Bamidele Aly"
 nav_contact: "true"
+form_eyebrow: "Kuratierte Annahme"
+form_heading: "Ein kurzer Brief hilft beim Sortieren."
+form_intro: "Senden Sie Ihre Anfrage direkt hier. Die Übermittlung ist sicher. Ich lese jede Nachricht selbst."
 # --- brand keys (scripts/brand_sync.py) ---
 name: "Bamidele Aly"
 short_name: "BA"
+alt_base_url: "https://bamidelealy.com"
+brand_label: "BAMIDELE ALY"
+hero_image: "bamidele-aly-studio.webp"
+studio_image: "bamidele-studio.webp"
+og_image_type: "image/jpeg"
+favicon_ico: "favicon.ico"
+icon_apple: "assets/icons/apple-touch-icon.png"
+csp_connect: "https://formspree.io https://analytics.bamidelealy.com"
+analytics_endpoint: "https://analytics.bamidelealy.com/"
+social_url: "https://www.linkedin.com/in/bamidelealy/"
+maker_url: "https://sebastienrousseau.com/"
+maker_label: "Website by Sébastien Rousseau"
+form_mailto_b64: "ZGVsZV9hbHlAeWFob28uZnI="
+person_gender: "Female"
+person_job_title: "Automation and Innovation SME, Product Control"
+person_knows_about: "[\"AI Model Risk Governance\", \"Product Control\", \"Finance Transformation\", \"Credit Risk\", \"West African Economic History\"]"
+has_de: "true"
+has_pdf: "true"
 author: "Bamidele Aly"
 copyright_year: "2026"
 base_path: "/"
@@ -33,6 +54,9 @@ fr_current: ""
 de_current: " aria-current=\"true\""
 label_made_with: "Erstellt mit SSG"
 label_skip: "Zum Hauptinhalt springen"
+label_nav: "Hauptnavigation"
+label_open_nav: "Navigation öffnen"
+label_to_dark: "Zum dunklen Design wechseln"
 label_home: "Startseite"
 label_langs: "Sprache"
 label_projects: "Projekte"
@@ -98,7 +122,8 @@ form_reveal: "E-Mail anzeigen"
 form_reveal_aria: "E-Mail-Adresse anzeigen"
 ---
 
-<div class="stack">
+<section class="contact-options" aria-labelledby="options-heading">
+<div class="container">
 <h2 id="options-heading" class="section-title">Gesprächsfelder.</h2>
 <div class="grid grid-cols-12 card-grid">
 <article class="card feature-card col-span-4">
@@ -115,8 +140,4 @@ form_reveal_aria: "E-Mail-Adresse anzeigen"
 </article>
 </div>
 </div>
-<div class="stack">
-<p class="section-eyebrow">Kuratierte Annahme</p>
-<h2 id="intake-heading">Ein kurzer Brief hilft beim Sortieren.</h2>
-<p>Senden Sie Ihre Anfrage direkt hier. Die Übermittlung ist sicher. Ich lese jede Nachricht selbst.</p>
-</div>
+</section>

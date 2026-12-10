@@ -3,7 +3,7 @@
   "lang": "en-GB",
   "title": "Day 1: promise, platforms and ecosystems.",
   "description": "Day 1 proceedings from Commercialising Quantum Global 2026, retracing the agenda from UK strategy and quantum platforms to AI convergence, sensing, standards and venture capital.",
-  "canonical_path": "notes/commercialising-quantum-global-2026-day-1.html",
+  "canonical_path": "notes/commercialising-quantum-global-2026-day-1/",
   "dek": "Tuesday 16 June opened with national strategy and useful quantum computing, then widened into sensing, qubit villages, practical utility, AI convergence, standards, supply chains and venture capital. The day’s real subject was how a research field becomes an investable industrial system.",
   "date": "2026-07-19",
   "reading_time": "16 min read",
@@ -156,5 +156,10 @@
       "question": "Why do standards and startup capital matter in the Day 1 analysis?",
       "answer": "Standards make vendor comparison, interoperability and audit evidence possible. Capital determines which startups survive long hardware and infrastructure cycles. Together they decide whether the ecosystem can scale beyond pilots."
     }
-  ]
+  ],
+  "locales": {
+    "en-GB": "content/notes/commercialising-quantum-global-2026-day-1.md",
+    "fr-FR": "content/fr/notes/commercialisation-quantique-global-2026-jour-1.md",
+    "de-DE": "content/de/notizen/commercialising-quantum-global-2026-tag-1.md"
+  }
 }

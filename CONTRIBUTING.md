@@ -3,7 +3,7 @@
 
 # Contributing
 
-This repository publishes `https://bamidelealy.com/`, compiled by Rust `ssg 0.0.77` (`mise.toml`) using the `Atlas` theme (`_layouts/`, sourced from `themes/atlas` in `sebastienrousseau/ssg-themes.github.io`). Contributions must preserve factual accuracy, WCAG 2.2 AAA contrast and semantics, EN/FR/DE translation parity, Ahrefs / Google Search Console / Bing Webmaster Tools SEO compliance, reader-mode structure, and print/PDF-A quality.
+This repository publishes `https://bamidelealy.com/`, compiled by Rust `ssg 0.0.77` (`mise.toml`) using the `Counsel` theme (`_layouts/`, sourced from `themes/counsel` in `sebastienrousseau/ssg-themes.github.io`). Contributions must preserve factual accuracy, WCAG 2.2 AAA contrast and semantics, EN/FR/DE translation parity, Ahrefs / Google Search Console / Bing Webmaster Tools SEO compliance, reader-mode structure, and print/PDF-A quality.
 
 ## Before Opening a Pull Request
 

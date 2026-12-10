@@ -54,7 +54,6 @@ jobs:
           npx --yes markdownlint-cli2@0.24.1
           node --check _layouts/main.js
           node --check _layouts/theme-init.js
-          node --check _layouts/taxonomy.js
           node --check workers/analytics-worker.js
           node --check workers/notFound.js
 

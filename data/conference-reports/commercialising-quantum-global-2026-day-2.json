@@ -3,7 +3,7 @@
   "lang": "en-GB",
   "title": "Day 2: regulation, Q-Day and finance.",
   "description": "Day 2 proceedings from Commercialising Quantum Global 2026, covering regulation, HSBC quantum readiness, photonics, AI convergence, post-quantum cryptography, Q-Day, finance and weather modelling.",
-  "canonical_path": "notes/commercialising-quantum-global-2026-day-2.html",
+  "canonical_path": "notes/commercialising-quantum-global-2026-day-2/",
   "dek": "Wednesday 17 June turned the commercialisation argument into an operating agenda: smarter regulation, HSBC’s case for early collaboration, photonics, AI convergence, software abstraction, post-quantum cryptography, Q-Day, industrial resilience and finance use cases.",
   "date": "2026-07-19",
   "reading_time": "17 min read",
@@ -154,5 +154,10 @@
       "question": "How do photonics, qubit quality and the missing middle fit the report?",
       "answer": "They explain why commercialisation depends on infrastructure: control systems, networking, fabrication, software abstraction, error correction and cloud access. Useful quantum will be delivered through platforms, not isolated chips."
     }
-  ]
+  ],
+  "locales": {
+    "en-GB": "content/notes/commercialising-quantum-global-2026-day-2.md",
+    "fr-FR": "content/fr/notes/commercialisation-quantique-global-2026-jour-2.md",
+    "de-DE": "content/de/notizen/commercialising-quantum-global-2026-tag-2.md"
+  }
 }

@@ -3,7 +3,7 @@
   "version": "0.0.4",
   "private": true,
   "license": "MIT",
-  "description": "Multilingual static website for Bamidele Aly generated with SSG 0.0.77 and the Atlas theme, with audited SEO, WCAG 2.2 AAA, and PDF/A-4f publishing gates.",
+  "description": "Multilingual static website for Bamidele Aly generated with SSG 0.0.77 and the Counsel theme, with audited SEO, WCAG 2.2 AAA, PDF/UA-2, and PDF/A-4f publishing gates.",
   "scripts": {
     "brand": "python3 scripts/brand_sync.py brand.toml content",
     "build": "make build",

@@ -29,9 +29,28 @@ card_three_eyebrow: "Tagungsbericht"
 card_three_title: "Commercialising Quantum Global 2026"
 card_three_url: "/de/notizen/commercialising-quantum-global-2026/"
 card_three_blurb: "Post-Quanten-Kryptografie, KI-Quanten-Konvergenz und konkrete Handlungsfelder für Product Control und Finanzfunktionen."
+nav_home: "true"
 # --- brand keys (scripts/brand_sync.py) ---
 name: "Bamidele Aly"
 short_name: "BA"
+alt_base_url: "https://bamidelealy.com"
+brand_label: "BAMIDELE ALY"
+hero_image: "bamidele-aly-studio.webp"
+studio_image: "bamidele-studio.webp"
+og_image_type: "image/jpeg"
+favicon_ico: "favicon.ico"
+icon_apple: "assets/icons/apple-touch-icon.png"
+csp_connect: "https://formspree.io https://analytics.bamidelealy.com"
+analytics_endpoint: "https://analytics.bamidelealy.com/"
+social_url: "https://www.linkedin.com/in/bamidelealy/"
+maker_url: "https://sebastienrousseau.com/"
+maker_label: "Website by Sébastien Rousseau"
+form_mailto_b64: "ZGVsZV9hbHlAeWFob28uZnI="
+person_gender: "Female"
+person_job_title: "Automation and Innovation SME, Product Control"
+person_knows_about: "[\"AI Model Risk Governance\", \"Product Control\", \"Finance Transformation\", \"Credit Risk\", \"West African Economic History\"]"
+has_de: "true"
+has_pdf: "true"
 author: "Bamidele Aly"
 copyright_year: "2026"
 base_path: "/"
@@ -48,6 +67,9 @@ fr_current: ""
 de_current: " aria-current=\"true\""
 label_made_with: "Erstellt mit SSG"
 label_skip: "Zum Hauptinhalt springen"
+label_nav: "Hauptnavigation"
+label_open_nav: "Navigation öffnen"
+label_to_dark: "Zum dunklen Design wechseln"
 label_home: "Startseite"
 label_langs: "Sprache"
 label_projects: "Projekte"
@@ -113,7 +135,8 @@ form_reveal: "E-Mail anzeigen"
 form_reveal_aria: "E-Mail-Adresse anzeigen"
 ---
 
-<div class="stack">
+<section class="trusted-section" aria-label="Ausgewählte Institutionen und Veranstaltungen">
+<div class="container">
 <p class="trusted-label">Ausgewählte Institutionen und Veranstaltungen</p>
 <div class="trusted-strip">
 <span class="trusted-item">HSBC</span>
@@ -124,13 +147,19 @@ form_reveal_aria: "E-Mail-Adresse anzeigen"
 <span class="trusted-item">UK Endorsement Board</span>
 </div>
 </div>
-<div class="stack">
+</section>
+
+<section class="intro" aria-labelledby="welcome-heading">
+<div class="container intro-body">
 <p class="section-eyebrow">Willkommen</p>
 <h2 id="welcome-heading">Ich arbeite an der Schnittstelle von Finanzkontrollen, angewandter KI und Wirtschaftsgeschichte.</h2>
 <p>Bei HSBC bin ich Automation and Innovation SME im Product Control, mit Schwerpunkt auf der Governance von KI-Modellrisiken: die praktische Frage, wie Banken generative KI einführen können, ohne die regulatorischen Rahmen zu sprengen, die ihre Solvenz sichern.</p>
 <p>Außerdem entwickle ich Ile Owo, ein achtagentenbasiertes Beratungssystem für IFRS und IAS, das den Arbeitsablauf eines professionellen Bilanzierungsteams nachbildet.</p>
 </div>
-<div class="stack">
+</section>
+
+<section class="expertise" aria-labelledby="expertise-heading">
+<div class="container">
 <p class="section-eyebrow">Kernkompetenzen</p>
 <h2 id="expertise-heading" class="section-title">Governance, Transformation und Risiko.</h2>
 <div class="grid grid-cols-12 card-grid">
@@ -148,7 +177,34 @@ form_reveal_aria: "E-Mail-Adresse anzeigen"
 </article>
 </div>
 </div>
-<div class="stack">
+</section>
+
+<section class="content-section" aria-labelledby="recent-notes-heading">
+<div class="container">
+<p class="section-eyebrow">Aktuelle Forschung &amp; Feldberichte</p>
+<h2 id="recent-notes-heading" class="section-title">Aktuelle Arbeiten von Bamidele Aly.</h2>
+<div class="grid grid-cols-12 card-grid">
+<article class="card feature-card col-span-4">
+<p class="section-eyebrow">KI-Governance &amp; Forschung</p>
+<h3><a href="/de/notizen/afrika-ki-digitale-souveraenitaet-wirtschaftliche-transformation/">Jenseits generativer KI in Afrika</a></h3>
+<p>Vergleichende Forschung zu Datenschutz, KI-Kompetenz, sprachlicher Inklusion und digitaler Souveränität in Marokko, Ägypten, Kenia, Nigeria und Südafrika.</p>
+</article>
+<article class="card feature-card col-span-4">
+<p class="section-eyebrow">Forschungspapier</p>
+<h3><a href="/de/notizen/autonome-finanzsysteme-regulieren/">Autonome Finanzsysteme regulieren (RAAF)</a></h3>
+<p>Vergleichende Analyse von BIZ, Großbritannien, Singapur und EU mit dem Risk-Adjusted Autonomy Framework für ISDA/CSA-Sicherheitenprozesse.</p>
+</article>
+<article class="card feature-card col-span-4">
+<p class="section-eyebrow">Feldbericht</p>
+<h3><a href="/de/notizen/commercialising-quantum-global-2026/">Commercialising Quantum Global 2026</a></h3>
+<p>Post-Quanten-Kryptographie, KI-Quanten-Konvergenz und operative Bereitschaft für Product Control und Business Finance.</p>
+</article>
+</div>
+</div>
+</section>
+
+<section class="feature-project" aria-labelledby="featured-heading">
+<div class="container grid grid-cols-12 split-grid">
 <div class="col-span-5">
 <p class="section-eyebrow">Schwerpunktprojekt</p>
 <h2 id="featured-heading">Ile Owo</h2>
@@ -160,14 +216,20 @@ form_reveal_aria: "E-Mail-Adresse anzeigen"
 <a class="text-link" href="/de/projekte/#ile-owo-architektur">Architektur entdecken <span aria-hidden="true">→</span></a>
 </div>
 </div>
-<div class="stack">
+</section>
+
+<section class="approach" aria-labelledby="approach-heading">
+<div class="container narrow">
 <p class="section-eyebrow">Meine Arbeitsweise</p>
 <h2 id="approach-heading">Finanzsysteme sind Infrastruktur.</h2>
 <p>Der Großteil der Ratschläge zum Thema „KI für die Finanzwelt" zerfällt in zwei Lager: Ingenieure, die nicht verstehen, warum die Aufseher nervös sind, oder Risikoprofis, die nicht verstehen, was die Technik tatsächlich kann. Beide Lager veröffentlichen dann Rahmenwerke, die das jeweils andere Lager nicht nutzen kann.</p>
 <p>Meine Arbeit gründet auf einer klaren Überzeugung: Die Frage, die zählt, wenn eine neue Technologie auftaucht, ist dieselbe wie damals, als Papiergeld die Münze ablöste, als Kolonialbanken Handelshäuser ablösten oder als SWIFT das Telex ablöste. Wie absorbiert dieses System einen Schock, für den es nicht gebaut war?</p>
 <p><a class="text-link" href="/de/notizen/ki-governance-als-strasse/">Weiterlesen: Governance ist die Straße, nicht die Bremsschwelle <span aria-hidden="true">→</span></a></p>
 </div>
-<div class="stack">
+</section>
+
+<section class="speaking" aria-labelledby="speaking-heading">
+<div class="container">
 <p class="section-eyebrow">Vorträge</p>
 <h2 id="speaking-heading" class="section-title">Ausgewählte Panel-Auftritte.</h2>
 <div class="timeline">
@@ -188,10 +250,14 @@ form_reveal_aria: "E-Mail-Adresse anzeigen"
 </article>
 </div>
 </div>
-<div class="stack">
+</section>
+
+<section class="contact-band" aria-labelledby="contact-heading">
+<div class="container contact-inner">
 <div>
 <p class="section-eyebrow">Kontakt</p>
 <h2 id="contact-heading">Offen für eine kleine Zahl externer Gespräche pro Quartal.</h2>
 </div>
 <a class="btn-primary light" href="/de/kontakt/">Kontakt aufnehmen</a>
 </div>
+</section>

@@ -17,6 +17,24 @@ nav_notes: "true"
 # --- brand keys (scripts/brand_sync.py) ---
 name: "Bamidele Aly"
 short_name: "BA"
+alt_base_url: "https://bamidelealy.com"
+brand_label: "BAMIDELE ALY"
+hero_image: "bamidele-aly-studio.webp"
+studio_image: "bamidele-studio.webp"
+og_image_type: "image/jpeg"
+favicon_ico: "favicon.ico"
+icon_apple: "assets/icons/apple-touch-icon.png"
+csp_connect: "https://formspree.io https://analytics.bamidelealy.com"
+analytics_endpoint: "https://analytics.bamidelealy.com/"
+social_url: "https://www.linkedin.com/in/bamidelealy/"
+maker_url: "https://sebastienrousseau.com/"
+maker_label: "Website by Sébastien Rousseau"
+form_mailto_b64: "ZGVsZV9hbHlAeWFob28uZnI="
+person_gender: "Female"
+person_job_title: "Automation and Innovation SME, Product Control"
+person_knows_about: "[\"AI Model Risk Governance\", \"Product Control\", \"Finance Transformation\", \"Credit Risk\", \"West African Economic History\"]"
+has_de: "true"
+has_pdf: "true"
 author: "Bamidele Aly"
 copyright_year: "2026"
 base_path: "/"
@@ -33,6 +51,9 @@ fr_current: ""
 de_current: ""
 label_made_with: "Made with SSG"
 label_skip: "Skip to main content"
+label_nav: "Primary navigation"
+label_open_nav: "Open navigation"
+label_to_dark: "Switch to dark theme"
 label_home: "Home"
 label_langs: "Language"
 label_projects: "Projects"
@@ -101,49 +122,49 @@ form_reveal_aria: "Reveal email address"
 <div class="notes-grid">
 <a class="note-card" href="/notes/africa-ai-digital-sovereignty-economic-transformation/">
 <span class="essay-eyebrow">AI Governance &amp; Research</span>
-<h2>Beyond Generative AI: Data Protection, Technological Agency and Inclusive Economic Transformation in Africa.</h2>
+<h3>Beyond Generative AI: Data Protection, Technological Agency and Inclusive Economic Transformation in Africa.</h3>
 <p>An interdisciplinary research project examining how Morocco, Egypt, Kenya, Nigeria and South Africa can leverage advancements in data protection, machine learning, AI literacy and linguistic inclusion to strengthen digital sovereignty and achieve inclusive economic transformation. The research moves beyond generative AI and homogeneous representations of Africa to examine national capabilities, domestic innovation and citizen empowerment.</p>
 <span class="note-meta">Bamidele Aly · Ongoing research · 5 min read · November 2026</span>
 </a>
 <a class="note-card" href="/notes/governing-autonomous-finance/">
 <span class="essay-eyebrow">Research Paper</span>
-<h2>Governing Autonomous Finance: Data Trust, AI Agent Accountability and Prudential Resilience.</h2>
+<h3>Governing Autonomous Finance: Data Trust, AI Agent Accountability and Prudential Resilience.</h3>
 <p>Comparative analysis of BIS insights and regulatory approaches in the UK, Singapore and the EU, proposing a Risk-Adjusted Autonomy Framework (RAAF) illustrated through an ISDA/CSA collateral-management workflow.</p>
 <span class="note-meta">Bamidele Aly · 22 min read · October 2026</span>
 </a>
 <a class="note-card" href="/notes/commercialising-quantum-global-2026/">
 <span class="essay-eyebrow">Field Report</span>
-<h2>Commercialising Quantum Global 2026: what finance should do now.</h2>
+<h3>Commercialising Quantum Global 2026: what finance should do now.</h3>
 <p>A thesis-led synthesis of two days of quantum lectures, interviews and panels, with practical implications for Product Control, Financial Control and Business Finance.</p>
 <span class="note-meta">Bamidele Aly · 18 min read · July 2026</span>
 </a>
 <a class="note-card" href="/notes/commercialising-quantum-global-2026-day-1/">
 <span class="essay-eyebrow">Proceedings</span>
-<h2>Day 1: promise, platforms and ecosystems.</h2>
+<h3>Day 1: promise, platforms and ecosystems.</h3>
 <p>A chronological reconstruction of the first day: UK strategy, platform choices, qubit villages, AI convergence, sensing, standards and venture capital.</p>
 <span class="note-meta">Bamidele Aly · 16 min read · July 2026</span>
 </a>
 <a class="note-card" href="/notes/commercialising-quantum-global-2026-day-2/">
 <span class="essay-eyebrow">Proceedings</span>
-<h2>Day 2: regulation, Q-Day and finance.</h2>
+<h3>Day 2: regulation, Q-Day and finance.</h3>
 <p>A chronological reconstruction of the second day: regulation, HSBC readiness, PQC, photonics, software abstraction, finance use cases and AI convergence.</p>
 <span class="note-meta">Bamidele Aly · 17 min read · July 2026</span>
 </a>
 <a class="note-card" href="/notes/ile-owo-design/">
 <span class="essay-eyebrow">Applied AI</span>
-<h2>Why eight agents, and not one chatbot.</h2>
+<h3>Why eight agents, and not one chatbot.</h3>
 <p>The single-chatbot pattern fails the specific tests an accounting policy team puts a junior member through. Eight agents pass three of them.</p>
 <span class="note-meta">Bamidele Aly · 7 min read · May 2026</span>
 </a>
 <a class="note-card" href="/notes/ai-governance-as-road/">
 <span class="essay-eyebrow">AI Governance</span>
-<h2>Governance is the road, not the speed bump.</h2>
+<h3>Governance is the road, not the speed bump.</h3>
 <p>The most common failure mode in regulated AI adoption is treating governance as friction. The framing flip that makes it work.</p>
 <span class="note-meta">Bamidele Aly · 6 min read · May 2026</span>
 </a>
 <a class="note-card" href="/notes/bank-of-biafra-project/">
 <span class="essay-eyebrow">Economic History</span>
-<h2>Emergency money and counter-money, 1967–1970.</h2>
+<h3>Emergency money and counter-money, 1967–1970.</h3>
 <p>What happens to a currency when the issuing authority's territorial control is contested? A research project page.</p>
 <span class="note-meta">Bamidele Aly · In preparation · May 2026</span>
 </a>

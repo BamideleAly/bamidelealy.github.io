@@ -32,7 +32,6 @@ lint: ## Validate docs, versions, brand sync, SPDX/REUSE, Python lint/format/com
 	$(PYTHON) scripts/check_lock.py
 	$(NODE) --check _layouts/main.js
 	$(NODE) --check _layouts/theme-init.js
-	$(NODE) --check _layouts/taxonomy.js
 	$(NODE) --check workers/analytics-worker.js
 	$(NODE) --check workers/notFound.js
 	@if command -v ruff >/dev/null 2>&1; then ruff check tools scripts tests fuzz && ruff format --check tools scripts tests fuzz; fi
@@ -51,7 +50,7 @@ test: ## Run unit tests and structured conference-report checks
 fuzz: ## Replay the committed parser and validator seed corpus
 	$(PYTHON) -m unittest discover -s fuzz -p 'test_*.py'
 
-build: ## Compile content/**/*.md with SSG 0.0.77 (Atlas theme), post-process, audit, and stage
+build: ## Compile content/**/*.md with SSG 0.0.77 (Counsel theme), post-process, audit, and stage
 	$(PYTHON) scripts/brand_sync.py brand.toml content --check
 	$(SSG) build -f ssg.toml -q
 	$(PYTHON) scripts/post_build.py

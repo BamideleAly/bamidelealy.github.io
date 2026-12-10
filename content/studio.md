@@ -2,7 +2,7 @@
 schema: "page"
 title: "Studio Practice: Watercolour & Printmaking | Bamidele Aly"
 description: "Bamidele Aly’s visual studio practice across watercolour, Chinese painting, acrylics, gouache and printmaking alongside technical AI and historical research."
-layout: "page"
+layout: "studio"
 date: "2026-11-24"
 eyebrow: "Studio"
 headline: "Watercolour, printmaking and creative practice."
@@ -17,6 +17,24 @@ nav_studio: "true"
 # --- brand keys (scripts/brand_sync.py) ---
 name: "Bamidele Aly"
 short_name: "BA"
+alt_base_url: "https://bamidelealy.com"
+brand_label: "BAMIDELE ALY"
+hero_image: "bamidele-aly-studio.webp"
+studio_image: "bamidele-studio.webp"
+og_image_type: "image/jpeg"
+favicon_ico: "favicon.ico"
+icon_apple: "assets/icons/apple-touch-icon.png"
+csp_connect: "https://formspree.io https://analytics.bamidelealy.com"
+analytics_endpoint: "https://analytics.bamidelealy.com/"
+social_url: "https://www.linkedin.com/in/bamidelealy/"
+maker_url: "https://sebastienrousseau.com/"
+maker_label: "Website by Sébastien Rousseau"
+form_mailto_b64: "ZGVsZV9hbHlAeWFob28uZnI="
+person_gender: "Female"
+person_job_title: "Automation and Innovation SME, Product Control"
+person_knows_about: "[\"AI Model Risk Governance\", \"Product Control\", \"Finance Transformation\", \"Credit Risk\", \"West African Economic History\"]"
+has_de: "true"
+has_pdf: "true"
 author: "Bamidele Aly"
 copyright_year: "2026"
 base_path: "/"
@@ -33,6 +51,9 @@ fr_current: ""
 de_current: ""
 label_made_with: "Made with SSG"
 label_skip: "Skip to main content"
+label_nav: "Primary navigation"
+label_open_nav: "Open navigation"
+label_to_dark: "Switch to dark theme"
 label_home: "Home"
 label_langs: "Language"
 label_projects: "Projects"
@@ -98,11 +119,12 @@ form_reveal: "Show email"
 form_reveal_aria: "Reveal email address"
 ---
 
-<figure class="studio-figure"><img src="/assets/bamidele-studio.webp" alt="Creative studio artwork representing Bamidele Aly's visual practice" width="512" height="512" loading="eager" fetchpriority="high" decoding="async"></figure>
-<div class="stack">
+<section class="content-section" aria-labelledby="practice-heading">
+<div class="container narrow rich-text">
 <p class="section-eyebrow">Practice</p>
 <h2 id="practice-heading">A discipline that keeps the others honest.</h2>
 <p>I have recently begun working in printmaking, a discipline I take as seriously as the others because it asks something the other two do not: judgement made in a medium that will not let you edit your way out of a bad decision.</p>
 <p>Watercolour and gouache reward patience, planning and a tolerance for irreversibility. Acrylics allow more revision, but bring their own discipline of timing and layering.</p>
 <p>Printmaking adds process: the willingness to commit to a plate, a sequence and a registration. Many of the same instincts that make a good policy framework or a careful piece of historical argument show up at the page and at the press. The practice keeps me sharp.</p>
 </div>
+</section>

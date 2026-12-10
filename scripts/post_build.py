@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Bamidele Aly
 # SPDX-License-Identifier: MIT
-"""Idempotent post-build normalizer for bamidelealy.com (ssg 0.0.77 + Atlas)."""
+"""Idempotent post-build normalizer for bamidelealy.com (ssg 0.0.77 + Counsel)."""
 
 from __future__ import annotations
 
@@ -137,10 +137,18 @@ def _canonical_url_for_rel(rel: str) -> str:
 
 
 def _extract_lang_alternates(text: str) -> dict[str, str]:
-    pairs = re.findall(
-        r'<a class="ap-lang-item" href="([^"]+)" hreflang="([^"]+)"', text
-    )
-    return {hlang: f"{BASE_URL}{href}" for href, hlang in pairs}
+    pairs = re.findall(r'<a role="menuitem" hreflang="([^"]+)" href="([^"]+)"', text)
+    alts = {
+        hlang: f"{BASE_URL}{href}"
+        for hlang, href in pairs
+        if hlang in {"en-GB", "fr-FR", "de-DE"}
+    }
+    for hlang, href in re.findall(
+        r'<link rel="alternate" hreflang="(en-GB|fr-FR|de-DE)" href="([^"]+)"',
+        text,
+    ):
+        alts[hlang] = href if href.startswith("http") else f"{BASE_URL}{href}"
+    return alts
 
 
 def _build_robots_and_links(url: str, rel: str, alts: dict[str, str]) -> list[str]:
@@ -240,18 +248,18 @@ def normalize_html_file(html_path: Path, pub: Path) -> dict[str, object] | None:
         text = head_clean + "".join(tags) + text[head_end:]
     html_path.write_text(text, encoding="utf-8")
 
-    if rel in NOINDEX_RELS:
-        return None
-    return {
-        "rel": rel,
-        "url": url,
-        "lang": lang_tag,
-        "title": title_raw,
-        "description": desc_raw,
-        "date": pub_date,
-        "is_article": is_article,
-        "alternates": alts,
-    }
+    meta_out = (rel, url, lang_tag, title_raw, desc_raw, pub_date, is_article, alts)
+    keys = (
+        "rel",
+        "url",
+        "lang",
+        "title",
+        "description",
+        "date",
+        "is_article",
+        "alternates",
+    )
+    return None if rel in NOINDEX_RELS else dict(zip(keys, meta_out, strict=True))
 
 
 def write_sitemap(pub: Path, pages: list[dict[str, object]]) -> None:
@@ -290,23 +298,18 @@ def _rfc2822(iso_date: str) -> str:
 def write_rss_feeds(pub: Path, articles: list[dict[str, object]]) -> None:
     """Write localized RSS 2.0 feeds for EN, FR, and DE."""
     rss_specs = (
-        (
-            "en-GB",
-            "rss.xml",
-            f"{BASE_URL}/",
-            "Research notes and field reports by Bamidele Aly.",
-        ),
+        ("en-GB", "rss.xml", f"{BASE_URL}/", "Research notes by Bamidele Aly."),
         (
             "fr-FR",
             "fr/rss.xml",
             f"{BASE_URL}/fr/",
-            "Notes de recherche et rapports par Bamidele Aly.",
+            "Notes de recherche par Bamidele Aly.",
         ),
         (
             "de-DE",
             "de/rss.xml",
             f"{BASE_URL}/de/",
-            "Forschungsnotizen und Berichte von Bamidele Aly.",
+            "Forschungsnotizen von Bamidele Aly.",
         ),
     )
     for lang, rel_out, home_url, channel_desc in rss_specs:
@@ -389,6 +392,10 @@ def write_atom_and_json_feeds(pub: Path, articles: list[dict[str, object]]) -> N
 
 
 def _write_manifest_and_sbom(pub: Path) -> None:
+    icons = [
+        {"src": f"/assets/icons/icon-{s}.png", "sizes": f"{s}x{s}", "type": "image/png"}
+        for s in ("192", "512")
+    ]
     manifest = {
         "name": "Bamidele Aly",
         "short_name": "BA",
@@ -396,16 +403,9 @@ def _write_manifest_and_sbom(pub: Path) -> None:
         "start_url": "/",
         "scope": "/",
         "display": "standalone",
-        "background_color": "#fcfcfb",
-        "theme_color": "#145239",
-        "icons": [
-            {
-                "src": f"/assets/icons/icon-{sz}.png",
-                "sizes": f"{sz}x{sz}",
-                "type": "image/png",
-            }
-            for sz in ("192", "512")
-        ],
+        "background_color": "#fbfbfd",
+        "theme_color": "#00458f",
+        "icons": icons,
     }
     (pub / "manifest.json").write_text(
         json.dumps(manifest, indent=2) + "\n", encoding="utf-8"

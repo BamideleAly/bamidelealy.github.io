@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Bamidele Aly
 # SPDX-License-Identifier: MIT
-# Typed front-matter contract for bamidelealy.com (Atlas theme, ssg 0.0.77).
+# Typed front-matter contract for bamidelealy.com (Counsel theme, ssg 0.0.77).
 
 [[schemas]]
 name = "page"

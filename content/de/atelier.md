@@ -2,7 +2,7 @@
 schema: "page"
 title: "Atelierpraxis: Aquarell und Druckgrafik | Bamidele Aly"
 description: "Künstlerische Atelierpraxis von Bamidele Aly in Aquarell, chinesischer Malerei, Acryl, Gouache und Druckgrafik neben technischer und historischer Forschung."
-layout: "page"
+layout: "studio"
 date: "2026-11-24"
 eyebrow: "Atelier"
 headline: "Aquarell, Druckgrafik und künstlerische Praxis."
@@ -17,6 +17,24 @@ nav_studio: "true"
 # --- brand keys (scripts/brand_sync.py) ---
 name: "Bamidele Aly"
 short_name: "BA"
+alt_base_url: "https://bamidelealy.com"
+brand_label: "BAMIDELE ALY"
+hero_image: "bamidele-aly-studio.webp"
+studio_image: "bamidele-studio.webp"
+og_image_type: "image/jpeg"
+favicon_ico: "favicon.ico"
+icon_apple: "assets/icons/apple-touch-icon.png"
+csp_connect: "https://formspree.io https://analytics.bamidelealy.com"
+analytics_endpoint: "https://analytics.bamidelealy.com/"
+social_url: "https://www.linkedin.com/in/bamidelealy/"
+maker_url: "https://sebastienrousseau.com/"
+maker_label: "Website by Sébastien Rousseau"
+form_mailto_b64: "ZGVsZV9hbHlAeWFob28uZnI="
+person_gender: "Female"
+person_job_title: "Automation and Innovation SME, Product Control"
+person_knows_about: "[\"AI Model Risk Governance\", \"Product Control\", \"Finance Transformation\", \"Credit Risk\", \"West African Economic History\"]"
+has_de: "true"
+has_pdf: "true"
 author: "Bamidele Aly"
 copyright_year: "2026"
 base_path: "/"
@@ -33,6 +51,9 @@ fr_current: ""
 de_current: " aria-current=\"true\""
 label_made_with: "Erstellt mit SSG"
 label_skip: "Zum Hauptinhalt springen"
+label_nav: "Hauptnavigation"
+label_open_nav: "Navigation öffnen"
+label_to_dark: "Zum dunklen Design wechseln"
 label_home: "Startseite"
 label_langs: "Sprache"
 label_projects: "Projekte"
@@ -98,11 +119,12 @@ form_reveal: "E-Mail anzeigen"
 form_reveal_aria: "E-Mail-Adresse anzeigen"
 ---
 
-<figure class="studio-figure"><img src="/assets/bamidele-studio.webp" alt="Atelierarbeit, die Bamidele Alys visuelle Praxis zeigt" width="512" height="512" loading="eager" fetchpriority="high" decoding="async"></figure>
-<div class="stack">
+<section class="content-section" aria-labelledby="practice-heading">
+<div class="container narrow rich-text">
 <p class="section-eyebrow">Praxis</p>
 <h2 id="practice-heading">Eine Disziplin, die die anderen ehrlich hält.</h2>
 <p>Vor kurzem habe ich mit der Druckgrafik begonnen — eine Disziplin, die ich genauso ernst nehme wie die anderen, weil sie etwas verlangt, was die beiden anderen nicht verlangen: ein Urteil in einem Medium, das einem nicht erlaubt, sich aus einer schlechten Entscheidung herauszuschreiben.</p>
 <p>Aquarell und Gouache belohnen Geduld, Planung und Toleranz für Irreversibles. Acryl erlaubt mehr Korrektur, bringt aber eine eigene Disziplin von Timing und Schichtung mit.</p>
 <p>Die Druckgrafik fügt einen Prozess hinzu: die Bereitschaft, sich auf eine Platte, eine Reihenfolge und ein Register zu verpflichten. Viele derselben Instinkte, die einen guten Governance-Rahmen oder eine sorgfältige historische Argumentation auszeichnen, kehren am Papier und an der Presse wieder. Die Praxis hält mich scharf.</p>
 </div>
+</section>

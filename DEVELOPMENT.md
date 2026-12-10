@@ -3,7 +3,7 @@
 
 # Development
 
-Local toolchain setup, `ssg 0.0.77` + `Atlas` build pipeline, single-gate verification, and release workflow for `bamidelealy.github.io` (`https://bamidelealy.com/`).
+Local toolchain setup, `ssg 0.0.77` + `Counsel` build pipeline, single-gate verification, and release workflow for `bamidelealy.github.io` (`https://bamidelealy.com/`).
 
 ## Toolchain Setup
 
@@ -11,7 +11,7 @@ Required tools for running `make check`:
 
 | Tool | Minimum Version | Purpose |
 | :--- | :--- | :--- |
-| Rust `ssg` (via `mise`) | `0.0.77` | Compiles `content/**/*.md` + `_layouts/` (`Atlas` theme) into `public/` and runs 15-pillar `ssg audit` (`mise.toml`) |
+| Rust `ssg` (via `mise`) | `0.0.77` | Compiles `content/**/*.md` + `_layouts/` (`Counsel` theme) into `public/` and runs 15-pillar `ssg audit` (`mise.toml`) |
 | Python | `3.11+` | Brand sync, post-build normalization, Ahrefs/GSC/Bing SEO gate, WCAG 2.2 AAA quality gate, unit tests, and complexity checks |
 | Node.js | `20+` | `_layouts/*.js` and `workers/*.js` syntax checks and `npx` audit runners |
 | GNU Make | `3.81+` | Single-command task orchestration (`make check`, `make build`, `make brand`) |

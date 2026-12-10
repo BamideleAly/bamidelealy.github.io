@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 Bamidele Aly
 # SPDX-License-Identifier: MIT
-# Site-level configuration for bamidelealy.com (Atlas theme, ssg 0.0.77).
+# Site-level configuration for bamidelealy.com (Counsel theme, ssg 0.0.77).
 
 site_name = "Bamidele Aly"
 site_title = "Bamidele Aly | AI Governance, Product Control & History"

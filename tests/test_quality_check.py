@@ -101,6 +101,16 @@ class QualityCheckTests(unittest.TestCase):
         self.assertIn("<!DOCTYPE html>", rendered)
         self.assertIn('role="article"', rendered)
         self.assertEqual(build_report.main([str(example_path), "--check"]), 0)
+        for report_json in sorted(
+            (ROOT / "data" / "conference-reports").glob("*.json")
+        ):
+            self.assertEqual(build_report.main([str(report_json), "--check"]), 0)
+        bad_path = {**example, "canonical_path": "notes/legacy.html"}
+        with self.assertRaises(SystemExit):
+            build_report.validate(bad_path)
+        bad_locales = {**example, "locales": {"en-GB": "content/notes/missing.md"}}
+        with self.assertRaises(SystemExit):
+            build_report.validate(bad_locales)
 
     def test_full_static_quality_and_inventory_entrypoints(self) -> None:
         self.assertEqual(quality_check.main(), 0)

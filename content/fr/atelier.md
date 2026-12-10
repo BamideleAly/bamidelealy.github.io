@@ -2,7 +2,7 @@
 schema: "page"
 title: "Pratique d’atelier : aquarelle et gravure | Bamidele Aly"
 description: "La pratique artistique d’atelier de Bamidele Aly en aquarelle, peinture chinoise, acrylique, gouache et gravure, menée aux côtés de ses travaux techniques."
-layout: "page"
+layout: "studio"
 date: "2026-11-24"
 eyebrow: "Atelier"
 headline: "Aquarelle, gravure et pratique créative."
@@ -17,6 +17,24 @@ nav_studio: "true"
 # --- brand keys (scripts/brand_sync.py) ---
 name: "Bamidele Aly"
 short_name: "BA"
+alt_base_url: "https://bamidelealy.com"
+brand_label: "BAMIDELE ALY"
+hero_image: "bamidele-aly-studio.webp"
+studio_image: "bamidele-studio.webp"
+og_image_type: "image/jpeg"
+favicon_ico: "favicon.ico"
+icon_apple: "assets/icons/apple-touch-icon.png"
+csp_connect: "https://formspree.io https://analytics.bamidelealy.com"
+analytics_endpoint: "https://analytics.bamidelealy.com/"
+social_url: "https://www.linkedin.com/in/bamidelealy/"
+maker_url: "https://sebastienrousseau.com/"
+maker_label: "Website by Sébastien Rousseau"
+form_mailto_b64: "ZGVsZV9hbHlAeWFob28uZnI="
+person_gender: "Female"
+person_job_title: "Automation and Innovation SME, Product Control"
+person_knows_about: "[\"AI Model Risk Governance\", \"Product Control\", \"Finance Transformation\", \"Credit Risk\", \"West African Economic History\"]"
+has_de: "true"
+has_pdf: "true"
 author: "Bamidele Aly"
 copyright_year: "2026"
 base_path: "/"
@@ -33,6 +51,9 @@ fr_current: " aria-current=\"true\""
 de_current: ""
 label_made_with: "Réalisé avec SSG"
 label_skip: "Aller au contenu principal"
+label_nav: "Navigation principale"
+label_open_nav: "Ouvrir la navigation"
+label_to_dark: "Passer au thème sombre"
 label_home: "Accueil"
 label_langs: "Langue"
 label_projects: "Projets"
@@ -98,11 +119,12 @@ form_reveal: "Afficher l’e-mail"
 form_reveal_aria: "Révéler l’adresse e-mail"
 ---
 
-<figure class="studio-figure"><img src="/assets/bamidele-studio.webp" alt="Œuvre d’atelier illustrant la pratique visuelle de Bamidele Aly" width="512" height="512" loading="eager" fetchpriority="high" decoding="async"></figure>
-<div class="stack">
+<section class="content-section" aria-labelledby="practice-heading">
+<div class="container narrow rich-text">
 <p class="section-eyebrow">Pratique</p>
 <h2 id="practice-heading">Une discipline qui garde les autres honnêtes.</h2>
 <p>Je me suis récemment mise à la gravure, une discipline que je prends aussi au sérieux que les autres parce qu’elle exige autre chose : un jugement posé dans un médium qui ne permet pas de revenir sur une décision malheureuse.</p>
 <p>L’aquarelle et la gouache récompensent la patience, la préparation et la tolérance à l’irréversible. L’acrylique autorise plus de reprises, mais impose sa propre discipline de temps et de couches.</p>
 <p>La gravure ajoute un processus : la volonté de s’engager sur une plaque, une séquence, un registrage. Beaucoup des instincts qui font un bon cadre de doctrine ou un argument historique précis se retrouvent à la page et à la presse. La pratique me garde affûtée.</p>
 </div>
+</section>

@@ -17,6 +17,24 @@ nav_notes: "true"
 # --- brand keys (scripts/brand_sync.py) ---
 name: "Bamidele Aly"
 short_name: "BA"
+alt_base_url: "https://bamidelealy.com"
+brand_label: "BAMIDELE ALY"
+hero_image: "bamidele-aly-studio.webp"
+studio_image: "bamidele-studio.webp"
+og_image_type: "image/jpeg"
+favicon_ico: "favicon.ico"
+icon_apple: "assets/icons/apple-touch-icon.png"
+csp_connect: "https://formspree.io https://analytics.bamidelealy.com"
+analytics_endpoint: "https://analytics.bamidelealy.com/"
+social_url: "https://www.linkedin.com/in/bamidelealy/"
+maker_url: "https://sebastienrousseau.com/"
+maker_label: "Website by Sébastien Rousseau"
+form_mailto_b64: "ZGVsZV9hbHlAeWFob28uZnI="
+person_gender: "Female"
+person_job_title: "Automation and Innovation SME, Product Control"
+person_knows_about: "[\"AI Model Risk Governance\", \"Product Control\", \"Finance Transformation\", \"Credit Risk\", \"West African Economic History\"]"
+has_de: "true"
+has_pdf: "true"
 author: "Bamidele Aly"
 copyright_year: "2026"
 base_path: "/"
@@ -33,6 +51,9 @@ fr_current: ""
 de_current: " aria-current=\"true\""
 label_made_with: "Erstellt mit SSG"
 label_skip: "Zum Hauptinhalt springen"
+label_nav: "Hauptnavigation"
+label_open_nav: "Navigation öffnen"
+label_to_dark: "Zum dunklen Design wechseln"
 label_home: "Startseite"
 label_langs: "Sprache"
 label_projects: "Projekte"
@@ -101,49 +122,49 @@ form_reveal_aria: "E-Mail-Adresse anzeigen"
 <div class="notes-grid">
 <a class="note-card" href="/de/notizen/afrika-ki-digitale-souveraenitaet-wirtschaftliche-transformation/">
 <span class="essay-eyebrow">KI-Governance &amp; Forschung</span>
-<h2>Jenseits generativer KI: Datenschutz, technologische Handlungsfähigkeit und inklusive wirtschaftliche Transformation in Afrika.</h2>
+<h3>Jenseits generativer KI: Datenschutz, technologische Handlungsfähigkeit und inklusive wirtschaftliche Transformation in Afrika.</h3>
 <p>Interdisziplinäres Forschungsprojekt dazu, wie Marokko, Ägypten, Kenia, Nigeria und Südafrika Fortschritte in Datenschutz, maschinellem Lernen, KI-Kompetenz und sprachlicher Inklusion nutzen können, um digitale Souveränität und inklusive wirtschaftliche Transformation zu stärken.</p>
 <span class="note-meta">Bamidele Aly · Laufende Forschung · 5 Min. · November 2026</span>
 </a>
 <a class="note-card" href="/de/notizen/autonome-finanzsysteme-regulieren/">
 <span class="essay-eyebrow">Forschungspapier</span>
-<h2>Autonome Finanzsysteme regulieren: Datenvertrauen, Verantwortlichkeit von KI-Agenten und aufsichtliche Resilienz.</h2>
+<h3>Autonome Finanzsysteme regulieren: Datenvertrauen, Verantwortlichkeit von KI-Agenten und aufsichtliche Resilienz.</h3>
 <p>Vergleichende Untersuchung von BIZ-Analysen sowie Regulierungsansätzen aus Großbritannien, Singapur und der EU mit dem vorgeschlagenen Risk-Adjusted Autonomy Framework (RAAF) am Beispiel eines ISDA/CSA-Sicherheitenprozesses.</p>
 <span class="note-meta">Bamidele Aly · 22 Min. · Oktober 2026</span>
 </a>
 <a class="note-card" href="/de/notizen/commercialising-quantum-global-2026/">
 <span class="essay-eyebrow">Feldbericht</span>
-<h2>Commercialising Quantum Global 2026: Was die Finanzfunktion jetzt tun sollte.</h2>
+<h3>Commercialising Quantum Global 2026: Was die Finanzfunktion jetzt tun sollte.</h3>
 <p>Eine thesenorientierte Synthese aus zwei Tagen Quanten-Vorträgen, Interviews und Panels, mit praktischen Implikationen für Product Control, Financial Control und Business Finance.</p>
 <span class="note-meta">Bamidele Aly · 18 Min. · Juli 2026</span>
 </a>
 <a class="note-card" href="/de/notizen/commercialising-quantum-global-2026-tag-1/">
 <span class="essay-eyebrow">Bericht</span>
-<h2>Tag 1: Versprechen, Plattformen und Ökosysteme.</h2>
+<h3>Tag 1: Versprechen, Plattformen und Ökosysteme.</h3>
 <p>Chronologische Rekonstruktion des ersten Tages: UK-Strategie, Plattformen, Ökosysteme, KI-Konvergenz, Sensorik, Standards und Risikokapital.</p>
 <span class="note-meta">Bamidele Aly · 12 Min. · Juli 2026</span>
 </a>
 <a class="note-card" href="/de/notizen/commercialising-quantum-global-2026-tag-2/">
 <span class="essay-eyebrow">Bericht</span>
-<h2>Tag 2: Regulierung, Q-Day und Finance.</h2>
+<h3>Tag 2: Regulierung, Q-Day und Finance.</h3>
 <p>Chronologische Rekonstruktion des zweiten Tages: Regulierung, HSBC-Reife, PQC, Photonik, Software, Finance Use Cases und KI-Konvergenz.</p>
 <span class="note-meta">Bamidele Aly · 13 Min. · Juli 2026</span>
 </a>
 <a class="note-card" href="/de/notizen/ile-owo-konzept/">
 <span class="essay-eyebrow">Angewandte KI</span>
-<h2>Warum acht Agenten und nicht ein Chatbot.</h2>
+<h3>Warum acht Agenten und nicht ein Chatbot.</h3>
 <p>Das Einzel-Chatbot-Muster scheitert an genau den Prüfungen, die ein Bilanzierungs-Policy-Team einem Junior abverlangt. Acht Agenten bestehen drei davon.</p>
 <span class="note-meta">Bamidele Aly · 7 Min. · Mai 2026</span>
 </a>
 <a class="note-card" href="/de/notizen/ki-governance-als-strasse/">
 <span class="essay-eyebrow">KI-Governance</span>
-<h2>Governance ist die Straße, nicht die Bremsschwelle.</h2>
+<h3>Governance ist die Straße, nicht die Bremsschwelle.</h3>
 <p>Der häufigste Fehlerfall bei der Einführung regulierter KI ist, Governance als Reibung zu behandeln. Der Rahmenwechsel, der es zum Laufen bringt.</p>
 <span class="note-meta">Bamidele Aly · 6 Min. · Mai 2026</span>
 </a>
 <a class="note-card" href="/de/notizen/projekt-bank-von-biafra/">
 <span class="essay-eyebrow">Wirtschaftsgeschichte</span>
-<h2>Notgeld und Gegen-Geld, 1967–1970.</h2>
+<h3>Notgeld und Gegen-Geld, 1967–1970.</h3>
 <p>Was geschieht mit einer Währung, wenn die territoriale Kontrolle der Emittentin bestritten wird? Eine Projektseite zur Forschung.</p>
 <span class="note-meta">Bamidele Aly · In Vorbereitung · Mai 2026</span>
 </a>

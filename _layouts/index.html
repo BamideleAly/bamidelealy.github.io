@@ -1,48 +1,22 @@
 {{#extends "base"}}
 {{#block "main"}}
-<section class="section" aria-labelledby="hero-heading">
-  <div class="container hero-grid">
-    <div class="prose stack hero-copy">
-      <p class="eyebrow">{{eyebrow}}</p>
-      <h1 id="hero-heading">{{headline}}</h1>
-      <p class="lead">{{lead}}</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="{{locale_path}}{{slug_projects}}">{{cta_primary}}</a>
-        <a class="btn" href="{{locale_path}}{{slug_notes}}">{{cta_secondary}}</a>
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="container grid grid-cols-12 hero-grid">
+    <div class="col-span-5 hero-image-wrap">
+      <div class="hero-image">
+        <img src="{{site_path}}assets/{{hero_image}}" alt="{{portrait_alt}}" width="512" height="512" loading="eager" fetchpriority="high" decoding="async" />
       </div>
     </div>
-    <figure class="hero-image">
-      <img src="{{site_path}}assets/bamidele-aly-studio.webp" width="512" height="512" alt="{{portrait_alt}}" fetchpriority="high" decoding="async" />
-    </figure>
-  </div>
-</section>
-
-<section class="section section-soft" aria-labelledby="latest-heading">
-  <div class="container stack">
-    <h2 id="latest-heading">{{label_recent}}</h2>
-    <div class="grid grid-wide">
-      <article class="card">
-        <p class="eyebrow">{{card_one_eyebrow}}</p>
-        <h3><a href="{{card_one_url}}">{{card_one_title}}</a></h3>
-        <p>{{card_one_blurb}}</p>
-      </article>
-      <article class="card">
-        <p class="eyebrow">{{card_two_eyebrow}}</p>
-        <h3><a href="{{card_two_url}}">{{card_two_title}}</a></h3>
-        <p>{{card_two_blurb}}</p>
-      </article>
-      <article class="card">
-        <p class="eyebrow">{{card_three_eyebrow}}</p>
-        <h3><a href="{{card_three_url}}">{{card_three_title}}</a></h3>
-        <p>{{card_three_blurb}}</p>
-      </article>
+    <div class="col-span-7 hero-content">
+      <p class="section-eyebrow">{{eyebrow}}</p>
+      <h1 id="hero-heading">{{headline}}</h1>
+      <p class="hero-lead">{{lead}}</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="{{locale_path}}{{slug_projects}}">{{cta_primary}}</a>
+        <a class="btn-secondary" href="{{locale_path}}{{slug_notes}}">{{cta_secondary}}</a>
+      </div>
     </div>
   </div>
 </section>
-
-<section class="section">
-  <div class="container prose stack">
-    {{!content}}
-  </div>
-</section>
+{{!content}}
 {{/block}}

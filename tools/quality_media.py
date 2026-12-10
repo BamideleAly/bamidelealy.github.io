@@ -224,7 +224,7 @@ def _check_print_js(script: str) -> None:
 
 
 def check_print_styles() -> None:
-    """Verify A4 print stylesheet rules and print JS hooks in Atlas layouts."""
+    """Verify A4 print stylesheet rules and print JS hooks in Counsel layouts."""
     css = (ROOT / "_layouts" / "styles.css").read_text(encoding="utf-8")
     if "@media print" not in css or "@page" not in css:
         fail("_layouts/styles.css missing dedicated print stylesheet")

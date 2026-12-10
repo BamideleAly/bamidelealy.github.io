@@ -1,11 +1,11 @@
 {{#extends "base"}}
 {{#block "main"}}
-<article class="section reader-content" role="article">
-  <div class="container prose stack">
-    <p class="eyebrow">{{eyebrow}}</p>
-    <h1>{{headline}}</h1>
-    <p class="lead">{{lead}}</p>
-    {{!content}}
+<section class="page-hero" aria-labelledby="page-heading">
+  <div class="container narrow">
+    <p class="section-eyebrow">{{eyebrow}}</p>
+    <h1 id="page-heading">{{headline}}</h1>
+    <p>{{lead}}</p>
   </div>
-</article>
+</section>
+{{!content}}
 {{/block}}

@@ -1,16 +1,24 @@
 {{#extends "base"}}
 {{#block "main"}}
-<article class="section reader-content" role="article">
-  <div class="container prose stack">
-    <p class="eyebrow">{{eyebrow}}</p>
-    <h1>{{headline}}</h1>
-    <p class="lead">{{lead}}</p>
-    {{!content}}
+<section class="page-hero" aria-labelledby="page-heading">
+  <div class="container narrow">
+    <p class="section-eyebrow">{{eyebrow}}</p>
+    <h1 id="page-heading">{{headline}}</h1>
+    <p>{{lead}}</p>
+  </div>
+</section>
+{{!content}}
+<section class="contact-card-section" aria-labelledby="intake-heading">
+  <div class="container narrow">
+    <p class="section-eyebrow">{{form_eyebrow}}</p>
+    <h2 id="intake-heading">{{form_heading}}</h2>
+    <p>{{form_intro}}</p>
 
-    <form class="intake-form" id="intakeForm" action="{{form_action}}" method="POST" data-redirect="{{locale_path}}{{slug_thanks}}" data-mailto="ZGVsZV9hbHlAeWFob28uZnI=" novalidate>
+    <form class="intake-form" id="intakeForm" action="{{form_action}}" method="POST" data-redirect="{{locale_path}}{{slug_thanks}}" data-mailto="{{form_mailto_b64}}" novalidate>
       <input type="hidden" name="_next" value="{{site_url}}{{locale_root}}{{slug_thanks}}" />
       <input type="hidden" name="_subject" value="{{form_subject}}" />
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" aria-label="{{form_honeypot}}" class="honeypot" />
+
       <div class="field-row">
         <div class="field">
           <label for="intake-name">{{form_name}} <span class="required-mark" aria-hidden="true">{{form_required}}</span></label>
@@ -21,10 +29,12 @@
           <input id="intake-org" name="organisation" type="text" autocomplete="organization" placeholder="{{form_org_ph}}" />
         </div>
       </div>
+
       <div class="field">
         <label for="intake-email">{{form_email}} <span class="required-mark" aria-hidden="true">{{form_required}}</span></label>
         <input id="intake-email" name="email" type="email" autocomplete="email" placeholder="{{form_email_ph}}" required aria-required="true" />
       </div>
+
       <div class="field-row">
         <div class="field">
           <label for="intake-purpose">{{form_purpose}} <span class="required-mark" aria-hidden="true">{{form_required}}</span></label>
@@ -40,7 +50,7 @@
         <div class="field">
           <label for="intake-timeline">{{form_timeline}}</label>
           <select id="intake-timeline" name="timeline">
-            <option value="" selected hidden>{{form_timeline_ph}}</option>
+            <option value="" selected>{{form_timeline_ph}}</option>
             <option value="This quarter">{{form_tl_q1}}</option>
             <option value="Next quarter">{{form_tl_q2}}</option>
             <option value="Within 6 months">{{form_tl_6m}}</option>
@@ -48,22 +58,26 @@
           </select>
         </div>
       </div>
+
       <div class="field">
         <label for="intake-message">{{form_message}} <span class="required-mark" aria-hidden="true">{{form_required}}</span></label>
-        <p class="hint">{{form_message_hint}}</p>
-        <textarea id="intake-message" name="message" placeholder="{{form_message_ph}}" required aria-required="true"></textarea>
+        <p class="field-hint" id="intake-message-hint">{{form_message_hint}}</p>
+        <textarea id="intake-message" name="message" rows="5" placeholder="{{form_message_ph}}" required aria-required="true" aria-describedby="intake-message-hint"></textarea>
       </div>
-      <div class="intake-actions">
-        <button class="btn btn-primary" type="submit">{{form_submit}}</button>
-        <a class="btn btn-secondary" href="https://www.linkedin.com/in/bamidelealy/" target="_blank" rel="noopener noreferrer me">{{form_linkedin}}</a>
+
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">{{form_submit}}</button>
+        {{#if social_url}}<a class="btn-secondary" href="{{social_url}}" target="_blank" rel="noopener noreferrer">{{form_linkedin}}</a>{{/if}}
       </div>
-      <p class="intake-status" id="intakeStatus" role="alert" aria-live="assertive"></p>
-      <p class="intake-fallback">
-        {{form_fallback}}
-        <button type="button" class="reveal-email" id="revealEmail" aria-label="{{form_reveal_aria}}">{{form_reveal}}</button>
-        <span class="reveal-email-out" id="revealEmailOut" hidden></span>
+
+      <p class="form-status" id="intakeStatus" role="status" aria-live="polite" hidden></p>
+
+      <p class="form-fallback">
+        <span>{{form_fallback}}</span>
+        <button type="button" class="email-reveal" id="emailReveal" aria-label="{{form_reveal_aria}}">{{form_reveal}}</button>
+        <a class="email-revealed" id="emailRevealed" href="#" aria-label="{{form_email}}" hidden>{{form_email}}</a>
       </p>
     </form>
   </div>
-</article>
+</section>
 {{/block}}

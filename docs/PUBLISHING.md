@@ -3,7 +3,7 @@
 
 # Publishing System
 
-`bamidelealy.github.io` operates as a schema-validated multilingual static publishing system compiled by Rust `ssg 0.0.77` (`mise.toml`) with the `Atlas` theme (`_layouts/`) into `public/` and verified by `make check`.
+`bamidelealy.github.io` operates as a schema-validated multilingual static publishing system compiled by Rust `ssg 0.0.77` (`mise.toml`) with the `Counsel` theme (`_layouts/`) into `public/` and verified by `make check`.
 
 ## Content Types
 
@@ -17,7 +17,7 @@ Required properties:
 - Reciprocal `en-GB`, `fr-FR`, `de-DE`, and `x-default` `hreflang` links and `og:url` matching `<link rel="canonical">`
 - Explicit `Content-Security-Policy` `<meta>` tag and SHA-384 Subresource Integrity on CSS/JS bundles
 - Single `<main id="main-content" class="reader-content">` and single `<h1>`
-- Shared `Atlas` header navigation, language switcher, and localized governance footer links synced from `brand.toml`
+- Shared `Counsel` header navigation, language switcher, and localized governance footer links synced from `brand.toml`
 
 ### Long-Form Note and Research Paper
 

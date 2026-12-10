@@ -3,7 +3,7 @@
   "lang": "en-GB",
   "title": "Commercialising Quantum Global 2026: what finance should do now.",
   "description": "An in-depth field report from Commercialising Quantum Global 2026 on quantum commercialisation, post-quantum cryptography, AI convergence, enterprise readiness and financial services.",
-  "canonical_path": "notes/commercialising-quantum-global-2026.html",
+  "canonical_path": "notes/commercialising-quantum-global-2026/",
   "dek": "The conference did not describe a technology waiting politely in the laboratory. It described an industrial stack forming around hardware, software, standards, procurement, energy and security. Finance should treat quantum readiness as an operating model question, not a science-watch function.",
   "date": "2026-07-19",
   "reading_time": "18 min read",
@@ -102,5 +102,10 @@
       "question": "Does the report claim quantum advantage is already here for finance?",
       "answer": "No. It treats current finance value as experimental and marginal: learning how to identify useful problems, benchmark against classical methods, govern vendors and prepare data before larger technical breakthroughs arrive."
     }
-  ]
+  ],
+  "locales": {
+    "en-GB": "content/notes/commercialising-quantum-global-2026.md",
+    "fr-FR": "content/fr/notes/commercialisation-quantique-global-2026.md",
+    "de-DE": "content/de/notizen/commercialising-quantum-global-2026.md"
+  }
 }
