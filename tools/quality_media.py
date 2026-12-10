@@ -47,13 +47,14 @@ CONTRAST_PAIRS = (
 )
 PRINT_CSS_TOKENS = (
     "size: A4",
-    "margin: 0.72in 0.68in 0.78in",
-    "font-size: 11pt",
-    "font-family: Georgia",
+    "margin: 22mm 20mm 23mm 20mm",
+    "@bottom-left",
+    "@bottom-right",
+    '"SF Pro Text"',
+    '"SF Pro Display"',
     ".site-header",
     ".site-footer",
     "display: none !important",
-    "width: 5.4in",
     "print-color-adjust: exact",
     ".print-source",
 )

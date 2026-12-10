@@ -18,11 +18,10 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 try:
-    from PIL import Image, ImageFilter, ImageOps
+    from PIL import Image, ImageFilter
 except ImportError:  # pragma: no cover - installed via qrcode[pil].
     Image = None  # type: ignore[assignment]
     ImageFilter = None  # type: ignore[assignment]
-    ImageOps = None  # type: ignore[assignment]
 try:
     import qrcode
     import qrcode.image.svg
@@ -57,8 +56,8 @@ OG_META_FIELDS = {
     "og:image:width": "og_width",
     "og:image:height": "og_height",
 }
-LASER_MAX_WIDTH = 1620
-LASER_TONAL_LUT = [10 + round(238 * ((i / 255.0) ** 0.88)) for i in range(256)]
+LASER_MAX_WIDTH = 1800
+SHADOW_LIFT_LUT = [6 + round(249 * ((i / 255.0) ** 0.92)) for i in range(256)]
 
 
 def resolve_master_report_image(src: str) -> Path | None:
@@ -241,20 +240,21 @@ def generate_pdf(
     rewrite_pdf_2(output, article.title, article.report_images)
 
 
-def _monochrome_laser_jpeg(source: Image.Image) -> tuple[bytes, int, int]:
-    """Convert a raster image to 300-DPI B&W-laser-calibrated neutral grayscale."""
+def _colour_print_jpeg(source: Image.Image) -> tuple[bytes, int, int]:
+    """Prepare a 300-DPI full-colour sRGB JPEG balanced for colour and B&W printers."""
     img = source.convert("RGB")
     if img.width > LASER_MAX_WIDTH:
         height = max(1, round(img.height * LASER_MAX_WIDTH / img.width))
         img = img.resize((LASER_MAX_WIDTH, height), Image.Resampling.LANCZOS)
-    gray = ImageOps.autocontrast(img.convert("L"), cutoff=0.5)
-    toned = gray.point(LASER_TONAL_LUT).filter(
-        ImageFilter.UnsharpMask(radius=1.0, percent=110, threshold=3)
+    y_chan, cb_chan, cr_chan = img.convert("YCbCr").split()
+    lifted_y = y_chan.point(SHADOW_LIFT_LUT)
+    balanced = Image.merge("YCbCr", (lifted_y, cb_chan, cr_chan)).convert("RGB")
+    sharpened = balanced.filter(
+        ImageFilter.UnsharpMask(radius=0.9, percent=95, threshold=3)
     )
-    neutral_rgb = Image.merge("RGB", (toned, toned, toned))
     buffer = io.BytesIO()
-    neutral_rgb.save(buffer, format="JPEG", quality=84, optimize=True)
-    return buffer.getvalue(), neutral_rgb.width, neutral_rgb.height
+    sharpened.save(buffer, format="JPEG", quality=85, optimize=True)
+    return buffer.getvalue(), sharpened.width, sharpened.height
 
 
 def _visit_xobject(
@@ -303,7 +303,7 @@ def _optimize_pdf_images_for_laser(
             Image.open(master) if master is not None else PdfImage(xobj).as_pil_image()
         )
         with pil_source:
-            jpeg_bytes, width, height = _monochrome_laser_jpeg(pil_source)
+            jpeg_bytes, width, height = _colour_print_jpeg(pil_source)
         if "/DecodeParms" in xobj:
             del xobj["/DecodeParms"]
         xobj.write(jpeg_bytes, filter=Name("/DCTDecode"))

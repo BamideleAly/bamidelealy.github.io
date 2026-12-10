@@ -65,10 +65,39 @@ DRAW_OPS = {
 }
 
 
-def _close_artifact(out: list[tuple[list[object], Operator]], active: bool) -> bool:
-    if active:
+def _close_artifact(out: list[tuple[list[object], Operator]], art_depth: int) -> int:
+    if art_depth == 1:
         out.append(([], Operator("EMC")))
-    return False
+        return 0
+    return art_depth
+
+
+def _is_real_or_artifact_mc(operands: list[object]) -> bool:
+    if operands and operands[0] == Name("/Artifact"):
+        return True
+    return (
+        len(operands) > 1
+        and isinstance(operands[1], Dictionary)
+        and "/MCID" in operands[1]
+    )
+
+
+def _enter_mc(
+    out: list[tuple[list[object], Operator]],
+    operands: list[object],
+    op: Operator,
+    mc_depth: int,
+    art_depth: int,
+) -> tuple[int, int]:
+    if mc_depth == 0 and (art_depth > 0 or not _is_real_or_artifact_mc(operands)):
+        if art_depth == 0:
+            out.append(([Name("/Artifact")], Operator("BMC")))
+            art_depth = 1
+        out.append((operands, op))
+        return 0, art_depth + 1
+    art_depth = _close_artifact(out, art_depth)
+    out.append((operands, op))
+    return mc_depth + 1, art_depth
 
 
 def _step_operator(
@@ -76,35 +105,36 @@ def _step_operator(
     operands: list[object],
     op: Operator,
     mc_depth: int,
-    in_artifact: bool,
-) -> tuple[int, bool]:
+    art_depth: int,
+) -> tuple[int, int]:
     op_name = str(op)
     if op_name in ("BMC", "BDC"):
-        in_artifact = _close_artifact(out, in_artifact)
-        out.append((operands, op))
-        return mc_depth + 1, in_artifact
+        return _enter_mc(out, operands, op, mc_depth, art_depth)
     if op_name == "EMC":
-        in_artifact = _close_artifact(out, in_artifact)
+        if art_depth > 1:
+            out.append((operands, op))
+            return 0, art_depth - 1
+        art_depth = _close_artifact(out, art_depth)
         out.append((operands, op))
-        return max(0, mc_depth - 1), in_artifact
+        return max(0, mc_depth - 1), art_depth
     if mc_depth == 0 and op_name in STATE_BOUNDARY_OPS:
-        in_artifact = _close_artifact(out, in_artifact)
-    elif mc_depth == 0 and op_name in DRAW_OPS and not in_artifact:
+        art_depth = _close_artifact(out, art_depth)
+    elif mc_depth == 0 and op_name in DRAW_OPS and art_depth == 0:
         out.append(([Name("/Artifact")], Operator("BMC")))
-        in_artifact = True
+        art_depth = 1
     out.append((operands, op))
-    return mc_depth, in_artifact
+    return mc_depth, art_depth
 
 
 def _rewrite_stream_artifacts(owner: pikepdf.Object) -> bytes:
     out: list[tuple[list[object], Operator]] = []
     mc_depth = 0
-    in_artifact = False
+    art_depth = 0
     for operands, op in pikepdf.parse_content_stream(owner):
-        mc_depth, in_artifact = _step_operator(
-            out, list(operands), op, mc_depth, in_artifact
+        mc_depth, art_depth = _step_operator(
+            out, list(operands), op, mc_depth, art_depth
         )
-    _close_artifact(out, in_artifact)
+    _close_artifact(out, art_depth)
     return pikepdf.unparse_content_stream(out)
 
 
