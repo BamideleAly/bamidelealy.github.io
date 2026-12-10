@@ -172,7 +172,7 @@ Comparison baselines inspected on 2026-12-10 against standard static and hosted 
 
 #### Performance and Resources: 10 of 10 (Held)
 
-**Strong.** Zero client framework, `0` npm runtime dependencies, Rust `ssg 0.0.77` native compilation, fingerprinted SHA-384 SRI `styles.<hash>.css` (`42,721 B`) + `theme-init.<hash>.js` / `main.<hash>.js` (`19,546 B`) totaling `62.3 KB` (`F7` resolved on `feat/v0.0.4`), self-hosted WOFF2 subsets (`assets/fonts/`), `< 256 KB` responsive WebP photography (`600w`, `760w`, plus `2048w` 300 DPI print masters), and zero warnings across `ssg audit` `[performance]`, `[images]`, and `[csp_sri]` (`docs/BENCHMARKS.md`).
+**Strong.** Zero client framework, `0` npm runtime dependencies, Rust `ssg 0.0.77` native compilation, fingerprinted SHA-384 SRI `styles.<hash>.css` (`42,721 B`) + `theme-init.<hash>.js` / `main.<hash>.js` (`19,546 B`) totaling `62.3 KB` (`F7` resolved on `feat/v0.0.4`), self-hosted WOFF2 subsets (`fonts/`), `< 256 KB` responsive WebP photography (`600w`, `760w`, plus `2048w` 300 DPI print masters), and zero warnings across `ssg audit` `[performance]`, `[images]`, and `[csp_sri]` (`docs/BENCHMARKS.md`).
 
 **Blockers.** None.
 
