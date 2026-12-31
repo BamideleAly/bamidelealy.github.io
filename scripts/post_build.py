@@ -105,18 +105,15 @@ def copy_static_files(root: Path, pub: Path) -> None:
             dst = pub / src.relative_to(root)
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(src, dst)
+    (pub / ".nojekyll").write_text("", encoding="utf-8")
 
 
 def publish_404_and_prune(pub: Path) -> None:
     """Publish localized 404.html files and prune unpublished generator artefacts."""
-    for src_rel, dst_rel in (
-        ("404/index.html", "404.html"),
-        ("fr/404/index.html", "fr/404.html"),
-        ("de/404/index.html", "de/404.html"),
-    ):
-        src = pub / src_rel
+    for prefix in ("", "fr/", "de/"):
+        src = pub / f"{prefix}404/index.html"
         if src.is_file():
-            shutil.copy2(src, pub / dst_rel)
+            shutil.copy2(src, pub / f"{prefix}404.html")
     for rel_dir in PRUNE_DIRS:
         shutil.rmtree(pub / rel_dir, ignore_errors=True)
     for rel_file in PRUNE_ROOT_FILES:

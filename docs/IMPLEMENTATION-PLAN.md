@@ -8,19 +8,19 @@ Repository Standard table in section 5).
 
 # bamidelealy.github.io - Plan
 
-**Rust `ssg 0.0.77` + `Counsel` multilingual WCAG 2.2 AAA, `DIAGRAM-STANDARD.md` MermaidJS diagrams, Search Console SEO, and `36/36` `PDF/UA-2` + `PDF/A-4f` static publishing achieve 10/10 across all repository-controlled categories; only GitHub owner admin gates, Cloudflare Workers cutover, and a signed `v0.0.5` release tag stand between `bamidelealy.github.io` and 10.0 overall.**
+**Rust `ssg 0.0.77` + `Counsel` multilingual WCAG 2.2 AAA, `DIAGRAM-STANDARD.md` MermaidJS diagrams, Search Console SEO, and `36/36` `PDF/UA-2` + `PDF/A-4f` static publishing achieve 10/10 across all repository-controlled categories; only GitHub owner admin gates, Cloudflare Workers cutover, and a signed `v0.0.6` release tag stand between `bamidelealy.github.io` and 10.0 overall.**
 
-`BamideleAly/bamidelealy.github.io` was re-audited at commit `e81cbd8` (`main`, post-PR #3) and upgraded on branch `feat/v0.0.5` on 2026-12-31 against `sebastienrousseau/standards` (`v0.0.36`), `REPO-STANDARD.md`, `DIAGRAM-STANDARD.md`, and `WEBSITE-STANDARD.md`. Branch `feat/v0.0.5` remediates six OpenSSF Scorecard supply-chain findings (hash-locked pip installs `--require-hashes`, CodeQL SAST, and ClusterFuzzLite continuous fuzzing), enforces `scripts/check_names.py` and `scripts/check_plan.py`, folds Dependabot PRs `#6` and `#7`, adds WCAG 2.2 AAA MermaidJS diagrams with a post-`2026-12-01` build gate, and publishes four new trilingual essays and conference reports (`66` HTML pages, `36` `PDF/UA-2` + `PDF/A-4f` downloads), lifting the Engineering Scorecard average from 9.2/10 to 9.4/10 and the Repository Standard average from 8.6/10 to 8.9/10.
+`BamideleAly/bamidelealy.github.io` merged `feat/v0.0.5` (`0debad7`, PR `#8` passing 15/15 CI checks and closing OpenSSF Scorecard alerts `#2-#7` and Dependabot PRs `#6` and `#7`) on 2026-12-31, and advances on `feat/v0.0.6` to add deterministic CycloneDX 1.5 `serialNumber` SBOM attestation support for `actions/attest@v4.2.2` in `.github/workflows/release.yml` plus `public/.nojekyll` so GitHub Pages serves `/.well-known/security.txt` at HTTP `200`.
 
 | Field | Value |
 | --- | --- |
 | Status | Active |
 | As of | 2026-12-31 |
-| Baseline | `BamideleAly/bamidelealy.github.io` at `e81cbd8`, iteration `0.0.5` |
+| Baseline | `BamideleAly/bamidelealy.github.io` at `0debad7`, iteration `0.0.6` |
 | Family | `bamidelealy.github.io` |
 | Owner | Bamidele Aly (technical maintainer: Sebastien Rousseau) |
 | Next review | 2027-01-30 |
-| Plan version | 2 (history in section 14) |
+| Plan version | 3 (history in section 14) |
 | View | `docs/IMPLEMENTATION-PLAN.md` |
 
 **Key Figures:**
@@ -272,7 +272,7 @@ Marks compare Plan v2 (`feat/v0.0.5`) against Plan v1 (`e81cbd8`). Each phase is
 | P0.2 Canonical README, docs suite, and `.lighthouseci` cleanup | Kept | Done | Maintain 17-section `README.md`, `docs/{ARCHITECTURE,POLICIES,COMPARISON,BENCHMARKS,MIGRATION,WEBSITE-RUNBOOK}.md`, ADR 0001 | `python3 scripts/check_docs.py` exits 0. Evidence: `feat/v0.0.5`, 2026-12-31 |
 | P0.3 Complexity refactoring and fuzz corpus replay | Kept | Done | Keep all Python modules `<= 500` lines and within complexity ceilings (`complexity-baseline.json` `{}`) | `make lint`, `make test`, and `make fuzz` exit 0. Evidence: `feat/v0.0.5`, 2026-12-31 |
 | P0.4 `ssg 0.0.77` + `Counsel` migration, 100% SEO gate, and SHA-pinned workflows | Kept | Done | Compile `content/**/*.md` via `ssg 0.0.77` into `public/` with `_redirects` and SHA-pinned workflows | `make build` exits 0 with 0 `ssg audit` warnings and 0 `check_seo.py` errors |
-| P0.5 Owner branch ruleset, Cloudflare rules, and `v0.0.5` release tag | Modified | Next | Merge `feat/v0.0.5`, enable branch protection requiring `validate`, set `CLOUDFLARE_API_TOKEN`, fix `www` 301 path preservation, and push signed `v0.0.5` tag | `gh release view v0.0.5 --json name` returns `bamidelealy.github.io 0.0.5` and `WEBSITE-STANDARD.md` section 7 passes live |
+| P0.5 Owner branch ruleset, Cloudflare rules, and `v0.0.6` release tag | Modified | Next | Merge `feat/v0.0.6` (CycloneDX `serialNumber` + `public/.nojekyll`), enable branch protection requiring `validate`, set `CLOUDFLARE_API_TOKEN`, fix `www` 301 path preservation, and push signed `v0.0.6` tag | `gh release view v0.0.6 --json name` returns `bamidelealy.github.io 0.0.6` and `WEBSITE-STANDARD.md` section 7 passes live |
 
 ### P1: Core Architecture, Standards `v0.0.36`, and New Research (`v0.0.5` to `v0.0.6`)
 
@@ -290,21 +290,21 @@ Marks compare Plan v2 (`feat/v0.0.5`) against Plan v1 (`e81cbd8`). Each phase is
 
 ### Item Detail
 
-#### P0.5. Owner Branch Ruleset, Cloudflare Rules, and `v0.0.5` Release Tag
+#### P0.5. Owner Branch Ruleset, Cloudflare Rules, and `v0.0.6` Release Tag
 
-- **Problem:** `F2`, `F3`, `F4` (collaborator push permissions cannot configure GitHub branch protection rulesets, repository secrets, or Cloudflare zone redirect expressions).
-- **Change:** Merge `feat/v0.0.5` PR (closing superseded Dependabot PRs `#6` and `#7`); enable GitHub branch protection on `main` requiring `validate` and `CodeQL`; store `CLOUDFLARE_API_TOKEN` secret scoped to Team Bamidele Account (`85025fbd5f99d3e8b5a876155f6d35e7`); update Cloudflare Single Redirects (`www` wildcard preserving `${2}`, retired paths, `/index.html`, trailing slash); push signed annotated tag `v0.0.5`.
-- **Files:** `docs/WEBSITE-RUNBOOK.md` (tick verified items after live deploy).
-- **Interface:** Live HTTP redirects on `https://bamidelealy.com/*`, `https://bamidelealy.com/.well-known/security.txt`, and GitHub Release `v0.0.5`.
+- **Problem:** `F2`, `F3`, `F4` (collaborator push permissions cannot configure GitHub branch protection rulesets, repository secrets, or Cloudflare zone redirect expressions, and `actions/attest@v4.2.2` requires a top-level CycloneDX `serialNumber` to sign the SBOM on tag push).
+- **Change:** Merge `feat/v0.0.6` PR (`serialNumber` in `scripts/stage-site.py` + `public/.nojekyll` in `scripts/post_build.py`); enable GitHub branch protection on `main` requiring `validate` and `CodeQL`; store `CLOUDFLARE_API_TOKEN` secret scoped to Team Bamidele Account (`85025fbd5f99d3e8b5a876155f6d35e7`); update Cloudflare Single Redirects (`www` wildcard preserving `${2}`, retired paths, `/index.html`, trailing slash); push signed annotated tag `v0.0.6`.
+- **Files:** `scripts/stage-site.py`, `scripts/post_build.py`, `tests/test_scripts.py`, `docs/WEBSITE-RUNBOOK.md`.
+- **Interface:** Live HTTP redirects on `https://bamidelealy.com/*`, `https://bamidelealy.com/.well-known/security.txt`, and GitHub Release `v0.0.6`.
 
 ```bash
-git tag -s v0.0.5 -m "bamidelealy.github.io v0.0.5"
-git push origin v0.0.5
-gh release view v0.0.5 --json name,body
+git tag -s v0.0.6 -m "bamidelealy.github.io v0.0.6"
+git push origin v0.0.6
+gh release view v0.0.6 --json name,body
 ```
 
-- **Test first:** `curl -sI --max-redirs 0 "http://www.bamidelealy.com/notes/?q=1"` currently returns `Location: https://bamidelealy.com/` (drops query/path) and `gh release list` is empty before tagging.
-- **Done when:** All checks in `WEBSITE-STANDARD.md` section 7 pass against `https://bamidelealy.com/`, `main` branch protection enforces `validate`, and `gh release view v0.0.5 --json name --jq .name` outputs `bamidelealy.github.io 0.0.5`.
+- **Test first:** `actions/attest@v4.2.2` rejected `v0.0.5` SBOM lacking `serialNumber`, `/.well-known/security.txt` returned `404` on GitHub Pages without `public/.nojekyll`, and `gh release list` is empty before tagging `v0.0.6`.
+- **Done when:** All checks in `WEBSITE-STANDARD.md` section 7 pass against `https://bamidelealy.com/`, `main` branch protection enforces `validate`, and `gh release view v0.0.6 --json name --jq .name` outputs `bamidelealy.github.io 0.0.6`.
 - **Gate:** `.github/workflows/ci.yml` (`validate`), `.github/workflows/deploy-cloudflare.yml`, and `.github/workflows/release.yml`.
 - **Breaking:** None (`_redirects` maps every legacy `.html` permalink `301` to `/x/`).
 - **Rollback:** Revert Worker route binding in Cloudflare dashboard so GitHub Pages fallback (`deploy-pages.yml`) serves `bamidelealy.com`.
@@ -333,10 +333,11 @@ curl -sfI https://cloudcdn.pro/bamidelealy/v1/logos/bamidelealy.svg
 | Release | Phase | Items | Breaking | Categories Lifted | Target |
 | --- | --- | --- | --- | --- | --- |
 | `0.0.4` | P0 | P0.1, P0.2, P0.3, P0.4, P1.1, P2.1 | No (`_redirects` preserves `.html` via `301`) | Architecture, Performance, Product/DX, C1-C8 (merged via PR #3) | 2026-12 |
-| `0.0.5` | P0, P1 | P1.3, P0.5 | No | Security and Supply Chain, Verification and Reliability, C4, C7, C8 | 2026-12 |
-| `0.0.6` | P1 | P1.2 | No | C1 | 2027-01 |
+| `0.0.5` | P0, P1 | P1.3 | No | Security and Supply Chain, Verification and Reliability, C4, C7, C8 (merged via PR #8) | 2026-12 |
+| `0.0.6` | P0, P1 | P0.5 | No | Release SBOM attestation (`serialNumber`) and GitHub Pages `.nojekyll` | 2026-12 |
+| `0.0.7` | P1 | P1.2 | No | C1 | 2027-01 |
 
-**This week:** Merge `feat/v0.0.5`, enable `validate` branch protection on `BamideleAly/bamidelealy.github.io`, add `CLOUDFLARE_API_TOKEN`, and push signed tag `v0.0.5`.
+**This week:** Merge `feat/v0.0.6`, push signed tag `v0.0.6`, enable `validate` branch protection on `BamideleAly/bamidelealy.github.io`, and add `CLOUDFLARE_API_TOKEN`.
 
 ## 8. Risks and Trade-offs
 
@@ -382,7 +383,7 @@ The plan is complete when:
 
 | Repository | Role | Latest Release | Plan Coverage |
 | --- | --- | --- | --- |
-| `BamideleAly/bamidelealy.github.io` | Lead (standalone web property `bamidelealy.com`) | `v0.0.5` (prepared on `feat/v0.0.5`) | This plan |
+| `BamideleAly/bamidelealy.github.io` | Lead (standalone web property `bamidelealy.com`) | `v0.0.6` (prepared on `feat/v0.0.6`) | This plan |
 
 ## 13. Sources
 
@@ -400,5 +401,6 @@ Repository facts read on 2026-12-31 from `e81cbd8` and verified on `feat/v0.0.5`
 
 | Plan Version | Date | Change |
 | --- | --- | --- |
+| 3 | 2026-12-31 | Recorded PR #8 (`v0.0.5`, `0debad7`) merge, Dependabot PRs `#6`/`#7` closure, and OpenSSF Scorecard `#2-#7` closure; advanced `feat/v0.0.6` with CycloneDX 1.5 `serialNumber` SBOM attestation fix and `public/.nojekyll` |
 | 2 | 2026-12-31 | Upgraded to `standards v0.0.36` on `feat/v0.0.5`: recorded PR #3 (`v0.0.4`) merge and Dependabot enablement, remediated OpenSSF Scorecard alerts `#2-#7` (`--require-hashes`, CodeQL, ClusterFuzzLite), wired `check_names.py` & `check_plan.py`, added `DIAGRAM-STANDARD.md` MermaidJS pipeline + gate, and published 4 new trilingual articles (`66` HTML pages, `36` `PDF/UA-2` + `PDF/A-4f` files) |
 | 1 | 2026-12-10 | First canonical plan created from baseline audit at `9a07b91`, `ssg 0.0.77` + `Counsel` migration, 100% Search Console SEO pipeline, and `feat/v0.0.4` standards compliance rollout, replacing `docs/ROADMAP_V0_0_3.md` |

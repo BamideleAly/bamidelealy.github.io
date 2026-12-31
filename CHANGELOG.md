@@ -5,7 +5,15 @@
 
 All notable changes to `bamidelealy.github.io` are documented in this file.
 
-The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions increment strictly by `0.0.1` (`v0.0.1` -> `v0.0.2` -> `v0.0.3` -> `v0.0.4` -> `v0.0.5`).
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions increment strictly by `0.0.1` (`v0.0.1` -> `v0.0.2` -> `v0.0.3` -> `v0.0.4` -> `v0.0.5` -> `v0.0.6`).
+
+## [0.0.6] - 2026-12-31
+
+### Fixed
+
+- **CycloneDX 1.5 SBOM Attestation**: Added a deterministic RFC 4122 UUIDv5 `serialNumber` (`urn:uuid:...`) and `$schema` declaration to `write_cyclonedx_sbom()` in `scripts/stage-site.py`, along with regression assertions in `tests/test_scripts.py`, so `actions/attest` (`v4.2.2`) validates and signs the CycloneDX 1.5 SBOM during tag-triggered GitHub Releases (`.github/workflows/release.yml`).
+- **GitHub Pages Dot-Directory Delivery**: Emitted `public/.nojekyll` during `scripts/post_build.py` so the GitHub Pages mirror preserves dot-directories and serves `/.well-known/security.txt` at HTTP `200`.
+- **December 2026 Trilingual Research & Standards `v0.0.36` Rollout (`v0.0.5`)**: Consolidated the first published GitHub Release following `v0.0.5`, covering four new trilingual (`en-GB`, `fr-FR`, `de-DE`) essays and conference reports (*I Am, Therefore I Shape the Mirror*, *Rethinking the Ọ̀yọ́ Empire*, *East London AI Summit 2026*, and *FinTech Festival 2026*), 66 WCAG 2.2 AAA HTML pages, 36 `PDF/UA-2` + `PDF/A-4f` downloads, accessible MermaidJS diagrams, CodeQL SAST, ClusterFuzzLite fuzzing, and hash-locked pip dependencies.
 
 ## [0.0.5] - 2026-12-31
 

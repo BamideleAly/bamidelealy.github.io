@@ -14,6 +14,7 @@ import os
 import shutil
 import sys
 import tarfile
+import uuid
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -162,9 +163,14 @@ def write_cyclonedx_sbom(
         }
         for path in files
     ]
+    serial_uuid = uuid.uuid5(
+        uuid.NAMESPACE_URL, f"https://bamidelealy.com/releases/v{version}"
+    )
     payload = {
+        "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
         "bomFormat": "CycloneDX",
         "specVersion": "1.5",
+        "serialNumber": f"urn:uuid:{serial_uuid}",
         "version": 1,
         "metadata": {
             "component": {

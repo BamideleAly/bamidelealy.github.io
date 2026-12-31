@@ -36,7 +36,10 @@ def extract_highlights(version: str) -> list[str]:
     selected = bullets[:4] or [
         "Verified multilingual static site, PDF/A-4f assets, and compliance gates."
     ]
-    return [f"* **Update {idx}**: {item}" for idx, item in enumerate(selected, 1)]
+    return [
+        f"* {item}" if item.startswith("**") else f"* **Update {idx}**: {item}"
+        for idx, item in enumerate(selected, 1)
+    ]
 
 
 def git_changes(tag: str) -> tuple[str | None, list[str]]:

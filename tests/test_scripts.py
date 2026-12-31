@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import importlib.util
+import json
 import sys
 import tempfile
 import unittest
@@ -142,6 +143,12 @@ class StandardsScriptsTests(unittest.TestCase):
             self.assertEqual(rc, 0)
             self.assertTrue(archive.is_file())
             self.assertTrue(sbom.is_file())
+            sbom_data = json.loads(sbom.read_text(encoding="utf-8"))
+            self.assertEqual(sbom_data.get("bomFormat"), "CycloneDX")
+            self.assertEqual(sbom_data.get("specVersion"), "1.5")
+            self.assertTrue(
+                str(sbom_data.get("serialNumber", "")).startswith("urn:uuid:")
+            )
 
 
 if __name__ == "__main__":

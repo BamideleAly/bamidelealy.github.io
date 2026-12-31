@@ -83,13 +83,15 @@ dated evidence.
 
 ## 6. Release
 
-- [ ] feat/v0.0.5 pull request, preview checked, merged by the owner. Pending: `feat/v0.0.5` branch prepared and verified locally on 2026-12-31; awaiting owner PR merge and tag `v0.0.5`.
+- [x] feat/v0.0.5 pull request, preview checked, merged by the owner. 2026-12-31: PR `#8` (`feat/v0.0.5`) passed 15/15 CI checks and merged into `main` (`0debad7`), closing superseded Dependabot PRs `#6` and `#7` (`0` open PRs).
+- [ ] feat/v0.0.6 pull request, merged, and signed tag `v0.0.6` published. Pending: `feat/v0.0.6` ships the CycloneDX `serialNumber` SBOM attestation fix and `public/.nojekyll` for `/.well-known/security.txt`.
 
 ## 7. Verification (live domain, after deploy)
 
-- [ ] Every check in WEBSITE-STANDARD.md section 7 passes. Pending: `v0.0.5` merge to `main` and `CLOUDFLARE_API_TOKEN` Workers static-assets cutover.
+- [ ] Every check in WEBSITE-STANDARD.md section 7 passes. Pending: `v0.0.6` merge/release and `CLOUDFLARE_API_TOKEN` Workers static-assets cutover (`https://bamidelealy.com/` live `main` HTML and 36 PDFs verified HTTP `200` on 2026-12-31).
 
 ## Log
 
-- 2026-12-31: Applied `sebastienrousseau/standards` `v0.0.36` on `feat/v0.0.5` (`scripts/check_names.py`, `scripts/check_plan.py`, hash-pinned pip lockfiles `--require-hashes`, CodeQL SAST, ClusterFuzzLite PR fuzzing, Dependabot PRs `#6` and `#7`, and `DIAGRAM-STANDARD.md` MermaidJS pipeline + post-`2026-12-01` build gate); published four new trilingual essays and conference reports (*FinTech Festival 2026*, *East London AI Summit 2026*, *Rethinking the Ọ̀yọ́ Empire*, and *I Am, Therefore I Shape the Mirror*) bringing the site to `66` compiled HTML pages (`60` indexable + `6` `noindex`), `96` 300-DPI report photo variants, `36` canonical QR SVGs, and `36` `%PDF-2.0` (`PDF/UA-2` and `PDF/A-4f`) static downloads.
+- 2026-12-31 (`v0.0.6`): Added deterministic `serialNumber` (`urn:uuid:...`) to `scripts/stage-site.py` CycloneDX 1.5 SBOM output for `actions/attest@v4.2.2` in `release.yml`, emitted `public/.nojekyll` in `scripts/post_build.py` so GitHub Pages serves `/.well-known/security.txt`, and added SBOM schema assertions in `tests/test_scripts.py`.
+- 2026-12-31 (`v0.0.5`): Applied `sebastienrousseau/standards` `v0.0.36` on `feat/v0.0.5` (`scripts/check_names.py`, `scripts/check_plan.py`, hash-pinned pip lockfiles `--require-hashes`, CodeQL SAST, ClusterFuzzLite PR fuzzing, Dependabot PRs `#6` and `#7`, and `DIAGRAM-STANDARD.md` MermaidJS pipeline + post-`2026-12-01` build gate); published four new trilingual essays and conference reports (*FinTech Festival 2026*, *East London AI Summit 2026*, *Rethinking the Ọ̀yọ́ Empire*, and *I Am, Therefore I Shape the Mirror*) bringing the site to `66` compiled HTML pages (`60` indexable + `6` `noindex`), `96` 300-DPI report photo variants, `36` canonical QR SVGs, and `36` `%PDF-2.0` (`PDF/UA-2` and `PDF/A-4f`) static downloads; merged PR `#8` to `main` (`0debad7`).
 - 2026-12-10: Migrated `bamidelealy.github.io` (`feat/v0.0.4`, merged via PR `#3`) to Rust `ssg 0.0.77` (`mise.toml`) with the `Counsel` theme, canonical `/x/` directory URLs (`54` compiled HTML pages), two trilingual research papers (*Beyond Generative AI* and *Governing Autonomous Finance*), 24 canonical `/x/` QR SVGs, and 24 `%PDF-2.0` (`PDF/UA-2` and `PDF/A-4f`) downloads.
