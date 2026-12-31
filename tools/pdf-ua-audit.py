@@ -52,44 +52,76 @@ def _failed_rule_summaries(details: dict[str, object]) -> list[dict[str, object]
     ]
 
 
-def verapdf_status(path: Path, verapdf: str, flavour: str) -> dict[str, object]:
-    """Run veraPDF against `path` for one profile flavour and summarize results."""
+def _parse_verapdf_job(
+    job: dict[str, object], flavour: str, returncode: int
+) -> dict[str, object]:
+    results = job.get("validationResult")
+    if not isinstance(results, list) or not results or not isinstance(results[0], dict):
+        return {
+            f"verapdf_{flavour}_exit_code": returncode,
+            f"{flavour}_compliant": False,
+        }
+    validation = results[0]
+    details = validation.get("details", {})
+    if not isinstance(details, dict):
+        details = {}
+    return {
+        f"verapdf_{flavour}_exit_code": returncode,
+        f"{flavour}_compliant": bool(
+            validation.get("isCompliant", validation.get("compliant"))
+        ),
+        f"{flavour}_failed_rules": details.get("failedRules", 0),
+        f"{flavour}_failed_checks": details.get("failedChecks", 0),
+        f"{flavour}_failed_summaries": _failed_rule_summaries(details),
+    }
+
+
+def verapdf_batch_status(
+    pdfs: list[Path], verapdf: str, flavour: str
+) -> dict[Path, dict[str, object]]:
+    """Run veraPDF once across all `pdfs` for `flavour` and map results by Path."""
+    if not pdfs:
+        return {}
     result = subprocess.run(
-        [verapdf, "--format", "json", "--flavour", flavour, str(path)],
+        [verapdf, "--format", "json", "--flavour", flavour, *[str(p) for p in pdfs]],
         check=False,
         capture_output=True,
         text=True,
     )
     try:
-        data = json.loads(result.stdout)
-        validation = data["report"]["jobs"][0]["validationResult"][0]
-        details = validation.get("details", {})
-        return {
-            f"verapdf_{flavour}_exit_code": result.returncode,
-            f"{flavour}_compliant": bool(
-                validation.get("isCompliant", validation.get("compliant"))
-            ),
-            f"{flavour}_failed_rules": details.get("failedRules", 0),
-            f"{flavour}_failed_checks": details.get("failedChecks", 0),
-            f"{flavour}_failed_summaries": _failed_rule_summaries(details),
-        }
+        jobs = json.loads(result.stdout)["report"]["jobs"]
     except (json.JSONDecodeError, KeyError, IndexError, TypeError):
+        jobs = None
+    if isinstance(jobs, list) and len(jobs) == len(pdfs):
         return {
+            pdf: _parse_verapdf_job(job, flavour, result.returncode)
+            for pdf, job in zip(pdfs, jobs)
+            if isinstance(job, dict)
+        }
+    err = result.stderr.strip()[:1000]
+    return {
+        pdf: {
             f"verapdf_{flavour}_exit_code": result.returncode,
             f"{flavour}_compliant": False,
-            f"verapdf_{flavour}_error": result.stderr.strip()[:1000],
+            f"verapdf_{flavour}_error": err,
         }
+        for pdf in pdfs
+    }
 
 
 def _collect_entries(
     verapdf: str | None, flavours: list[str]
 ) -> list[dict[str, object]]:
+    pdfs = sorted(PDF_DIR.glob("*.pdf"))
+    by_flavour = {
+        flavour: verapdf_batch_status(pdfs, verapdf, flavour)
+        for flavour in (flavours if verapdf else [])
+    }
     entries: list[dict[str, object]] = []
-    for pdf in sorted(PDF_DIR.glob("*.pdf")):
+    for pdf in pdfs:
         entry = structural_status(pdf)
-        if verapdf:
-            for flavour in flavours:
-                entry.update(verapdf_status(pdf, verapdf, flavour))
+        for mapped in by_flavour.values():
+            entry.update(mapped.get(pdf, {}))
         entries.append(entry)
     return entries
 

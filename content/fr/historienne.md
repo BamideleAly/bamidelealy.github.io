@@ -86,6 +86,9 @@ label_published: "Publié le"
 label_download_pdf: "Télécharger le PDF (PDF/A-4f)"
 label_print_digital: "Version numérique accessible"
 label_print_scan: "Scannez le code QR pour ouvrir l’article canonique avec les liens et mises à jour."
+label_figure: "Figure"
+label_diagram_legend: "Légende des couleurs et des liaisons"
+label_terms_units: "Termes et unités :"
 slug_thanks: "merci/"
 form_subject: "Bamidele Aly — demande via le site (FR)"
 form_honeypot: "Laisser vide"
@@ -144,6 +147,10 @@ form_reveal_aria: "Révéler l’adresse e-mail"
 <div class="container narrow rich-text">
 <p class="section-eyebrow">Travaux publiés</p>
 <h2 id="published-heading">Sélection de publications et travaux en préparation.</h2>
+<article class="publication">
+<h3>Repenser l’Empire d’<span lang="yo">Ọ̀yọ́</span> : formation de l’État, gouvernance, savoirs endogènes et héritage mondial de la civilisation <span lang="yo">yorùbá</span></h3>
+<p>Compte rendu du colloque académique et programme de recherche interdisciplinaire en huit axes, 18 décembre 2026. <a class="text-link" href="/fr/notes/repenser-empire-oyo-colloque-2026/">Lire le compte rendu <span aria-hidden="true">→</span></a></p>
+</article>
 <article class="publication">
 <h3>Monnaie d’urgence et contre-monnaie : la Banque du Biafra et la Banque centrale du Nigeria (1967-1970)</h3>
 <p>En préparation. <a class="text-link" href="/fr/notes/projet-banque-biafra/">Lire la page de projet <span aria-hidden="true">→</span></a></p>

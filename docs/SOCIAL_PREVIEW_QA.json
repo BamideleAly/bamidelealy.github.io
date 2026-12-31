@@ -67,6 +67,28 @@
       "social_preview_ok": true
     },
     {
+      "page": "public/notes/east-london-ai-summit-2026/index.html",
+      "title": "Beyond the AI Hype: Empowering Communities, Businesses and Human Potential",
+      "canonical": "https://bamidelealy.com/notes/east-london-ai-summit-2026/",
+      "pdf": "assets/pdfs/notes-east-london-ai-summit-2026.pdf",
+      "qr": "assets/qr/notes-east-london-ai-summit-2026.svg",
+      "og_image": "https://bamidelealy.com/assets/social/east-london-ai-summit-2026.jpg",
+      "og_width": "1200",
+      "og_height": "630",
+      "social_preview_ok": true
+    },
+    {
+      "page": "public/notes/fintech-festival-2026/index.html",
+      "title": "FinTech Festival 2026: From AI Experimentation to the Future of Financial Services",
+      "canonical": "https://bamidelealy.com/notes/fintech-festival-2026/",
+      "pdf": "assets/pdfs/notes-fintech-festival-2026.pdf",
+      "qr": "assets/qr/notes-fintech-festival-2026.svg",
+      "og_image": "https://bamidelealy.com/assets/social/fintech-festival-2026.jpg",
+      "og_width": "1200",
+      "og_height": "630",
+      "social_preview_ok": true
+    },
+    {
       "page": "public/notes/governing-autonomous-finance/index.html",
       "title": "Governing Autonomous Finance: Data Trust, AI Agent Accountability and Prudential Resilience",
       "canonical": "https://bamidelealy.com/notes/governing-autonomous-finance/",
@@ -78,12 +100,34 @@
       "social_preview_ok": true
     },
     {
+      "page": "public/notes/i-am-therefore-i-shape-the-mirror/index.html",
+      "title": "I Am, Therefore I Shape the Mirror: Artificial Intelligence, the Meaning of Life and the Common Good",
+      "canonical": "https://bamidelealy.com/notes/i-am-therefore-i-shape-the-mirror/",
+      "pdf": "assets/pdfs/notes-i-am-therefore-i-shape-the-mirror.pdf",
+      "qr": "assets/qr/notes-i-am-therefore-i-shape-the-mirror.svg",
+      "og_image": "https://bamidelealy.com/assets/social/i-am-therefore-i-shape-the-mirror.jpg",
+      "og_width": "1200",
+      "og_height": "630",
+      "social_preview_ok": true
+    },
+    {
       "page": "public/notes/ile-owo-design/index.html",
       "title": "Why eight agents, and not one chatbot",
       "canonical": "https://bamidelealy.com/notes/ile-owo-design/",
       "pdf": "assets/pdfs/notes-ile-owo-design.pdf",
       "qr": "assets/qr/notes-ile-owo-design.svg",
       "og_image": "https://bamidelealy.com/assets/social/ile-owo-design.jpg",
+      "og_width": "1200",
+      "og_height": "630",
+      "social_preview_ok": true
+    },
+    {
+      "page": "public/notes/rethinking-oyo-empire-colloquium-2026/index.html",
+      "title": "Rethinking the Ọ̀yọ́ Empire: State Formation, Governance, Indigenous Knowledge and the Global Legacy of Yorùbá Civilisation",
+      "canonical": "https://bamidelealy.com/notes/rethinking-oyo-empire-colloquium-2026/",
+      "pdf": "assets/pdfs/notes-rethinking-oyo-empire-colloquium-2026.pdf",
+      "qr": "assets/qr/notes-rethinking-oyo-empire-colloquium-2026.svg",
+      "og_image": "https://bamidelealy.com/assets/social/rethinking-oyo-empire-colloquium-2026.jpg",
       "og_width": "1200",
       "og_height": "630",
       "social_preview_ok": true
@@ -144,6 +188,17 @@
       "social_preview_ok": true
     },
     {
+      "page": "public/fr/notes/fintech-festival-2026/index.html",
+      "title": "FinTech Festival 2026 : de l’expérimentation en IA à l’avenir des services financiers",
+      "canonical": "https://bamidelealy.com/fr/notes/fintech-festival-2026/",
+      "pdf": "assets/pdfs/fr-notes-fintech-festival-2026.pdf",
+      "qr": "assets/qr/fr-notes-fintech-festival-2026.svg",
+      "og_image": "https://bamidelealy.com/assets/social/fintech-festival-2026.jpg",
+      "og_width": "1200",
+      "og_height": "630",
+      "social_preview_ok": true
+    },
+    {
       "page": "public/fr/notes/gouvernance-ia-comme-route/index.html",
       "title": "La gouvernance est la route, pas le ralentisseur",
       "canonical": "https://bamidelealy.com/fr/notes/gouvernance-ia-comme-route/",
@@ -166,12 +221,45 @@
       "social_preview_ok": true
     },
     {
+      "page": "public/fr/notes/je-suis-donc-je-faconne-le-miroir/index.html",
+      "title": "Je suis, donc je façonne le miroir : l’intelligence artificielle, le sens de la vie et le bien commun",
+      "canonical": "https://bamidelealy.com/fr/notes/je-suis-donc-je-faconne-le-miroir/",
+      "pdf": "assets/pdfs/fr-notes-je-suis-donc-je-faconne-le-miroir.pdf",
+      "qr": "assets/qr/fr-notes-je-suis-donc-je-faconne-le-miroir.svg",
+      "og_image": "https://bamidelealy.com/assets/social/i-am-therefore-i-shape-the-mirror.jpg",
+      "og_width": "1200",
+      "og_height": "630",
+      "social_preview_ok": true
+    },
+    {
       "page": "public/fr/notes/projet-banque-biafra/index.html",
       "title": "Monnaie d’urgence et contre-monnaie, 1967–1970",
       "canonical": "https://bamidelealy.com/fr/notes/projet-banque-biafra/",
       "pdf": "assets/pdfs/fr-notes-projet-banque-biafra.pdf",
       "qr": "assets/qr/fr-notes-projet-banque-biafra.svg",
       "og_image": "https://bamidelealy.com/assets/social/bank-of-biafra-project.jpg",
+      "og_width": "1200",
+      "og_height": "630",
+      "social_preview_ok": true
+    },
+    {
+      "page": "public/fr/notes/repenser-empire-oyo-colloque-2026/index.html",
+      "title": "Repenser l’Empire d’Ọ̀yọ́ : formation de l’État, gouvernance, savoirs endogènes et héritage mondial de la civilisation yorùbá",
+      "canonical": "https://bamidelealy.com/fr/notes/repenser-empire-oyo-colloque-2026/",
+      "pdf": "assets/pdfs/fr-notes-repenser-empire-oyo-colloque-2026.pdf",
+      "qr": "assets/qr/fr-notes-repenser-empire-oyo-colloque-2026.svg",
+      "og_image": "https://bamidelealy.com/assets/social/rethinking-oyo-empire-colloquium-2026.jpg",
+      "og_width": "1200",
+      "og_height": "630",
+      "social_preview_ok": true
+    },
+    {
+      "page": "public/fr/notes/sommet-ia-est-londres-2026/index.html",
+      "title": "Au-delà du battage médiatique sur l’IA : renforcer les communautés, les entreprises et le potentiel humain",
+      "canonical": "https://bamidelealy.com/fr/notes/sommet-ia-est-londres-2026/",
+      "pdf": "assets/pdfs/fr-notes-sommet-ia-est-londres-2026.pdf",
+      "qr": "assets/qr/fr-notes-sommet-ia-est-londres-2026.svg",
+      "og_image": "https://bamidelealy.com/assets/social/east-london-ai-summit-2026.jpg",
       "og_width": "1200",
       "og_height": "630",
       "social_preview_ok": true
@@ -232,6 +320,39 @@
       "social_preview_ok": true
     },
     {
+      "page": "public/de/notizen/east-london-ai-summit-2026/index.html",
+      "title": "Jenseits des KI-Hypes: Gemeinschaften, Unternehmen und menschliches Potenzial stärken",
+      "canonical": "https://bamidelealy.com/de/notizen/east-london-ai-summit-2026/",
+      "pdf": "assets/pdfs/de-notizen-east-london-ai-summit-2026.pdf",
+      "qr": "assets/qr/de-notizen-east-london-ai-summit-2026.svg",
+      "og_image": "https://bamidelealy.com/assets/social/east-london-ai-summit-2026.jpg",
+      "og_width": "1200",
+      "og_height": "630",
+      "social_preview_ok": true
+    },
+    {
+      "page": "public/de/notizen/fintech-festival-2026/index.html",
+      "title": "FinTech Festival 2026: Vom KI-Experiment zur Zukunft der Finanzdienstleistungen",
+      "canonical": "https://bamidelealy.com/de/notizen/fintech-festival-2026/",
+      "pdf": "assets/pdfs/de-notizen-fintech-festival-2026.pdf",
+      "qr": "assets/qr/de-notizen-fintech-festival-2026.svg",
+      "og_image": "https://bamidelealy.com/assets/social/fintech-festival-2026.jpg",
+      "og_width": "1200",
+      "og_height": "630",
+      "social_preview_ok": true
+    },
+    {
+      "page": "public/de/notizen/ich-bin-also-forme-ich-den-spiegel/index.html",
+      "title": "Ich bin, also forme ich den Spiegel: Künstliche Intelligenz, der Sinn des Lebens und das Gemeinwohl",
+      "canonical": "https://bamidelealy.com/de/notizen/ich-bin-also-forme-ich-den-spiegel/",
+      "pdf": "assets/pdfs/de-notizen-ich-bin-also-forme-ich-den-spiegel.pdf",
+      "qr": "assets/qr/de-notizen-ich-bin-also-forme-ich-den-spiegel.svg",
+      "og_image": "https://bamidelealy.com/assets/social/i-am-therefore-i-shape-the-mirror.jpg",
+      "og_width": "1200",
+      "og_height": "630",
+      "social_preview_ok": true
+    },
+    {
       "page": "public/de/notizen/ile-owo-konzept/index.html",
       "title": "Warum acht Agenten und nicht ein Chatbot",
       "canonical": "https://bamidelealy.com/de/notizen/ile-owo-konzept/",
@@ -249,6 +370,17 @@
       "pdf": "assets/pdfs/de-notizen-ki-governance-als-strasse.pdf",
       "qr": "assets/qr/de-notizen-ki-governance-als-strasse.svg",
       "og_image": "https://bamidelealy.com/assets/social/ai-governance-as-road.jpg",
+      "og_width": "1200",
+      "og_height": "630",
+      "social_preview_ok": true
+    },
+    {
+      "page": "public/de/notizen/oyo-reich-neu-denken-kolloquium-2026/index.html",
+      "title": "Das Ọ̀yọ́-Reich neu denken: Staatsbildung, Institutionen, indigenes Wissen und das globale Erbe der Yorùbá-Zivilisation",
+      "canonical": "https://bamidelealy.com/de/notizen/oyo-reich-neu-denken-kolloquium-2026/",
+      "pdf": "assets/pdfs/de-notizen-oyo-reich-neu-denken-kolloquium-2026.pdf",
+      "qr": "assets/qr/de-notizen-oyo-reich-neu-denken-kolloquium-2026.svg",
+      "og_image": "https://bamidelealy.com/assets/social/rethinking-oyo-empire-colloquium-2026.jpg",
       "og_width": "1200",
       "og_height": "630",
       "social_preview_ok": true

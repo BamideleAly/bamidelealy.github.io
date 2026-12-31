@@ -5,12 +5,12 @@
 
 All measurements below are reproducible locally from the repository root using `make check` and the commands cited in Methodology.
 
-## Headline Measurements (`v0.0.4`, measured 2026-12-10)
+## Headline Measurements (`v0.0.5`, measured 2026-12-31)
 
 | Scenario | Result | Environment / Threshold |
 | :--- | ---: | :--- |
-| Full `ssg 0.0.77` build + post-build + 15-pillar `ssg audit` + SEO gate (`54` pages -> `public/`) | `< 1.50 s` | Rust `ssg 0.0.77` + Python 3.12 on macOS Apple Silicon (`make build`) |
-| Full static quality + PDF structure gate (`54` HTML pages, `24` PDFs, `66` photos) | `< 0.50 s` | `make quality` (`tools/quality-check.py` + `tools/pdf-ua-audit.py`) |
+| Full `ssg 0.0.77` build + post-build + 15-pillar `ssg audit` + SEO gate (`66` pages -> `public/`) | `< 2.00 s` | Rust `ssg 0.0.77` + Python 3.12 on macOS Apple Silicon (`make build`) |
+| Full static quality + PDF structure gate (`66` HTML pages, `36` PDFs, `96` photos) | `< 0.60 s` | `make quality` (`tools/quality-check.py` + `tools/pdf-ua-audit.py`) |
 | Minimum light-theme text contrast (`Counsel` `_layouts/styles.css`) | `7.75:1` | WCAG 2.2 Level AAA threshold `>= 7.0:1` |
 | Minimum dark-theme text contrast (`Counsel` `_layouts/styles.css`) | `7.45:1` | WCAG 2.2 Level AAA threshold `>= 7.0:1` |
 | Fingerprinted SRI CSS + JS payload (`styles.<hash>.css` + `main.<hash>.js`) | `62.3 KB` | `42,721 B` CSS + `19,546 B` deferred JS (`0` third-party runtime packages) |

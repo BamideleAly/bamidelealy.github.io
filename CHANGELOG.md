@@ -5,7 +5,26 @@
 
 All notable changes to `bamidelealy.github.io` are documented in this file.
 
-The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions increment strictly by `0.0.1` (`v0.0.1` -> `v0.0.2` -> `v0.0.3` -> `v0.0.4`).
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions increment strictly by `0.0.1` (`v0.0.1` -> `v0.0.2` -> `v0.0.3` -> `v0.0.4` -> `v0.0.5`).
+
+## [0.0.5] - 2026-12-31
+
+### Added
+
+- Four new trilingual (`en-GB`, `fr-FR`, `de-DE`) long-form essays and conference reports authored by Bamidele Aly across `/notes/`, `/fr/notes/`, and `/de/notizen/` (12 new canonical `/x/` pages, bringing the site to 66 HTML pages: 60 indexable + 6 `noindex`):
+  - *I Am, Therefore I Shape the Mirror: Human Consciousness, Moral Responsibility and the Governance of Artificial Intelligence* (`/notes/i-am-therefore-i-shape-the-mirror/`, `/fr/notes/je-suis-donc-je-faconne-le-miroir/`, `/de/notizen/ich-bin-also-forme-ich-den-spiegel/`).
+  - *Rethinking the Ọ̀yọ́ Empire: History, Institutions, Science, Culture and the Future of Yorùbá Heritage* (`/notes/rethinking-oyo-empire-colloquium-2026/`, `/fr/notes/repenser-empire-oyo-colloque-2026/`, `/de/notizen/oyo-reich-neu-denken-kolloquium-2026/`), with full tonal Yorùbá `<span lang="yo">` orthography, a 12-row digital humanities matrix, an eight-part research agenda on fiscal history and historical onomastics (`ìdílé` and `agbo ilé`), and verified bibliographic links.
+  - *East London AI Summit 2026: Community-Led Innovation, Creative Agency and Inclusive Digital Transformation* (`/notes/east-london-ai-summit-2026/`, `/fr/notes/sommet-ia-est-londres-2026/`, `/de/notizen/east-london-ai-summit-2026/`), accompanied by four 300-DPI 3:2 responsive JPEG and WebP event photograph sets (`24` variants).
+  - *FinTech Festival 2026: Regulatory Innovation, Agentic AI, Payments Infrastructure and Tokenised Capital Markets* (`/notes/fintech-festival-2026/`, `/fr/notes/fintech-festival-2026/`, `/de/notizen/fintech-festival-2026/`).
+- Standards-compliant MermaidJS diagram pipeline (`DIAGRAM-STANDARD.md` and `WEBSITE-STANDARD.md` section 4) across `_layouts/styles.css`, `_layouts/main.js`, `scripts/mermaid_diagrams.py`, `scripts/post_build.py`, and `scripts/check_seo.py`: accessible `<figure class="mermaid-figure">` rendering with localized legend chips, solid-vs-dashed connector semantics, terms glossary, 44x44 px SVG fullscreen/zoom controls, live light/dark WCAG 2.2 AAA palette adaptation, vector PDF print support, and a build gate failing any article dated `>= 2026-12-01` without at least one rendered diagram.
+- Twelve new `1200x630` social preview cards (`assets/social/`, 4 shared slugs across 3 locales), 12 new canonical QR SVGs (`assets/qr/`, 36 total), 12 new tagged `%PDF-2.0` (`PDF/UA-2` and `PDF/A-4f`) static downloads (`assets/pdfs/`, 36 total passing `veraPDF` `ua2` and `4f` with zero failed rules), and permanent `.html` `301` redirect mappings in `_redirects`.
+- Latest `sebastienrousseau/standards` (`v0.0.36`) enforcement gates: identifier naming audit (`scripts/check_names.py`, `AGENTS.md` section 18), implementation plan validator (`scripts/check_plan.py`, `AGENTS.md` section 13.10), SHA-256 hash-pinned pip lockfiles (`requirements-dev.lock`, `.github/locks/ci-{lint,coverage,audit}.lock`), CodeQL SAST workflow (`.github/workflows/codeql.yml`), and ClusterFuzzLite continuous PR fuzzing (`.clusterfuzzlite/`, `fuzz/fuzz_parsers.py`, `.github/workflows/cflite-pr.yml`).
+
+### Changed
+
+- Updated `requirements-dev.txt` (`pikepdf==10.18.5`, `qrcode[pil]==8.3.1`) and SHA-pinned GitHub Actions (`actions/upload-pages-artifact` `v5.0.1`, `github/codeql-action/upload-sarif` `v4.39.7`), folding open Dependabot PRs `#6` and `#7` into `v0.0.5`.
+- Renamed `check_title_desc_robots` to `check_title_description_robots` in `scripts/check_seo.py` for zero-fault compliance with `scripts/check_names.py`.
+- Synchronized `.github/pull_request_template.md`, `docs/WEBSITE-RUNBOOK.md`, `docs/IMPLEMENTATION-PLAN.md`, `README.md`, `AGENTS.md`, `ai.txt`, and `.github/demo.svg` with `standards v0.0.36` and the 66-page / 36-PDF inventory.
 
 ## [0.0.4] - 2026-12-10
 

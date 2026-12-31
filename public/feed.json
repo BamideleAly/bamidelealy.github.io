@@ -5,6 +5,198 @@
   "feed_url": "https://bamidelealy.com/feed.json",
   "items": [
     {
+      "id": "https://bamidelealy.com/notes/i-am-therefore-i-shape-the-mirror/",
+      "url": "https://bamidelealy.com/notes/i-am-therefore-i-shape-the-mirror/",
+      "title": "I Am, Therefore I Shape the Mirror | Bamidele Aly",
+      "summary": "Intercultural essay introducing the eight-dimension Human Mirror Framework on artificial intelligence, craftsmanship, spiritual heritage and human dignity.",
+      "content_text": "Intercultural essay introducing the eight-dimension Human Mirror Framework on artificial intelligence, craftsmanship, spiritual heritage and human dignity.",
+      "date_published": "2026-12-28T00:00:00Z",
+      "date_modified": "2026-12-28T00:00:00Z",
+      "language": "en-GB",
+      "authors": [
+        {
+          "name": "Bamidele Aly",
+          "url": "https://bamidelealy.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://bamidelealy.com/fr/notes/je-suis-donc-je-faconne-le-miroir/",
+      "url": "https://bamidelealy.com/fr/notes/je-suis-donc-je-faconne-le-miroir/",
+      "title": "Je suis, donc je façonne le miroir | Bamidele Aly",
+      "summary": "Essai interculturel présentant le Cadre du Miroir Humain en huit dimensions autour de l’IA, de l’artisanat, des sagesses spirituelles et du bien commun.",
+      "content_text": "Essai interculturel présentant le Cadre du Miroir Humain en huit dimensions autour de l’IA, de l’artisanat, des sagesses spirituelles et du bien commun.",
+      "date_published": "2026-12-28T00:00:00Z",
+      "date_modified": "2026-12-28T00:00:00Z",
+      "language": "fr-FR",
+      "authors": [
+        {
+          "name": "Bamidele Aly",
+          "url": "https://bamidelealy.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://bamidelealy.com/de/notizen/ich-bin-also-forme-ich-den-spiegel/",
+      "url": "https://bamidelealy.com/de/notizen/ich-bin-also-forme-ich-den-spiegel/",
+      "title": "Ich bin, also forme ich den Spiegel | Bamidele Aly",
+      "summary": "Interkultureller Essay mit dem achtdimensionalen Human-Mirror-Rahmenwerk zu Künstlicher Intelligenz, Handwerk, spirituellem Erbe und Gemeinwohl.",
+      "content_text": "Interkultureller Essay mit dem achtdimensionalen Human-Mirror-Rahmenwerk zu Künstlicher Intelligenz, Handwerk, spirituellem Erbe und Gemeinwohl.",
+      "date_published": "2026-12-28T00:00:00Z",
+      "date_modified": "2026-12-28T00:00:00Z",
+      "language": "de-DE",
+      "authors": [
+        {
+          "name": "Bamidele Aly",
+          "url": "https://bamidelealy.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://bamidelealy.com/notes/rethinking-oyo-empire-colloquium-2026/",
+      "url": "https://bamidelealy.com/notes/rethinking-oyo-empire-colloquium-2026/",
+      "title": "Rethinking the Ọ̀yọ́ Empire Colloquium | Bamidele Aly",
+      "summary": "Reflections on the Ọ̀yọ́ Empire Day Academic Colloquium (18 December 2026): state formation, governance institutions, Ayaba memory, Ṣàngó and heritage.",
+      "content_text": "Reflections on the Ọ̀yọ́ Empire Day Academic Colloquium (18 December 2026): state formation, governance institutions, Ayaba memory, Ṣàngó and heritage.",
+      "date_published": "2026-12-18T00:00:00Z",
+      "date_modified": "2026-12-18T00:00:00Z",
+      "language": "en-GB",
+      "authors": [
+        {
+          "name": "Bamidele Aly",
+          "url": "https://bamidelealy.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://bamidelealy.com/fr/notes/repenser-empire-oyo-colloque-2026/",
+      "url": "https://bamidelealy.com/fr/notes/repenser-empire-oyo-colloque-2026/",
+      "title": "Repenser l’Empire d’Ọ̀yọ́ : colloque 2026 | Bamidele Aly",
+      "summary": "Réflexions sur le colloque académique d’Ọ̀yọ́ (18 décembre 2026) : formation de l’État, équilibre des pouvoirs, Ayaba, Ṣàngó et humanités numériques.",
+      "content_text": "Réflexions sur le colloque académique d’Ọ̀yọ́ (18 décembre 2026) : formation de l’État, équilibre des pouvoirs, Ayaba, Ṣàngó et humanités numériques.",
+      "date_published": "2026-12-18T00:00:00Z",
+      "date_modified": "2026-12-18T00:00:00Z",
+      "language": "fr-FR",
+      "authors": [
+        {
+          "name": "Bamidele Aly",
+          "url": "https://bamidelealy.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://bamidelealy.com/de/notizen/oyo-reich-neu-denken-kolloquium-2026/",
+      "url": "https://bamidelealy.com/de/notizen/oyo-reich-neu-denken-kolloquium-2026/",
+      "title": "Das Ọ̀yọ́-Reich neu denken: Kolloquium | Bamidele Aly",
+      "summary": "Bericht zum akademischen Ọ̀yọ́-Empire-Day-Kolloquium (18. Dezember 2026): Staatsbildung, Gewaltenteilung, Ayaba-Oríkì, Ṣàngó und Digital Humanities.",
+      "content_text": "Bericht zum akademischen Ọ̀yọ́-Empire-Day-Kolloquium (18. Dezember 2026): Staatsbildung, Gewaltenteilung, Ayaba-Oríkì, Ṣàngó und Digital Humanities.",
+      "date_published": "2026-12-18T00:00:00Z",
+      "date_modified": "2026-12-18T00:00:00Z",
+      "language": "de-DE",
+      "authors": [
+        {
+          "name": "Bamidele Aly",
+          "url": "https://bamidelealy.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://bamidelealy.com/notes/east-london-ai-summit-2026/",
+      "url": "https://bamidelealy.com/notes/east-london-ai-summit-2026/",
+      "title": "East London AI Summit 2026 Reflections | Bamidele Aly",
+      "summary": "Field reflections from the East London AI Summit 2026 in Barking on community AI innovation, education, small-business adoption and linguistic inclusion.",
+      "content_text": "Field reflections from the East London AI Summit 2026 in Barking on community AI innovation, education, small-business adoption and linguistic inclusion.",
+      "date_published": "2026-12-14T00:00:00Z",
+      "date_modified": "2026-12-14T00:00:00Z",
+      "language": "en-GB",
+      "authors": [
+        {
+          "name": "Bamidele Aly",
+          "url": "https://bamidelealy.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://bamidelealy.com/fr/notes/sommet-ia-est-londres-2026/",
+      "url": "https://bamidelealy.com/fr/notes/sommet-ia-est-londres-2026/",
+      "title": "Sommet de l’IA d’East London 2026 | Bamidele Aly",
+      "summary": "Réflexions issues de l’East London AI Summit 2026 à Barking sur l’innovation communautaire, l’éducation, les PME et l’accessibilité linguistique.",
+      "content_text": "Réflexions issues de l’East London AI Summit 2026 à Barking sur l’innovation communautaire, l’éducation, les PME et l’accessibilité linguistique.",
+      "date_published": "2026-12-14T00:00:00Z",
+      "date_modified": "2026-12-14T00:00:00Z",
+      "language": "fr-FR",
+      "authors": [
+        {
+          "name": "Bamidele Aly",
+          "url": "https://bamidelealy.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://bamidelealy.com/de/notizen/east-london-ai-summit-2026/",
+      "url": "https://bamidelealy.com/de/notizen/east-london-ai-summit-2026/",
+      "title": "East London AI Summit 2026 Bericht | Bamidele Aly",
+      "summary": "Reflexionen vom East London AI Summit 2026 in Barking zu kommunaler KI-Innovation, Bildung, kleinen Unternehmen und sprachlicher Barrierefreiheit.",
+      "content_text": "Reflexionen vom East London AI Summit 2026 in Barking zu kommunaler KI-Innovation, Bildung, kleinen Unternehmen und sprachlicher Barrierefreiheit.",
+      "date_published": "2026-12-14T00:00:00Z",
+      "date_modified": "2026-12-14T00:00:00Z",
+      "language": "de-DE",
+      "authors": [
+        {
+          "name": "Bamidele Aly",
+          "url": "https://bamidelealy.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://bamidelealy.com/notes/fintech-festival-2026/",
+      "url": "https://bamidelealy.com/notes/fintech-festival-2026/",
+      "title": "FinTech Festival 2026 Field Report | Bamidele Aly",
+      "summary": "Field report from FTT FinTech Festival 2026 in London on enterprise AI governance, autonomous agents, digital sovereignty, tokenised money and inclusion.",
+      "content_text": "Field report from FTT FinTech Festival 2026 in London on enterprise AI governance, autonomous agents, digital sovereignty, tokenised money and inclusion.",
+      "date_published": "2026-12-04T00:00:00Z",
+      "date_modified": "2026-12-04T00:00:00Z",
+      "language": "en-GB",
+      "authors": [
+        {
+          "name": "Bamidele Aly",
+          "url": "https://bamidelealy.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://bamidelealy.com/fr/notes/fintech-festival-2026/",
+      "url": "https://bamidelealy.com/fr/notes/fintech-festival-2026/",
+      "title": "Rapport FinTech Festival 2026 Londres | Bamidele Aly",
+      "summary": "Compte rendu du FTT FinTech Festival 2026 à Londres sur la gouvernance des agents d’IA, la souveraineté numérique, la monnaie tokenisée et l’inclusion.",
+      "content_text": "Compte rendu du FTT FinTech Festival 2026 à Londres sur la gouvernance des agents d’IA, la souveraineté numérique, la monnaie tokenisée et l’inclusion.",
+      "date_published": "2026-12-04T00:00:00Z",
+      "date_modified": "2026-12-04T00:00:00Z",
+      "language": "fr-FR",
+      "authors": [
+        {
+          "name": "Bamidele Aly",
+          "url": "https://bamidelealy.com/"
+        }
+      ]
+    },
+    {
+      "id": "https://bamidelealy.com/de/notizen/fintech-festival-2026/",
+      "url": "https://bamidelealy.com/de/notizen/fintech-festival-2026/",
+      "title": "FinTech Festival 2026 Tagungsbericht | Bamidele Aly",
+      "summary": "Feldbericht vom FTT FinTech Festival 2026 in London zu KI-Agenten-Governance, digitaler Souveränität, tokenisiertem Geld und finanzieller Inklusion.",
+      "content_text": "Feldbericht vom FTT FinTech Festival 2026 in London zu KI-Agenten-Governance, digitaler Souveränität, tokenisiertem Geld und finanzieller Inklusion.",
+      "date_published": "2026-12-04T00:00:00Z",
+      "date_modified": "2026-12-04T00:00:00Z",
+      "language": "de-DE",
+      "authors": [
+        {
+          "name": "Bamidele Aly",
+          "url": "https://bamidelealy.com/"
+        }
+      ]
+    },
+    {
       "id": "https://bamidelealy.com/notes/africa-ai-digital-sovereignty-economic-transformation/",
       "url": "https://bamidelealy.com/notes/africa-ai-digital-sovereignty-economic-transformation/",
       "title": "Beyond Generative AI & Digital Sovereignty | Bamidele Aly",

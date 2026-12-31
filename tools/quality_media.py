@@ -17,6 +17,8 @@ REPORT_DIRECTORY_COUNTS = (
     ("commercialising-quantum-global-2026", 6),
     ("africa-ai-digital-sovereignty", 2),
     ("governing-autonomous-finance", 3),
+    ("east-london-ai-summit-2026", 4),
+    ("rethinking-oyo-empire-colloquium-2026", 1),
 )
 REPORT_IMAGE_DIMENSIONS = {"master": (2048, 1365), "760": (760, 507), "600": (600, 400)}
 SOCIAL_IMAGE_DIMENSIONS = (1200, 630)

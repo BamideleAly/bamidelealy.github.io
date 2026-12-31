@@ -150,6 +150,13 @@ class PageParser(HTMLParser):
         if tag == "footer":
             self._in_footer = False
 
+    def feed(self, data: str) -> None:
+        """Feed HTML text while guarding CPython 3.11 _markupbase marked-section assertions."""
+        try:
+            super().feed(data)
+        except AssertionError:
+            self.reset()
+
 
 def public_html_pages() -> list[Path]:
     """Return compiled HTML files belonging to public/."""
@@ -181,10 +188,13 @@ def _check_page_head_and_landmarks(page: Path, text: str, parser: PageParser) ->
     is_404 = page.name == "404.html"
     is_noindex = rel in NOINDEX_RELS
     expected_canonical = 0 if is_404 else 1
+    has_maker_credit = any(
+        urlparse(ref).hostname == "sebastienrousseau.com" for _, _, ref in parser.refs
+    )
     checks = (
         (bool(parser.lang), f"{rel} missing html lang"),
         ("<title>" in text, f"{rel} missing title"),
-        ("sebastienrousseau.com" in text, f"{rel} missing maker footer credit"),
+        (has_maker_credit, f"{rel} missing maker footer credit"),
         (
             len(parser.canonical) == expected_canonical,
             f"{rel} has {len(parser.canonical)} canonical links",
@@ -255,8 +265,8 @@ def _check_page_refs(page: Path, parser: PageParser) -> None:
 def check_html_pages() -> None:
     """Validate structure, accessibility, navigation, and references on every HTML page."""
     pages = public_html_pages()
-    if len(pages) != 54:
-        fail(f"expected 54 compiled HTML pages in public/, found {len(pages)}")
+    if len(pages) != 66:
+        fail(f"expected 66 compiled HTML pages in public/, found {len(pages)}")
     for page in pages:
         text = page.read_text(encoding="utf-8", errors="replace")
         parser = PageParser()

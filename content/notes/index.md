@@ -3,7 +3,7 @@ schema: "page"
 title: "Research Notes & Field Reports on Finance AI | Bamidele Aly"
 description: "Long-form research papers, field reports and essays by Bamidele Aly on agentic finance governance, African digital sovereignty, quantum readiness and history."
 layout: "articles"
-date: "2026-11-24"
+date: "2026-12-28"
 eyebrow: "Notes"
 headline: "Short essays on what I'm working on."
 lead: "Working drafts that sit between a blog post and a memo. Each note is the argument I would make to a colleague who asks me, in the corridor, why a particular design decision matters."
@@ -86,6 +86,9 @@ label_published: "Published"
 label_download_pdf: "Download PDF (PDF/A-4f)"
 label_print_digital: "Accessible digital version"
 label_print_scan: "Scan the QR code to open the canonical article with links, updates and citations."
+label_figure: "Figure"
+label_diagram_legend: "Diagram colour and connector legend"
+label_terms_units: "Terms & units:"
 slug_thanks: "thanks/"
 form_subject: "Bamidele Aly — site enquiry"
 form_honeypot: "Leave blank"
@@ -120,6 +123,30 @@ form_reveal_aria: "Reveal email address"
 ---
 
 <div class="notes-grid">
+<a class="note-card" href="/notes/i-am-therefore-i-shape-the-mirror/">
+<span class="essay-eyebrow">Philosophy &amp; AI Governance</span>
+<h3>I Am, Therefore I Shape the Mirror: Artificial Intelligence, the Meaning of Life and the Common Good.</h3>
+<p>An intercultural exploration drawing on craftsmanship, economic history and twenty-eight spiritual and philosophical traditions to introduce the eight-dimension Human Mirror Framework and the principle of participation without appropriation.</p>
+<span class="note-meta">Bamidele Aly · Independent Research Series · 24 min read · December 2026</span>
+</a>
+<a class="note-card" href="/notes/rethinking-oyo-empire-colloquium-2026/">
+<span class="essay-eyebrow">Economic &amp; Institutional History</span>
+<h3>Rethinking the Ọ̀yọ́ Empire: State Formation, Governance, Indigenous Knowledge and the Global Legacy of Yorùbá Civilisation.</h3>
+<p>Reflections on the Ọ̀yọ́ Empire Day Academic Colloquium (18 December 2026), examining compositional state formation, constitutional checks, Ayaba oríkì memory, Ṣàngó and African science historiography, and an eight-strand digital humanities agenda.</p>
+<span class="note-meta">Bamidele Aly · Academic colloquium report · 20 min read · 18 December 2026</span>
+</a>
+<a class="note-card" href="/notes/east-london-ai-summit-2026/">
+<span class="essay-eyebrow">Field Report · Digital Inclusion</span>
+<h3>Beyond the AI Hype: Empowering Communities, Businesses and Human Potential.</h3>
+<p>Research-informed reflections from the East London AI Summit in Barking on practical everyday AI, education without cognitive dependence, small-business problem scoping, linguistic accessibility and the £3,000 community AI Challenge.</p>
+<span class="note-meta">Bamidele Aly · Field report · 12 min read · December 2026</span>
+</a>
+<a class="note-card" href="/notes/fintech-festival-2026/">
+<span class="essay-eyebrow">Field Report · FinTech</span>
+<h3>FinTech Festival 2026: From AI Experimentation to the Future of Financial Services.</h3>
+<p>Two days at The Brewery in London exploring enterprise AI scaling, autonomous agent accountability, operational digital sovereignty, tokenised deposits, stablecoins, central bank money and inclusive digital identity.</p>
+<span class="note-meta">Bamidele Aly · Field report · 14 min read · December 2026</span>
+</a>
 <a class="note-card" href="/notes/africa-ai-digital-sovereignty-economic-transformation/">
 <span class="essay-eyebrow">AI Governance &amp; Research</span>
 <h3>Beyond Generative AI: Data Protection, Technological Agency and Inclusive Economic Transformation in Africa.</h3>

@@ -15,6 +15,14 @@ from pathlib import Path
 
 BASE_URL = "https://bamidelealy.com"
 REQUIRED_META = ("og:site_name", "og:locale", "og:image:alt", "twitter:image:alt")
+DIAGRAM_RULE_ADOPTED = "2026-12-01"
+MERMAID_REQUIRED_TOKENS = (
+    '<figure class="mermaid-figure',
+    '<pre class="mermaid">',
+    '<figcaption class="mermaid-caption">',
+    'class="mermaid-legend"',
+    'class="mermaid-glossary"',
+)
 
 
 def meta_values(page: str, key: str) -> list[str]:
@@ -40,7 +48,7 @@ def url_for_rel(rel: str) -> str:
     return f"{BASE_URL}/{rel}"
 
 
-def check_title_desc_robots(
+def check_title_description_robots(
     url: str, page: str, is_noindex: bool, errs: list[str]
 ) -> tuple[str, str]:
     """Validate robots tag count plus title and description lengths."""
@@ -108,6 +116,36 @@ def _check_social_image_and_req(
         errs.append(f"{url}: invalid or missing og:image {og_img!r}")
 
 
+def _check_article_node(url: str, node: dict[str, object], errs: list[str]) -> None:
+    headline = str(node.get("headline", ""))
+    if not (1 <= len(headline) <= 110):
+        errs.append(f"{url}: JSON-LD Article.headline length {len(headline)} > 110")
+    for field in ("datePublished", "dateModified"):
+        stamp = str(node.get(field, ""))
+        if not stamp.endswith("Z") or "T" not in stamp:
+            errs.append(f"{url}: JSON-LD {field} missing UTC timezone ({stamp!r})")
+    image = node.get("image")
+    if not isinstance(image, dict) or image.get("@type") != "ImageObject":
+        errs.append(f"{url}: JSON-LD Article.image must be an ImageObject")
+    elif (image.get("width"), image.get("height")) != (1200, 630):
+        errs.append(f"{url}: JSON-LD Article.image dimensions must be 1200x630")
+
+
+def _check_jsonld_blocks(url: str, page: str, errs: list[str]) -> None:
+    for block in re.findall(
+        r'<script type="application/ld\+json">(.*?)</script>', page, re.DOTALL
+    ):
+        try:
+            payload = json.loads(block)
+        except ValueError as exc:
+            errs.append(f"{url}: invalid JSON-LD ({exc})")
+            continue
+        graph = payload.get("@graph", []) if isinstance(payload, dict) else []
+        for node in graph:
+            if isinstance(node, dict) and node.get("@type") == "Article":
+                _check_article_node(url, node, errs)
+
+
 def check_headings_and_jsonld(url: str, page: str, errs: list[str]) -> None:
     """Validate single h1, heading hierarchy, no nested pictures, and valid JSON-LD."""
     body = page.split("<footer", 1)[0]
@@ -121,13 +159,39 @@ def check_headings_and_jsonld(url: str, page: str, errs: list[str]) -> None:
         errs.append(f"{url}: skipped heading level {skipped}")
     if re.search(r"<picture>\s*(?:<source[^>]*>\s*)*<picture>", page):
         errs.append(f"{url}: invalid nested <picture> element")
-    for block in re.findall(
-        r'<script type="application/ld\+json">(.*?)</script>', page, re.DOTALL
-    ):
-        try:
-            json.loads(block)
-        except ValueError as exc:
-            errs.append(f"{url}: invalid JSON-LD ({exc})")
+    _check_jsonld_blocks(url, page, errs)
+    check_article_diagram_rule(url, page, errs)
+
+
+def check_article_diagram_rule(url: str, page: str, errs: list[str]) -> None:
+    """Enforce WEBSITE-STANDARD.md section 4 Mermaid diagram rule on new articles."""
+    if '"@type": "Article"' not in page:
+        return
+    published = meta_one(page, "article:published_time") or ""
+    if not published.endswith("Z") or "T" not in published:
+        errs.append(
+            f"{url}: article:published_time missing UTC timezone ({published!r})"
+        )
+    if published[:10] < DIAGRAM_RULE_ADOPTED:
+        return
+    missing = [tok for tok in MERMAID_REQUIRED_TOKENS if tok not in page]
+    if missing:
+        errs.append(
+            f"{url}: article dated {published} >= {DIAGRAM_RULE_ADOPTED} missing Mermaid diagram ({missing[0]})"
+        )
+
+
+def _check_redundant_and_http_links(url: str, page: str, errs: list[str]) -> None:
+    if 'href="http://' in page.split("</head>", 1)[-1]:
+        errs.append(f"{url}: insecure http:// link in page body")
+    links = list(
+        re.finditer(r'<a\b[^>]*\bhref="([^"]+)"[^>]*>.*?</a>', page, re.DOTALL)
+    )
+    for prev_m, cur_m in itertools.pairwise(links):
+        between = re.sub(r"<[^>]+>|[\s.,;:]", "", page[prev_m.end() : cur_m.start()])
+        if prev_m.group(1) == cur_m.group(1) and not between:
+            errs.append(f"{url}: adjacent redundant links to {cur_m.group(1)}")
+            break
 
 
 def check_images_and_redundant_links(
@@ -141,14 +205,7 @@ def check_images_and_redundant_links(
         src_m = re.search(r'\bsrc="(/[^"?#]+)', img)
         if src_m and not (pub / src_m.group(1).lstrip("/")).is_file():
             errs.append(f"{url}: missing image asset {src_m.group(1)}")
-    links = list(
-        re.finditer(r'<a\b[^>]*\bhref="([^"]+)"[^>]*>.*?</a>', page, re.DOTALL)
-    )
-    for prev_m, cur_m in itertools.pairwise(links):
-        between = re.sub(r"<[^>]+>|[\s.,;:]", "", page[prev_m.end() : cur_m.start()])
-        if prev_m.group(1) == cur_m.group(1) and not between:
-            errs.append(f"{url}: adjacent redundant links to {cur_m.group(1)}")
-            break
+    _check_redundant_and_http_links(url, page, errs)
 
 
 def _check_one_hreflang(
@@ -203,25 +260,42 @@ def _check_internal_href(
     return full
 
 
-def check_links_and_sitemap(
-    pub: Path, indexable: dict[str, str], all_pages: dict[str, str], errs: list[str]
+def _check_sitemap_entries(
+    pub: Path, indexable: dict[str, str], errs: list[str]
 ) -> None:
-    """Validate internal link targets, zero .html links, zero orphans, and sitemap parity."""
-    linked: set[str] = set()
-    for url, page in all_pages.items():
-        body = re.sub(r"<link\b[^>]*>", "", page)
-        for href in re.findall(r'\bhref="([^"#?]+)', body):
-            target = _check_internal_href(url, href, pub, all_pages, errs)
-            if target:
-                linked.add(target)
-
-    errs.extend(f"{u}: orphan indexable page" for u in sorted(set(indexable) - linked))
     root_el = ET.fromstring((pub / "sitemap.xml").read_text(encoding="utf-8"))
     ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     listed = {loc.text or "" for loc in root_el.findall("sm:url/sm:loc", ns)}
     errs.extend(f"sitemap.xml: missing {u}" for u in sorted(set(indexable) - listed))
     errs.extend(
         f"sitemap.xml: non-indexable {u}" for u in sorted(listed - set(indexable))
+    )
+
+
+def check_links_and_sitemap(
+    pub: Path, indexable: dict[str, str], all_pages: dict[str, str], errs: list[str]
+) -> None:
+    """Validate internal link targets, zero .html links, >=2 incoming links, and sitemap parity."""
+    incoming: dict[str, set[str]] = {u: set() for u in indexable}
+    for url, page in all_pages.items():
+        body = re.sub(r"<link\b[^>]*>", "", page)
+        for href in re.findall(r'\bhref="([^"#?]+)', body):
+            target = _check_internal_href(url, href, pub, all_pages, errs)
+            if target and target in incoming and target != url:
+                incoming[target].add(url)
+
+    for target_url, sources in sorted(incoming.items()):
+        if not sources:
+            errs.append(f"{target_url}: orphan indexable page")
+        elif len(sources) < 2:
+            errs.append(f"{target_url}: only 1 incoming internal link (Ahrefs rule)")
+    _check_sitemap_entries(pub, indexable, errs)
+
+
+def _extract_h1_text(page: str) -> str:
+    found = re.search(r"<h1\b[^>]*>(.*?)</h1>", page, re.DOTALL)
+    return (
+        html.unescape(re.sub(r"<[^>]+>", "", found.group(1))).strip() if found else ""
     )
 
 
@@ -233,6 +307,7 @@ def run_seo_audit(pub: Path) -> list[str]:
     noindex: dict[str, str] = {}
     titles: dict[str, list[str]] = {}
     descs: dict[str, list[str]] = {}
+    headings: dict[str, list[str]] = {}
 
     for path in sorted(pub.rglob("*.html")):
         rel = path.relative_to(pub).as_posix()
@@ -241,18 +316,20 @@ def run_seo_audit(pub: Path) -> list[str]:
         all_pages[url] = page
         is_ni = 'content="noindex' in page
         (noindex if is_ni else indexable)[url] = page
-        title, desc = check_title_desc_robots(url, page, is_ni, errs)
+        title, desc = check_title_description_robots(url, page, is_ni, errs)
         check_canonical_and_social(url, rel, page, title, desc, pub, errs)
         check_headings_and_jsonld(url, page, errs)
         check_images_and_redundant_links(url, page, pub, errs)
         if not is_ni:
             titles.setdefault(title, []).append(url)
             descs.setdefault(desc, []).append(url)
+            headings.setdefault(_extract_h1_text(page), []).append(url)
 
     errs.extend(f"duplicate title {k!r}: {v}" for k, v in titles.items() if len(v) > 1)
     errs.extend(
         f"duplicate desc {k[:40]!r}: {v}" for k, v in descs.items() if len(v) > 1
     )
+    errs.extend(f"duplicate h1 {k!r}: {v}" for k, v in headings.items() if len(v) > 1)
     check_hreflang_graph(indexable, noindex, errs)
     check_links_and_sitemap(pub, indexable, all_pages, errs)
     return errs

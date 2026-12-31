@@ -86,6 +86,9 @@ label_published: "Published"
 label_download_pdf: "Download PDF (PDF/A-4f)"
 label_print_digital: "Accessible digital version"
 label_print_scan: "Scan the QR code to open the canonical article with links, updates and citations."
+label_figure: "Figure"
+label_diagram_legend: "Diagram colour and connector legend"
+label_terms_units: "Terms & units:"
 slug_thanks: "thanks/"
 form_subject: "Bamidele Aly — site enquiry"
 form_honeypot: "Leave blank"
@@ -144,6 +147,10 @@ form_reveal_aria: "Reveal email address"
 <div class="container narrow rich-text">
 <p class="section-eyebrow">Published Work</p>
 <h2 id="published-heading">Selected publications and work in preparation.</h2>
+<article class="publication">
+<h3>Rethinking the <span lang="yo">Ọ̀yọ́</span> Empire: State Formation, Governance, Indigenous Knowledge and the Global Legacy of <span lang="yo">Yorùbá</span> Civilisation</h3>
+<p>Academic colloquium report and eight-strand interdisciplinary research agenda, 18 December 2026. <a class="text-link" href="/notes/rethinking-oyo-empire-colloquium-2026/">Read the colloquium report <span aria-hidden="true">→</span></a></p>
+</article>
 <article class="publication">
 <h3>Emergency Money and Counter-Money: The Bank of Biafra and the Central Bank of Nigeria (1967-1970)</h3>
 <p>In preparation. <a class="text-link" href="/notes/bank-of-biafra-project/">Read the project page <span aria-hidden="true">→</span></a></p>

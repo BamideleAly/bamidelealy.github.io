@@ -14,12 +14,18 @@ Preferred machine-readable entry points are:
 Current major content areas:
 
 - AI model risk governance, agentic finance supervision (Risk-Adjusted Autonomy
-  Framework, RAAF) and Product Control.
+  Framework, RAAF), FinTech Festival 2026 reporting on regulatory innovation,
+  payments infrastructure and tokenised capital markets, and Product Control.
+- Philosophical inquiry on human consciousness, moral responsibility and AI as a
+  mirror of collective judgement (*I Am, Therefore I Shape the Mirror*), plus
+  place-based inclusive AI innovation (*East London AI Summit 2026*).
 - Comparative research on African AI governance, data protection (Morocco,
   Egypt, Kenya, Nigeria and South Africa), digital sovereignty, AI literacy and
   linguistic inclusion.
 - Applied AI systems for finance, including Ile Owo.
-- British West African economic history and monetary systems.
+- West African economic history, monetary systems, Yorùbá political institutions
+  and historical onomastics (*Rethinking the Ọ̀yọ́ Empire: Academic Colloquium
+  2026* and the Bank of Biafra research project).
 - Creative studio practice.
 - Accessibility and privacy governance for the public website.
 - Commercialising Quantum Global 2026 field reporting, including quantum

@@ -36,7 +36,7 @@ jobs:
         with:
           node-version: "22"
       - name: Install lint tooling
-        run: python3 -m pip install --quiet ruff==0.15.2 codespell==2.4.2 reuse==6.2.0 radon==6.0.1 complexipy==5.2.0
+        run: python3 -m pip install --quiet --require-hashes -r .github/locks/ci-lint.lock
       - name: Run ruff lint and format checks
         run: |
           ruff check tools scripts tests fuzz
@@ -44,6 +44,8 @@ jobs:
       - name: Validate README template, docs, brand sync, complexity, and dependency lock
         run: |
           python3 scripts/check_docs.py
+          python3 scripts/check_plan.py docs/IMPLEMENTATION-PLAN.md
+          python3 scripts/check_names.py --upstream _layouts .
           python3 scripts/brand_sync.py brand.toml content --check
           python3 scripts/check_complexity.py
           python3 scripts/check_lock.py
@@ -88,7 +90,7 @@ jobs:
           fi
           mkdir -p "$HOME/.local/bin" && tar -xzf "$archive" -C "$HOME/.local/bin" ssg && rm -f "$archive"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-          python3 -m pip install --quiet coverage==7.13.4
+          python3 -m pip install --quiet --require-hashes -r .github/locks/ci-coverage.lock
       - name: Build site with SSG, verify committed public/ parity, and run quality gates
         run: |
           make build
@@ -131,7 +133,7 @@ jobs:
         run: |
           npm ci
           sudo apt-get update && sudo apt-get install -y exiftool
-          python3 -m pip install --quiet -r requirements-dev.txt
+          python3 -m pip install --quiet --require-hashes -r requirements-dev.lock
       - name: Verify report image 300 DPI metadata
         run: |
           exiftool -XResolution -YResolution -ResolutionUnit assets/reports/*/*.{jpg,webp} \
@@ -216,8 +218,9 @@ jobs:
       - name: Run npm audit, pip-audit, and CycloneDX SBOM generation
         run: |
           npm audit
-          python3 -m pip install --quiet pip-audit==2.9.0
-          pip-audit -r requirements-dev.txt
+          python3 -m pip install --quiet --require-hashes -r .github/locks/ci-audit.lock
+          # GHSA-rr9w-vmjp-9cg9 affects Pillow <=13.0.0 PIL.ImageMath (no patched PyPI version yet; PIL.ImageMath is unused).
+          pip-audit --ignore-vuln GHSA-rr9w-vmjp-9cg9 -r requirements-dev.txt
           make sbom
 
   dependency-review:

@@ -11,8 +11,8 @@
       content="default-src 'self';
                base-uri 'self';
                object-src 'none';
-               script-src 'self';
-               style-src 'self';
+               script-src 'self' https://cdn.jsdelivr.net;
+               style-src 'self' 'unsafe-inline';
                img-src 'self' data:;
                font-src 'self';
                connect-src 'self'{{#if csp_connect}} {{csp_connect}}{{/if}};
@@ -28,6 +28,7 @@
 
     <meta property="og:site_name" content="{{name}}" />
     <meta property="og:image" content="{{site_url}}assets/social/{{og_image}}" />
+    <meta property="og:image:secure_url" content="{{site_url}}assets/social/{{og_image}}" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     {{#if og_image_type}}<meta property="og:image:type" content="{{og_image_type}}" />{{/if}}
@@ -67,7 +68,7 @@
             "@id": "{{site_url}}#website",
             "url": "{{site_url}}",
             "name": "{{name}}",
-            "description": "{{description}}",
+            "description": "{{footer_tagline}}",
             "inLanguage": "{{language}}"
           },
           {
@@ -85,15 +86,23 @@
           {
             "@type": "Article",
             "@id": "{{permalink}}#article",
+            "name": "{{headline}}",
             "headline": "{{headline}}",
             "description": "{{description}}",
-            "datePublished": "{{date}}",
-            "dateModified": "{{date}}",
+            "datePublished": "{{date}}T00:00:00Z",
+            "dateModified": "{{date}}T00:00:00Z",
             "url": "{{permalink}}",
             "inLanguage": "{{language}}",
+            "isAccessibleForFree": true,
             "author": { "@id": "{{site_url}}#person" },
             "publisher": { "@id": "{{site_url}}#person" },
-            "image": "{{site_url}}assets/social/{{og_image}}",
+            "image": {
+              "@type": "ImageObject",
+              "url": "{{site_url}}assets/social/{{og_image}}",
+              "width": 1200,
+              "height": 630,
+              "caption": "{{og_image_alt}}"
+            },
             "mainEntityOfPage": { "@id": "{{permalink}}#webpage" }
           },
           {
@@ -115,7 +124,8 @@
             "inLanguage": "{{language}}",
             "isPartOf": { "@id": "{{site_url}}#website" },
             "about": { "@id": "{{site_url}}#person" },
-            "datePublished": "{{date}}"
+            "datePublished": "{{date}}T00:00:00Z",
+            "dateModified": "{{date}}T00:00:00Z"
           }
         ]
       }

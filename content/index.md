@@ -102,6 +102,9 @@ label_published: "Published"
 label_download_pdf: "Download PDF (PDF/A-4f)"
 label_print_digital: "Accessible digital version"
 label_print_scan: "Scan the QR code to open the canonical article with links, updates and citations."
+label_figure: "Figure"
+label_diagram_legend: "Diagram colour and connector legend"
+label_terms_units: "Terms & units:"
 slug_thanks: "thanks/"
 form_subject: "Bamidele Aly — site enquiry"
 form_honeypot: "Leave blank"
@@ -185,19 +188,19 @@ form_reveal_aria: "Reveal email address"
 <h2 id="recent-notes-heading" class="section-title">Recent papers and notes by Bamidele Aly.</h2>
 <div class="grid grid-cols-12 card-grid">
 <article class="card feature-card col-span-4">
-<p class="section-eyebrow">AI Governance &amp; Research</p>
-<h3><a href="/notes/africa-ai-digital-sovereignty-economic-transformation/">Beyond Generative AI in Africa</a></h3>
-<p>Comparative research examining how Morocco, Egypt, Kenya, Nigeria and South Africa build data protection, AI literacy, linguistic inclusion and digital sovereignty.</p>
+<p class="section-eyebrow">Philosophy &amp; AI Governance</p>
+<h3><a href="/notes/i-am-therefore-i-shape-the-mirror/">I Am, Therefore I Shape the Mirror</a></h3>
+<p>An intercultural exploration introducing the eight-dimension Human Mirror Framework on human wisdom, craftsmanship, spiritual heritage and the common good.</p>
 </article>
 <article class="card feature-card col-span-4">
-<p class="section-eyebrow">Research Paper</p>
-<h3><a href="/notes/governing-autonomous-finance/">Governing Autonomous Finance (RAAF)</a></h3>
-<p>Comparative BIS, UK, Singapore and EU analysis proposing the Risk-Adjusted Autonomy Framework for ISDA/CSA agentic collateral workflows.</p>
+<p class="section-eyebrow">Economic &amp; Institutional History</p>
+<h3><a href="/notes/rethinking-oyo-empire-colloquium-2026/">Rethinking the <span lang="yo">Ọ̀yọ́</span> Empire</a></h3>
+<p>Reflections on the 18 December 2026 Academic Colloquium covering state formation, constitutional checks, <span lang="yo">Ayaba</span> memory, African science and digital humanities.</p>
 </article>
 <article class="card feature-card col-span-4">
-<p class="section-eyebrow">Field Report</p>
-<h3><a href="/notes/commercialising-quantum-global-2026/">Commercialising Quantum Global 2026</a></h3>
-<p>Post-quantum cryptography, AI-quantum compute convergence and practical readiness for Product Control and Business Finance.</p>
+<p class="section-eyebrow">Field Report · FinTech</p>
+<h3><a href="/notes/fintech-festival-2026/">FinTech Festival 2026</a></h3>
+<p>Enterprise AI governance, autonomous agents, digital sovereignty, tokenised money and inclusive digital identity across two days in London.</p>
 </article>
 </div>
 </div>

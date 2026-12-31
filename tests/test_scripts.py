@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import importlib.util
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -13,6 +14,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def _load_module(name: str, rel_path: str):
+    parent = str((ROOT / rel_path).parent)
+    if parent not in sys.path:
+        sys.path.insert(0, parent)
     spec = importlib.util.spec_from_file_location(name, ROOT / rel_path)
     assert spec and spec.loader
     module = importlib.util.module_from_spec(spec)
@@ -109,11 +113,11 @@ class StandardsScriptsTests(unittest.TestCase):
 
     def test_demo_svg_reflects_measured_counts(self) -> None:
         pages, pdfs, version = render_demo.site_counts()
-        self.assertEqual(pages, 54)
-        self.assertEqual(pdfs, 24)
+        self.assertEqual(pages, 66)
+        self.assertEqual(pdfs, 36)
         svg = render_demo.render_demo_svg(pages, pdfs, version)
-        self.assertIn(">54<", svg)
-        self.assertIn(">24<", svg)
+        self.assertIn(">66<", svg)
+        self.assertIn(">36<", svg)
 
     def test_cli_entrypoints_and_sbom(self) -> None:
         self.assertEqual(check_docs.main(), 0)

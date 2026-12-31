@@ -102,6 +102,9 @@ label_published: "Veröffentlicht am"
 label_download_pdf: "PDF herunterladen (PDF/A-4f)"
 label_print_digital: "Barrierefreie digitale Version"
 label_print_scan: "Scannen Sie den QR-Code, um den kanonischen Artikel mit Links und Quellen zu öffnen."
+label_figure: "Abbildung"
+label_diagram_legend: "Farb- und Verbindungslegende des Diagramms"
+label_terms_units: "Begriffe und Einheiten:"
 slug_thanks: "danke/"
 form_subject: "Bamidele Aly — Anfrage über die Website (DE)"
 form_honeypot: "Leer lassen"
@@ -185,19 +188,19 @@ form_reveal_aria: "E-Mail-Adresse anzeigen"
 <h2 id="recent-notes-heading" class="section-title">Aktuelle Arbeiten von Bamidele Aly.</h2>
 <div class="grid grid-cols-12 card-grid">
 <article class="card feature-card col-span-4">
-<p class="section-eyebrow">KI-Governance &amp; Forschung</p>
-<h3><a href="/de/notizen/afrika-ki-digitale-souveraenitaet-wirtschaftliche-transformation/">Jenseits generativer KI in Afrika</a></h3>
-<p>Vergleichende Forschung zu Datenschutz, KI-Kompetenz, sprachlicher Inklusion und digitaler Souveränität in Marokko, Ägypten, Kenia, Nigeria und Südafrika.</p>
+<p class="section-eyebrow">Philosophie &amp; KI-Governance</p>
+<h3><a href="/de/notizen/ich-bin-also-forme-ich-den-spiegel/">Ich bin, also forme ich den Spiegel</a></h3>
+<p>Interkultureller Essay mit dem achtdimensionalen Human-Mirror-Rahmenwerk zu Weisheit, Handwerkskunst und Gemeinwohl.</p>
 </article>
 <article class="card feature-card col-span-4">
-<p class="section-eyebrow">Forschungspapier</p>
-<h3><a href="/de/notizen/autonome-finanzsysteme-regulieren/">Autonome Finanzsysteme regulieren (RAAF)</a></h3>
-<p>Vergleichende Analyse von BIZ, Großbritannien, Singapur und EU mit dem Risk-Adjusted Autonomy Framework für ISDA/CSA-Sicherheitenprozesse.</p>
+<p class="section-eyebrow">Wirtschafts- &amp; Institutionengeschichte</p>
+<h3><a href="/de/notizen/oyo-reich-neu-denken-kolloquium-2026/">Das <span lang="yo">Ọ̀yọ́</span>-Reich neu denken</a></h3>
+<p>Reflexionen zum Kolloquium vom 18. Dezember 2026 über Staatsbildung, Machtbalance, <span lang="yo">Ayaba</span>-Gedächtnis und Digital Humanities.</p>
 </article>
 <article class="card feature-card col-span-4">
-<p class="section-eyebrow">Feldbericht</p>
-<h3><a href="/de/notizen/commercialising-quantum-global-2026/">Commercialising Quantum Global 2026</a></h3>
-<p>Post-Quanten-Kryptographie, KI-Quanten-Konvergenz und operative Bereitschaft für Product Control und Business Finance.</p>
+<p class="section-eyebrow">Feldbericht · FinTech</p>
+<h3><a href="/de/notizen/fintech-festival-2026/">FinTech Festival 2026</a></h3>
+<p>KI-Skalierung, autonome Agenten, digitale Souveränität, tokenisiertes Geld und finanzielle Inklusion in London.</p>
 </article>
 </div>
 </div>

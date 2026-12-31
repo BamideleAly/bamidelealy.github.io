@@ -15,20 +15,20 @@ bamidelealy.github.io/
 ├── brand.toml                  # Canonical site identity, localized UI copy, Formspree ID
 ├── content/
 │   ├── content.schema.toml     # Frontmatter schema validated during ssg build
-│   ├── *.md, notes/*.md        # 18 English pages (16 indexable + thanks + 404)
-│   ├── fr/**/*.md              # 18 French pages (16 indexable + merci + 404)
-│   └── de/**/*.md              # 18 German pages (16 indexable + danke + 404)
-├── _layouts/                   # Counsel theme templates, WCAG 2.2 AAA CSS, deferred JS
+│   ├── *.md, notes/*.md        # 22 English pages (20 indexable + thanks + 404)
+│   ├── fr/**/*.md              # 22 French pages (20 indexable + merci + 404)
+│   └── de/**/*.md              # 22 German pages (20 indexable + danke + 404)
+├── _layouts/                   # Counsel theme templates, WCAG 2.2 AAA + Mermaid CSS/JS
 ├── assets/
 │   ├── fonts/                  # Self-hosted Atkinson Hyperlegible WOFF2 subsets
 │   ├── icons/                  # PWA and Apple Touch icons
 │   ├── diagrams/               # Localized Ile Owo architecture SVGs (EN/FR/DE)
-│   ├── pdfs/                   # 24 tagged %PDF-2.0 (PDF/A-4f) static article PDFs
-│   ├── qr/                     # 24 canonical /x/ article QR SVGs for print footers
-│   ├── reports/                # 66 responsive 300 DPI JPEG + WebP report photos
-│   └── social/                 # 9 1200x630 Open Graph / Twitter social cards
+│   ├── pdfs/                   # 36 tagged %PDF-2.0 (PDF/UA-2 + PDF/A-4f) static PDFs
+│   ├── qr/                     # 36 canonical /x/ article QR SVGs for print footers
+│   ├── reports/                # 96 responsive 300 DPI JPEG + WebP report photos
+│   └── social/                 # 13 1200x630 Open Graph / Twitter social cards
 ├── data/conference-reports/    # Structured JSON sources for conference reports
-├── public/                     # Committed ssg 0.0.77 output (243 files, 54 HTML pages)
+├── public/                     # Committed ssg 0.0.77 output (66 HTML pages)
 ├── _redirects                  # 301 map from legacy .html and retired routes to /x/
 ├── scripts/                    # post_build, check_seo, brand_sync, stage-site, gates
 ├── tools/                      # HTML/contrast/media quality check, PDF/A-4f audit, server
@@ -42,9 +42,9 @@ bamidelealy.github.io/
 `make build` runs an idempotent four-stage compilation and verification pipeline:
 
 1. **Brand token verification (`scripts/brand_sync.py --check`)**: ensures localized navigation, search modal strings, maker attribution, and the Formspree endpoint (`https://formspree.io/f/mvojvaej`) in `_layouts/` match `brand.toml`.
-2. **Rust `ssg 0.0.77` compilation (`ssg build -f ssg.toml`)**: validates all 54 `content/**/*.md` pages against `content/content.schema.toml`, renders `Counsel` templates (`_layouts/`), fingerprints CSS and JS bundles with SHA-384 Subresource Integrity (`integrity="sha384-..."`), wraps report images in responsive `<picture>` elements, and emits `sitemap.xml`, `robots.txt`, `rss.xml`, `atom.xml`, `feed.json`, `search-index.json`, `llms.txt`, and `manifest.json` into `public/`.
-3. **Post-build normalization (`scripts/post_build.py`)**: rewrites canonical `/x/` directory paths, reciprocal `en-GB`/`fr-FR`/`de-DE`/`x-default` `hreflang` sets, and JSON-LD `@id` graphs across all 48 indexable pages; excludes `noindex` pages (`404` and thank-you routes) from `sitemap.xml`, feeds, and `search-index.json`; generates localized `/fr/rss.xml` and `/de/rss.xml` feeds; stages `_redirects`, `ai.txt`, and RFC 9116 `.well-known/security.txt` + `security.txt`; and prunes redundant `public/optimized/` intermediates (`243` final files in `public/`).
-4. **15-pillar `ssg audit`, Search Console SEO gate, and clean staging**: runs `ssg audit --severity warn --fail-on warn --skip-network` (`0` warnings across all 15 pillars), runs `scripts/check_seo.py public` (Ahrefs, Google Search Console, and Bing Webmaster Tools title/description/canonical/`hreflang`/JSON-LD/card bounds), and runs `scripts/stage-site.py --verify-idempotent` to verify byte-identical SHA-256 tree digests in `build/site/` with zero `localhost` or `127.0.0.1` leakage.
+2. **Rust `ssg 0.0.77` compilation (`ssg build -f ssg.toml`)**: validates all 66 `content/**/*.md` pages against `content/content.schema.toml`, renders `Counsel` templates (`_layouts/`), fingerprints CSS and JS bundles with SHA-384 Subresource Integrity (`integrity="sha384-..."`), wraps report images in responsive `<picture>` elements, and emits `sitemap.xml`, `robots.txt`, `rss.xml`, `atom.xml`, `feed.json`, `search-index.json`, `llms.txt`, and `manifest.json` into `public/`.
+3. **Post-build normalization (`scripts/post_build.py` + `scripts/mermaid_diagrams.py`)**: transforms Mermaid code fences into accessible `<figure class="mermaid-figure">` containers with localized legend chips, solid-vs-dashed connector semantics, and terms glossaries (`DIAGRAM-STANDARD.md`); rewrites canonical `/x/` directory paths, reciprocal `en-GB`/`fr-FR`/`de-DE`/`x-default` `hreflang` sets, and JSON-LD `@id` graphs across all 60 indexable pages; excludes `noindex` pages (`404` and thank-you routes) from `sitemap.xml`, feeds, and `search-index.json`; generates localized `/fr/rss.xml` and `/de/rss.xml` feeds; stages `_redirects`, `ai.txt`, and RFC 9116 `.well-known/security.txt` + `security.txt`; and prunes redundant `public/optimized/` intermediates.
+4. **15-pillar `ssg audit`, Search Console SEO gate, and clean staging**: runs `ssg audit --severity warn --fail-on warn --skip-network` (`0` warnings across all 15 pillars), runs `scripts/check_seo.py public` (Ahrefs, Google Search Console, Bing Webmaster Tools, and post-`2026-12-01` Mermaid diagram bounds), and runs `scripts/stage-site.py --verify-idempotent` to verify byte-identical SHA-256 tree digests in `build/site/` with zero `localhost` or `127.0.0.1` leakage.
 
 ## 3. Edge Delivery and First-Party Analytics
 
@@ -58,9 +58,9 @@ bamidelealy.github.io/
 
 Every commit passes six layered gates via `make check`:
 
-1. **Governance and code hygiene (`make lint`)**: `scripts/check_docs.py` (README template heading order, version parity across 5 carriers, PR template parity, zero em dashes, SHA-pinned Actions), `scripts/brand_sync.py --check`, `scripts/check_complexity.py` (`complexity-baseline.json` at `{}`), `scripts/check_lock.py` (`dependency-baseline.json`), `ruff`, `codespell`, `reuse lint`, `markdownlint-cli2`, and `node --check`.
-2. **Compilation, 15-pillar audit, and SEO gate (`make build`)**: `ssg 0.0.77` build, `scripts/post_build.py`, `ssg audit` (`0` warnings), `scripts/check_seo.py public` (`0` errors across 54 pages), and double-pass SHA-256 tree equivalence.
+1. **Governance and code hygiene (`make lint`)**: `scripts/check_docs.py` (README template heading order, version parity across 5 carriers, PR template parity, zero em dashes, SHA-pinned Actions), `scripts/check_plan.py`, `scripts/check_names.py`, `scripts/brand_sync.py --check`, `scripts/check_complexity.py` (`complexity-baseline.json` at `{}`), `scripts/check_lock.py` (`dependency-baseline.json`), `ruff`, `codespell`, `reuse lint`, `markdownlint-cli2`, and `node --check`.
+2. **Compilation, 15-pillar audit, and SEO gate (`make build`)**: `ssg 0.0.77` build, `scripts/post_build.py`, `ssg audit` (`0` warnings), `scripts/check_seo.py public` (`0` errors across 66 pages), and double-pass SHA-256 tree equivalence.
 3. **Unit and compiler verification (`make test`)**: unit tests across `tests/` and schema checks across `data/conference-reports/*.json`.
-4. **Adversarial corpus replay (`make fuzz`)**: replays malformed HTML, corrupt JPEG/WebP headers, and XSS/boundary JSON fixtures in `fuzz/corpus/`.
-5. **Static quality and PDF conformance (`make quality`)**: `tools/quality-check.py` across all 54 compiled HTML pages, `Counsel` WCAG 2.2 AAA token pairs (`>= 7.75:1` light, `>= 7.45:1` dark), 66 responsive report images, 24 canonical `/x/` QR SVGs, and 24 `%PDF-2.0` (`PDF/A-4f`) structure trees (`tools/pdf-ua-audit.py`).
+4. **Adversarial corpus replay (`make fuzz`)**: replays malformed HTML, corrupt JPEG/WebP headers, and XSS/boundary JSON fixtures in `fuzz/corpus/`, backed by ClusterFuzzLite continuous PR fuzzing (`.clusterfuzzlite/`, `fuzz/fuzz_parsers.py`).
+5. **Static quality and PDF conformance (`make quality`)**: `tools/quality-check.py` across all 66 compiled HTML pages, `Counsel` WCAG 2.2 AAA token pairs (`>= 7.75:1` light, `>= 7.45:1` dark), 96 responsive report images, 36 canonical `/x/` QR SVGs, and 36 `%PDF-2.0` (`PDF/UA-2` and `PDF/A-4f`) structure trees (`tools/pdf-ua-audit.py`).
 6. **Reproducible release packaging (`make reproducible`)**: double-build `SOURCE_DATE_EPOCH`-normalized `.tar.gz` hash comparison and CycloneDX 1.5 SBOM emission.

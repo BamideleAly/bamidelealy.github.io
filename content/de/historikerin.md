@@ -86,6 +86,9 @@ label_published: "Veröffentlicht am"
 label_download_pdf: "PDF herunterladen (PDF/A-4f)"
 label_print_digital: "Barrierefreie digitale Version"
 label_print_scan: "Scannen Sie den QR-Code, um den kanonischen Artikel mit Links und Quellen zu öffnen."
+label_figure: "Abbildung"
+label_diagram_legend: "Farb- und Verbindungslegende des Diagramms"
+label_terms_units: "Begriffe und Einheiten:"
 slug_thanks: "danke/"
 form_subject: "Bamidele Aly — Anfrage über die Website (DE)"
 form_honeypot: "Leer lassen"
@@ -144,6 +147,10 @@ form_reveal_aria: "E-Mail-Adresse anzeigen"
 <div class="container narrow rich-text">
 <p class="section-eyebrow">Veröffentlichungen</p>
 <h2 id="published-heading">Ausgewählte Publikationen und Arbeiten in Vorbereitung.</h2>
+<article class="publication">
+<h3>Das <span lang="yo">Ọ̀yọ́</span>-Reich neu denken: Staatsbildung, Institutionen, indigenes Wissen und das globale Erbe der <span lang="yo">Yorùbá</span>-Zivilisation</h3>
+<p>Akademischer Kolloquiumsbericht und achtteilige interdisziplinäre Forschungsagenda, 18. Dezember 2026. <a class="text-link" href="/de/notizen/oyo-reich-neu-denken-kolloquium-2026/">Zum Kolloquiumsbericht <span aria-hidden="true">→</span></a></p>
+</article>
 <article class="publication">
 <h3>Notgeld und Gegen-Geld: die Bank von Biafra und die Zentralbank von Nigeria (1967–1970)</h3>
 <p>In Vorbereitung. <a class="text-link" href="/de/notizen/projekt-bank-von-biafra/">Zur Projektseite <span aria-hidden="true">→</span></a></p>
