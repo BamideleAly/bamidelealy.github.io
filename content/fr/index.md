@@ -102,6 +102,9 @@ label_published: "Publié le"
 label_download_pdf: "Télécharger le PDF (PDF/A-4f)"
 label_print_digital: "Version numérique accessible"
 label_print_scan: "Scannez le code QR pour ouvrir l’article canonique avec les liens et mises à jour."
+label_figure: "Figure"
+label_diagram_legend: "Légende des couleurs et des liaisons"
+label_terms_units: "Termes et unités :"
 slug_thanks: "merci/"
 form_subject: "Bamidele Aly — demande via le site (FR)"
 form_honeypot: "Laisser vide"
@@ -185,19 +188,19 @@ form_reveal_aria: "Révéler l’adresse e-mail"
 <h2 id="recent-notes-heading" class="section-title">Publications récentes par Bamidele Aly.</h2>
 <div class="grid grid-cols-12 card-grid">
 <article class="card feature-card col-span-4">
-<p class="section-eyebrow">Gouvernance de l’IA &amp; Recherche</p>
-<h3><a href="/fr/notes/afrique-ia-souverainete-numerique-transformation-economique/">Au-delà de l’IA générative en Afrique</a></h3>
-<p>Recherche comparative sur le Maroc, l’Égypte, le Kenya, le Nigeria et l’Afrique du Sud autour de la protection des données et de la souveraineté numérique.</p>
+<p class="section-eyebrow">Philosophie &amp; Gouvernance de l’IA</p>
+<h3><a href="/fr/notes/je-suis-donc-je-faconne-le-miroir/">Je suis, donc je façonne le miroir</a></h3>
+<p>Exploration interculturelle présentant le Cadre du Miroir Humain en huit dimensions autour de la sagesse, de l’artisanat et du bien commun.</p>
 </article>
 <article class="card feature-card col-span-4">
-<p class="section-eyebrow">Document de recherche</p>
-<h3><a href="/fr/notes/gouverner-la-finance-autonome/">Gouverner la finance autonome (RAAF)</a></h3>
-<p>Analyse comparative BRI, Royaume-Uni, Singapour et UE proposant le cadre d’autonomie ajustée au risque appliqué aux flux de collatéral ISDA/CSA.</p>
+<p class="section-eyebrow">Histoire économique &amp; institutionnelle</p>
+<h3><a href="/fr/notes/repenser-empire-oyo-colloque-2026/">Repenser l’Empire d’<span lang="yo">Ọ̀yọ́</span></a></h3>
+<p>Réflexions issues du colloque du 18 décembre 2026 sur la formation de l’État, l’équilibre des pouvoirs, les <span lang="yo">Ayaba</span> et les humanités numériques.</p>
 </article>
 <article class="card feature-card col-span-4">
-<p class="section-eyebrow">Rapport de terrain</p>
-<h3><a href="/fr/notes/commercialisation-quantique-global-2026/">Commercialising Quantum Global 2026</a></h3>
-<p>Cryptographie post-quantique, convergence IA-quantique et préparation opérationnelle pour Product Control et Business Finance.</p>
+<p class="section-eyebrow">Rapport de terrain · FinTech</p>
+<h3><a href="/fr/notes/fintech-festival-2026/">FinTech Festival 2026</a></h3>
+<p>Gouvernance de l’IA à l’échelle, agents autonomes, souveraineté numérique, monnaie tokenisée et inclusion financière à Londres.</p>
 </article>
 </div>
 </div>

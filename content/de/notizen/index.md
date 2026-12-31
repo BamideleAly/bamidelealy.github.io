@@ -3,7 +3,7 @@ schema: "page"
 title: "Forschungsnotizen und Berichte zu Finanz-KI | Bamidele Aly"
 description: "Forschungsarbeiten, Tagungsberichte und Essays von Bamidele Aly zu autonomer Finanzregulierung, digitaler Souveränität in Afrika, Quanten-KI und Geschichte."
 layout: "articles"
-date: "2026-11-24"
+date: "2026-12-28"
 eyebrow: "Notizen"
 headline: "Kurze Essays zu meinem laufenden Werk."
 lead: "Arbeitsentwürfe zwischen Blogpost und Memo. Jede Notiz ist die Argumentation, die ich einem Kollegen im Flur gegenüber gebrauchen würde, der mich fragt, warum eine bestimmte Designentscheidung zählt."
@@ -86,6 +86,9 @@ label_published: "Veröffentlicht am"
 label_download_pdf: "PDF herunterladen (PDF/A-4f)"
 label_print_digital: "Barrierefreie digitale Version"
 label_print_scan: "Scannen Sie den QR-Code, um den kanonischen Artikel mit Links und Quellen zu öffnen."
+label_figure: "Abbildung"
+label_diagram_legend: "Farb- und Verbindungslegende des Diagramms"
+label_terms_units: "Begriffe und Einheiten:"
 slug_thanks: "danke/"
 form_subject: "Bamidele Aly — Anfrage über die Website (DE)"
 form_honeypot: "Leer lassen"
@@ -120,6 +123,30 @@ form_reveal_aria: "E-Mail-Adresse anzeigen"
 ---
 
 <div class="notes-grid">
+<a class="note-card" href="/de/notizen/ich-bin-also-forme-ich-den-spiegel/">
+<span class="essay-eyebrow">Philosophie &amp; KI-Governance</span>
+<h3>Ich bin, also forme ich den Spiegel: Künstliche Intelligenz, der Sinn des Lebens und das Gemeinwohl.</h3>
+<p>Interkultureller Essay aus Philosophie, Handwerk, Wirtschaftsgeschichte und achtundzwanzig spirituellen Traditionen mit dem achtdimensionalen Human-Mirror-Rahmenwerk und dem Prinzip der Teilhabe ohne Vereinnahmung.</p>
+<span class="note-meta">Bamidele Aly · Unabhängige Forschungsreihe · 24 Min. · Dezember 2026</span>
+</a>
+<a class="note-card" href="/de/notizen/oyo-reich-neu-denken-kolloquium-2026/">
+<span class="essay-eyebrow">Wirtschafts- &amp; Institutionengeschichte</span>
+<h3>Das Ọ̀yọ́-Reich neu denken: Staatsbildung, Institutionen, indigenes Wissen und das globale Erbe der Yorùbá-Zivilisation.</h3>
+<p>Bericht zum akademischen Kolloquium vom 18. Dezember 2026 über vernetzte Staatsbildung, Machtbalance, Ayaba-Oríkì, Ṣàngó und afrikanische Wissenschaftsgeschichte sowie eine achtteilige Digital-Humanities-Agenda.</p>
+<span class="note-meta">Bamidele Aly · Kolloquiumsbericht · 20 Min. · 18. Dezember 2026</span>
+</a>
+<a class="note-card" href="/de/notizen/east-london-ai-summit-2026/">
+<span class="essay-eyebrow">Feldbericht · Digitale Inklusion</span>
+<h3>Jenseits des KI-Hypes: Gemeinschaften, Unternehmen und menschliches Potenzial stärken.</h3>
+<p>Reflexionen vom East London AI Summit in Barking zu praxisnaher KI, Bildung ohne Denkverlust, KMU-Anwendungen, sprachlicher Barrierefreiheit und der kommunalen 3.000-£-AI-Challenge.</p>
+<span class="note-meta">Bamidele Aly · Feldbericht · 12 Min. · Dezember 2026</span>
+</a>
+<a class="note-card" href="/de/notizen/fintech-festival-2026/">
+<span class="essay-eyebrow">Feldbericht · FinTech</span>
+<h3>FinTech Festival 2026: Vom KI-Experiment zur Zukunft der Finanzdienstleistungen.</h3>
+<p>Zwei Tage in The Brewery in London zu produktiver KI-Skalierung, Governance autonomer KI-Agenten, operativer Souveränität, tokenisiertem Geld und inklusiven digitalen Identitäten.</p>
+<span class="note-meta">Bamidele Aly · Feldbericht · 14 Min. · Dezember 2026</span>
+</a>
 <a class="note-card" href="/de/notizen/afrika-ki-digitale-souveraenitaet-wirtschaftliche-transformation/">
 <span class="essay-eyebrow">KI-Governance &amp; Forschung</span>
 <h3>Jenseits generativer KI: Datenschutz, technologische Handlungsfähigkeit und inklusive wirtschaftliche Transformation in Afrika.</h3>

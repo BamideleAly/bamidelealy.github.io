@@ -60,7 +60,7 @@
     "tags": [],
     "title": "Wirtschaftshistorikerin Westafrikas | Bamidele Aly",
     "url": "https://bamidelealy.com/de/historikerin/",
-    "wordCount": 417
+    "wordCount": 451
   },
   {
     "date": "2026-11-24",
@@ -69,7 +69,7 @@
     "tags": [],
     "title": "Bamidele Aly | KI-Governance, Product Control & Geschichte",
     "url": "https://bamidelealy.com/de/index.html",
-    "wordCount": 702
+    "wordCount": 703
   },
   {
     "date": "2026-11-24",
@@ -126,6 +126,33 @@
     "wordCount": 1182
   },
   {
+    "date": "2026-12-14",
+    "description": "Reflexionen vom East London AI Summit 2026 in Barking zu kommunaler KI-Innovation, Bildung, kleinen Unternehmen und sprachlicher Barrierefreiheit.",
+    "locale": "de-DE",
+    "tags": [],
+    "title": "East London AI Summit 2026 Bericht | Bamidele Aly",
+    "url": "https://bamidelealy.com/de/notizen/east-london-ai-summit-2026/",
+    "wordCount": 1378
+  },
+  {
+    "date": "2026-12-04",
+    "description": "Feldbericht vom FTT FinTech Festival 2026 in London zu KI-Agenten-Governance, digitaler Souveränität, tokenisiertem Geld und finanzieller Inklusion.",
+    "locale": "de-DE",
+    "tags": [],
+    "title": "FinTech Festival 2026 Tagungsbericht | Bamidele Aly",
+    "url": "https://bamidelealy.com/de/notizen/fintech-festival-2026/",
+    "wordCount": 1239
+  },
+  {
+    "date": "2026-12-28",
+    "description": "Interkultureller Essay mit dem achtdimensionalen Human-Mirror-Rahmenwerk zu Künstlicher Intelligenz, Handwerk, spirituellem Erbe und Gemeinwohl.",
+    "locale": "de-DE",
+    "tags": [],
+    "title": "Ich bin, also forme ich den Spiegel | Bamidele Aly",
+    "url": "https://bamidelealy.com/de/notizen/ich-bin-also-forme-ich-den-spiegel/",
+    "wordCount": 1669
+  },
+  {
     "date": "2026-05-16",
     "description": "Designbegründung für Ile Owo: Warum ein einzelner Chatbot bei IFRS-Bilanzierungsfragen scheitert und acht spezialisierte Agenten prüfbare Ergebnisse liefern.",
     "locale": "de-DE",
@@ -135,13 +162,13 @@
     "wordCount": 765
   },
   {
-    "date": "2026-11-24",
+    "date": "2026-12-28",
     "description": "Forschungsarbeiten, Tagungsberichte und Essays von Bamidele Aly zu autonomer Finanzregulierung, digitaler Souveränität in Afrika, Quanten-KI und Geschichte.",
     "locale": "de-DE",
     "tags": [],
     "title": "Forschungsnotizen und Berichte zu Finanz-KI | Bamidele Aly",
     "url": "https://bamidelealy.com/de/notizen/index.html",
-    "wordCount": 349
+    "wordCount": 560
   },
   {
     "date": "2026-05-16",
@@ -151,6 +178,15 @@
     "title": "KI-Governance ist die Straße, keine Bremse | Bamidele Aly",
     "url": "https://bamidelealy.com/de/notizen/ki-governance-als-strasse/",
     "wordCount": 581
+  },
+  {
+    "date": "2026-12-18",
+    "description": "Bericht zum akademischen Ọ̀yọ́-Empire-Day-Kolloquium (18. Dezember 2026): Staatsbildung, Gewaltenteilung, Ayaba-Oríkì, Ṣàngó und Digital Humanities.",
+    "locale": "de-DE",
+    "tags": [],
+    "title": "Das Ọ̀yọ́-Reich neu denken: Kolloquium | Bamidele Aly",
+    "url": "https://bamidelealy.com/de/notizen/oyo-reich-neu-denken-kolloquium-2026/",
+    "wordCount": 1595
   },
   {
     "date": "2026-05-16",
@@ -213,7 +249,7 @@
     "tags": [],
     "title": "Historienne économique ouest-africaine | Bamidele Aly",
     "url": "https://bamidelealy.com/fr/historienne/",
-    "wordCount": 486
+    "wordCount": 532
   },
   {
     "date": "2026-11-24",
@@ -222,7 +258,7 @@
     "tags": [],
     "title": "Bamidele Aly | Gouvernance IA, Product Control & Histoire",
     "url": "https://bamidelealy.com/fr/index.html",
-    "wordCount": 848
+    "wordCount": 852
   },
   {
     "date": "2026-11-24",
@@ -279,6 +315,15 @@
     "wordCount": 874
   },
   {
+    "date": "2026-12-04",
+    "description": "Compte rendu du FTT FinTech Festival 2026 à Londres sur la gouvernance des agents d’IA, la souveraineté numérique, la monnaie tokenisée et l’inclusion.",
+    "locale": "fr-FR",
+    "tags": [],
+    "title": "Rapport FinTech Festival 2026 Londres | Bamidele Aly",
+    "url": "https://bamidelealy.com/fr/notes/fintech-festival-2026/",
+    "wordCount": 1759
+  },
+  {
     "date": "2026-05-16",
     "description": "Pourquoi les banques échouent en traitant la gouvernance de l’IA comme une friction, et comment des contrôles gradués permettent le passage à l’échelle.",
     "locale": "fr-FR",
@@ -297,13 +342,22 @@
     "wordCount": 6493
   },
   {
-    "date": "2026-11-24",
+    "date": "2026-12-28",
     "description": "Articles de recherche, rapports de terrain et essais de Bamidele Aly sur la finance autonome, la souveraineté numérique africaine, le quantique et l’histoire.",
     "locale": "fr-FR",
     "tags": [],
     "title": "Notes de recherche et rapports sur l’IA | Bamidele Aly",
     "url": "https://bamidelealy.com/fr/notes/index.html",
-    "wordCount": 427
+    "wordCount": 712
+  },
+  {
+    "date": "2026-12-28",
+    "description": "Essai interculturel présentant le Cadre du Miroir Humain en huit dimensions autour de l’IA, de l’artisanat, des sagesses spirituelles et du bien commun.",
+    "locale": "fr-FR",
+    "tags": [],
+    "title": "Je suis, donc je façonne le miroir | Bamidele Aly",
+    "url": "https://bamidelealy.com/fr/notes/je-suis-donc-je-faconne-le-miroir/",
+    "wordCount": 2049
   },
   {
     "date": "2026-05-16",
@@ -313,6 +367,24 @@
     "title": "Banque du Biafra et monnaie d’urgence 1967-70 | Bamidele Aly",
     "url": "https://bamidelealy.com/fr/notes/projet-banque-biafra/",
     "wordCount": 594
+  },
+  {
+    "date": "2026-12-18",
+    "description": "Réflexions sur le colloque académique d’Ọ̀yọ́ (18 décembre 2026) : formation de l’État, équilibre des pouvoirs, Ayaba, Ṣàngó et humanités numériques.",
+    "locale": "fr-FR",
+    "tags": [],
+    "title": "Repenser l’Empire d’Ọ̀yọ́ : colloque 2026 | Bamidele Aly",
+    "url": "https://bamidelealy.com/fr/notes/repenser-empire-oyo-colloque-2026/",
+    "wordCount": 2107
+  },
+  {
+    "date": "2026-12-14",
+    "description": "Réflexions issues de l’East London AI Summit 2026 à Barking sur l’innovation communautaire, l’éducation, les PME et l’accessibilité linguistique.",
+    "locale": "fr-FR",
+    "tags": [],
+    "title": "Sommet de l’IA d’East London 2026 | Bamidele Aly",
+    "url": "https://bamidelealy.com/fr/notes/sommet-ia-est-londres-2026/",
+    "wordCount": 1803
   },
   {
     "date": "2026-11-24",
@@ -330,7 +402,7 @@
     "tags": [],
     "title": "West African Economic & Monetary Historian | Bamidele Aly",
     "url": "https://bamidelealy.com/historian/",
-    "wordCount": 441
+    "wordCount": 481
   },
   {
     "date": "2026-11-24",
@@ -339,7 +411,7 @@
     "tags": [],
     "title": "Bamidele Aly | AI Governance, Product Control & History",
     "url": "https://bamidelealy.com/index.html",
-    "wordCount": 757
+    "wordCount": 769
   },
   {
     "date": "2026-11-24",
@@ -396,6 +468,24 @@
     "wordCount": 2054
   },
   {
+    "date": "2026-12-14",
+    "description": "Field reflections from the East London AI Summit 2026 in Barking on community AI innovation, education, small-business adoption and linguistic inclusion.",
+    "locale": "en-GB",
+    "tags": [],
+    "title": "East London AI Summit 2026 Reflections | Bamidele Aly",
+    "url": "https://bamidelealy.com/notes/east-london-ai-summit-2026/",
+    "wordCount": 3031
+  },
+  {
+    "date": "2026-12-04",
+    "description": "Field report from FTT FinTech Festival 2026 in London on enterprise AI governance, autonomous agents, digital sovereignty, tokenised money and inclusion.",
+    "locale": "en-GB",
+    "tags": [],
+    "title": "FinTech Festival 2026 Field Report | Bamidele Aly",
+    "url": "https://bamidelealy.com/notes/fintech-festival-2026/",
+    "wordCount": 3300
+  },
+  {
     "date": "2026-10-22",
     "description": "Research paper comparing BIS, UK, Singapore and EU rules and proposing the Risk-Adjusted Autonomy Framework (RAAF) for ISDA/CSA agentic collateral workflows.",
     "locale": "en-GB",
@@ -403,6 +493,15 @@
     "title": "Governing Autonomous Finance (RAAF Paper) | Bamidele Aly",
     "url": "https://bamidelealy.com/notes/governing-autonomous-finance/",
     "wordCount": 5672
+  },
+  {
+    "date": "2026-12-28",
+    "description": "Intercultural essay introducing the eight-dimension Human Mirror Framework on artificial intelligence, craftsmanship, spiritual heritage and human dignity.",
+    "locale": "en-GB",
+    "tags": [],
+    "title": "I Am, Therefore I Shape the Mirror | Bamidele Aly",
+    "url": "https://bamidelealy.com/notes/i-am-therefore-i-shape-the-mirror/",
+    "wordCount": 4406
   },
   {
     "date": "2026-05-16",
@@ -414,13 +513,22 @@
     "wordCount": 801
   },
   {
-    "date": "2026-11-24",
+    "date": "2026-12-28",
     "description": "Long-form research papers, field reports and essays by Bamidele Aly on agentic finance governance, African digital sovereignty, quantum readiness and history.",
     "locale": "en-GB",
     "tags": [],
     "title": "Research Notes & Field Reports on Finance AI | Bamidele Aly",
     "url": "https://bamidelealy.com/notes/index.html",
-    "wordCount": 411
+    "wordCount": 673
+  },
+  {
+    "date": "2026-12-18",
+    "description": "Reflections on the Ọ̀yọ́ Empire Day Academic Colloquium (18 December 2026): state formation, governance institutions, Ayaba memory, Ṣàngó and heritage.",
+    "locale": "en-GB",
+    "tags": [],
+    "title": "Rethinking the Ọ̀yọ́ Empire Colloquium | Bamidele Aly",
+    "url": "https://bamidelealy.com/notes/rethinking-oyo-empire-colloquium-2026/",
+    "wordCount": 4321
   },
   {
     "date": "2026-11-24",
