@@ -40,7 +40,7 @@ def url_for_rel(rel: str) -> str:
     return f"{BASE_URL}/{rel}"
 
 
-def check_title_desc_robots(
+def check_title_description_robots(
     url: str, page: str, is_noindex: bool, errs: list[str]
 ) -> tuple[str, str]:
     """Validate robots tag count plus title and description lengths."""
@@ -241,7 +241,7 @@ def run_seo_audit(pub: Path) -> list[str]:
         all_pages[url] = page
         is_ni = 'content="noindex' in page
         (noindex if is_ni else indexable)[url] = page
-        title, desc = check_title_desc_robots(url, page, is_ni, errs)
+        title, desc = check_title_description_robots(url, page, is_ni, errs)
         check_canonical_and_social(url, rel, page, title, desc, pub, errs)
         check_headings_and_jsonld(url, page, errs)
         check_images_and_redundant_links(url, page, pub, errs)
