@@ -233,6 +233,12 @@ class _MainTextExtractor(HTMLParser):
         if self.main_depth > 0 and self.skip_depth == 0:
             self.chunks.append(data)
 
+    def feed(self, data: str) -> None:
+        try:
+            super().feed(data)
+        except AssertionError:
+            self.reset()
+
 
 def _measure_main_words(page_html: str) -> int:
     extractor = _MainTextExtractor()

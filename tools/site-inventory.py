@@ -65,6 +65,13 @@ class InventoryParser(HTMLParser):
         if tag == "title":
             self._in_title = False
 
+    def feed(self, data: str) -> None:
+        """Feed HTML text while guarding CPython 3.11 _markupbase marked-section assertions."""
+        try:
+            super().feed(data)
+        except AssertionError:
+            self.reset()
+
     def handle_data(self, data: str) -> None:
         if self._in_title:
             self.title += data.strip()

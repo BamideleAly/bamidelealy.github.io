@@ -150,6 +150,13 @@ class PageParser(HTMLParser):
         if tag == "footer":
             self._in_footer = False
 
+    def feed(self, data: str) -> None:
+        """Feed HTML text while guarding CPython 3.11 _markupbase marked-section assertions."""
+        try:
+            super().feed(data)
+        except AssertionError:
+            self.reset()
+
 
 def public_html_pages() -> list[Path]:
     """Return compiled HTML files belonging to public/."""
