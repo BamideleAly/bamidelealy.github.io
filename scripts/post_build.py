@@ -84,7 +84,7 @@ ROBOT_AGENTS = [
 
 def copy_static_files(root: Path, pub: Path) -> None:
     """Copy non-fingerprinted static assets and edge configuration into public/."""
-    for subdir in ("fonts", "assets/pdfs", "assets/qr", "assets/icons"):
+    for subdir in ("fonts", "assets/css", "assets/pdfs", "assets/qr", "assets/icons"):
         if (root / subdir).is_dir():
             shutil.copytree(root / subdir, pub / subdir, dirs_exist_ok=True)
     plain_rels = (

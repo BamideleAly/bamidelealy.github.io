@@ -5,10 +5,13 @@
 
 from __future__ import annotations
 
+import base64
+import hashlib
 import html
 import json
 import re
 import tomllib
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import NamedTuple
 
@@ -149,23 +152,46 @@ def transform_mermaid_blocks(
     return MERMAID_CODE_RE.sub(replace_code, page_html), figure_index
 
 
+def _mermaid_stylesheet_tag(public_dir: Path) -> str:
+    css_file = public_dir / "assets" / "css" / "mermaid.css"
+    if not css_file.is_file():
+        return ""
+    digest = base64.b64encode(hashlib.sha384(css_file.read_bytes()).digest()).decode(
+        "ascii"
+    )
+    return (
+        '<link rel="stylesheet" href="/assets/css/mermaid.css" '
+        f'integrity="sha384-{digest}" />'
+    )
+
+
+def _inject_mermaid_stylesheet(page_html: str, link_tag: str) -> str:
+    if not link_tag or "/assets/css/mermaid.css" in page_html:
+        return page_html
+    return page_html.replace("</head>", f"    {link_tag}\n</head>", 1)
+
+
 def wire_mermaid_diagrams(public_dir: Path) -> int:
     """Wrap all fenced Mermaid blocks across public/**/*.html idempotently."""
     labels = load_locale_labels()
     default_chrome = labels.get(
         "en-GB", ("Figure", "Diagram colour and connector legend", "Terms & units:")
     )
+    link_tag = _mermaid_stylesheet_tag(public_dir)
     wired = 0
     for html_path in sorted(public_dir.rglob("*.html")):
         content = html_path.read_text(encoding="utf-8")
-        if "language-mermaid" not in content:
+        has_raw = "language-mermaid" in content
+        has_wired = 'class="mermaid-figure' in content
+        if not has_raw and not has_wired:
             continue
         lang_match = re.search(r'<html\s+lang="([^"]+)"', content)
         locale = lang_match.group(1) if lang_match else "en-GB"
         updated, count = transform_mermaid_blocks(
             content, labels.get(locale, default_chrome)
         )
-        if count > 0:
+        updated = _inject_mermaid_stylesheet(updated, link_tag)
+        if updated != content:
             html_path.write_text(updated, encoding="utf-8")
             wired += count
     return wired
@@ -180,16 +206,38 @@ def bound_headline(headline: str, limit: int = 110) -> str:
     return f"{cut}…"
 
 
+class _MainTextExtractor(HTMLParser):
+    """Extract visible text tokens inside <main> without regex tag filtering."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.main_depth = 0
+        self.skip_depth = 0
+        self.chunks: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        lowered = tag.lower()
+        if lowered == "main":
+            self.main_depth += 1
+        elif lowered in {"script", "style"} and self.main_depth > 0:
+            self.skip_depth += 1
+
+    def handle_endtag(self, tag: str) -> None:
+        lowered = tag.lower()
+        if lowered == "main" and self.main_depth > 0:
+            self.main_depth -= 1
+        elif lowered in {"script", "style"} and self.skip_depth > 0:
+            self.skip_depth -= 1
+
+    def handle_data(self, data: str) -> None:
+        if self.main_depth > 0 and self.skip_depth == 0:
+            self.chunks.append(data)
+
+
 def _measure_main_words(page_html: str) -> int:
-    main_match = re.search(r"<main\b[^>]*>([\s\S]*?)</main>", page_html)
-    if not main_match:
-        return 0
-    plain = re.sub(
-        r"<(?:script|style)\b[^>]*>[\s\S]*?</(?:script|style)>",
-        " ",
-        main_match.group(1),
-    )
-    return len(re.sub(r"<[^>]+>", " ", plain).split())
+    extractor = _MainTextExtractor()
+    extractor.feed(page_html)
+    return len(" ".join(extractor.chunks).split())
 
 
 def _normalize_graph_node(node: dict[str, object], word_count: int) -> None:

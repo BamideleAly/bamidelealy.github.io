@@ -181,10 +181,13 @@ def _check_page_head_and_landmarks(page: Path, text: str, parser: PageParser) ->
     is_404 = page.name == "404.html"
     is_noindex = rel in NOINDEX_RELS
     expected_canonical = 0 if is_404 else 1
+    has_maker_credit = any(
+        urlparse(ref).hostname == "sebastienrousseau.com" for _, _, ref in parser.refs
+    )
     checks = (
         (bool(parser.lang), f"{rel} missing html lang"),
         ("<title>" in text, f"{rel} missing title"),
-        ("sebastienrousseau.com" in text, f"{rel} missing maker footer credit"),
+        (has_maker_credit, f"{rel} missing maker footer credit"),
         (
             len(parser.canonical) == expected_canonical,
             f"{rel} has {len(parser.canonical)} canonical links",

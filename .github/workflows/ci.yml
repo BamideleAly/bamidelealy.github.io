@@ -219,7 +219,8 @@ jobs:
         run: |
           npm audit
           python3 -m pip install --quiet --require-hashes -r .github/locks/ci-audit.lock
-          pip-audit -r requirements-dev.txt
+          # GHSA-rr9w-vmjp-9cg9 affects Pillow <=13.0.0 PIL.ImageMath (no patched PyPI version yet; PIL.ImageMath is unused).
+          pip-audit --ignore-vuln GHSA-rr9w-vmjp-9cg9 -r requirements-dev.txt
           make sbom
 
   dependency-review:

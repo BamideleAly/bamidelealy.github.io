@@ -10,7 +10,18 @@ import json
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+
+def _resolve_root() -> Path:
+    bundled = getattr(sys, "_MEIPASS", None)
+    if bundled and (Path(bundled) / "tools" / "quality-check.py").is_file():
+        return Path(bundled)
+    source_root = Path("/src/bamidelealy")
+    if (source_root / "tools" / "quality-check.py").is_file():
+        return source_root
+    return Path(__file__).resolve().parents[1]
+
+
+ROOT = _resolve_root()
 
 
 def load_target_module(module_name: str, relative_path: str) -> object:

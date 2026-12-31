@@ -90,14 +90,14 @@ def verapdf_batch_status(
     )
     try:
         jobs = json.loads(result.stdout)["report"]["jobs"]
-        if isinstance(jobs, list) and len(jobs) == len(pdfs):
-            return {
-                pdf: _parse_verapdf_job(job, flavour, result.returncode)
-                for pdf, job in zip(pdfs, jobs)
-                if isinstance(job, dict)
-            }
     except (json.JSONDecodeError, KeyError, IndexError, TypeError):
-        pass
+        jobs = None
+    if isinstance(jobs, list) and len(jobs) == len(pdfs):
+        return {
+            pdf: _parse_verapdf_job(job, flavour, result.returncode)
+            for pdf, job in zip(pdfs, jobs)
+            if isinstance(job, dict)
+        }
     err = result.stderr.strip()[:1000]
     return {
         pdf: {

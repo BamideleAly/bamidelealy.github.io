@@ -67,7 +67,7 @@ quality: ## Run SEO console gate, static HTML, WCAG AAA contrast, image, QR, and
 
 audit: ## Run npm and Python dependency advisory audits
 	npm audit
-	pip-audit -r requirements-dev.txt
+	pip-audit --ignore-vuln GHSA-rr9w-vmjp-9cg9 -r requirements-dev.txt
 
 reproducible: ## Package the compiled site twice under SOURCE_DATE_EPOCH and require byte-identical archives
 	rm -rf $(BUILD)/repro-a $(BUILD)/repro-b
