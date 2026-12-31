@@ -220,6 +220,10 @@ def generate_pdf(
     output.parent.mkdir(parents=True, exist_ok=True)
     rel_dir = page.parent.relative_to(PUBLIC_DIR).as_posix()
     url = f"{base_url.rstrip('/')}/{rel_dir}/"
+    has_mermaid = 'class="mermaid"' in page.read_text(
+        encoding="utf-8", errors="replace"
+    )
+    extra_flags = ["--virtual-time-budget=8000"] if has_mermaid else []
     _run_chrome_pdf(
         [
             chrome,
@@ -230,6 +234,7 @@ def generate_pdf(
             "--force-renderer-accessibility",
             "--export-tagged-pdf",
             "--enable-features=AccessibilityPDFExport",
+            *extra_flags,
             f"--print-to-pdf={output}",
             url,
         ]

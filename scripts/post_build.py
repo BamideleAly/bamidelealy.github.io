@@ -14,8 +14,10 @@ from datetime import UTC, datetime
 from email.utils import format_datetime
 from pathlib import Path
 
+from mermaid_diagrams import normalize_article_jsonld, wire_mermaid_diagrams
+
 BASE_URL = "https://bamidelealy.com"
-FIXED_TS = "2026-11-24T00:00:00Z"
+FIXED_TS = "2026-12-31T00:00:00Z"
 DEV_HOSTS = re.compile(r"https?://(?:127\.0\.0\.1|localhost)(?::\d+)?")
 NOINDEX_RELS = frozenset(
     [
@@ -82,32 +84,25 @@ ROBOT_AGENTS = [
 
 def copy_static_files(root: Path, pub: Path) -> None:
     """Copy non-fingerprinted static assets and edge configuration into public/."""
-    if (root / "fonts").is_dir():
-        shutil.copytree(root / "fonts", pub / "fonts", dirs_exist_ok=True)
-    for subdir in ("pdfs", "icons"):
-        src_dir = root / "assets" / subdir
-        if src_dir.is_dir():
-            shutil.copytree(src_dir, pub / "assets" / subdir, dirs_exist_ok=True)
-    for webp in [
-        root / "assets" / "bamidele-aly-studio.webp",
-        root / "assets" / "bamidele-studio.webp",
-        *sorted((root / "assets" / "reports").rglob("*-760.webp")),
-    ]:
-        if webp.is_file():
-            dst = pub / webp.relative_to(root)
-            dst.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(webp, dst)
-    for rel in (
+    for subdir in ("fonts", "assets/pdfs", "assets/qr", "assets/icons"):
+        if (root / subdir).is_dir():
+            shutil.copytree(root / subdir, pub / subdir, dirs_exist_ok=True)
+    plain_rels = (
+        "assets/bamidele-aly-studio.webp",
+        "assets/bamidele-studio.webp",
         "favicon.ico",
         "favicon.svg",
         "_redirects",
         "ai.txt",
         "security.txt",
         ".well-known/security.txt",
-    ):
-        src = root / rel
+    )
+    sources = [root / rel for rel in plain_rels] + sorted(
+        (root / "assets" / "reports").rglob("*-760.webp")
+    )
+    for src in sources:
         if src.is_file():
-            dst = pub / rel
+            dst = pub / src.relative_to(root)
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(src, dst)
 
@@ -201,10 +196,11 @@ def _build_social_tags(
         if loc != og_locale
     )
     if is_article and pub_date:
+        iso_date = f"{pub_date}T00:00:00Z"
         tags.extend(
             (
-                f'<meta property="article:published_time" content="{pub_date}" />',
-                f'<meta property="article:modified_time" content="{pub_date}" />',
+                f'<meta property="article:published_time" content="{iso_date}" />',
+                f'<meta property="article:modified_time" content="{iso_date}" />',
                 '<meta property="article:author" content="Bamidele Aly" />',
             )
         )
@@ -240,8 +236,9 @@ def normalize_html_file(html_path: Path, pub: Path) -> dict[str, object] | None:
     title_raw = html.unescape(title_m.group(1)).strip() if title_m else "Bamidele Aly"
     desc_raw = html.unescape(desc_m.group(1)).strip() if desc_m else ""
     lang_tag = lang_m.group(1) if lang_m else "en-GB"
-    pub_date = date_m.group(1) if date_m else "2026-11-24"
+    pub_date = date_m.group(1)[:10] if date_m else "2026-11-24"
     is_article = '"@type": "Article"' in text
+    text = normalize_article_jsonld(text)
     alts = _extract_lang_alternates(text)
 
     head_end = text.find("</head>")
@@ -455,6 +452,8 @@ def normalize_json_and_text(
     en_pages = sorted(
         [p for p in pages if p["lang"] == "en-GB"], key=lambda x: str(x["url"])
     )
+    fr_count = sum(1 for p in pages if p["lang"] == "fr-FR")
+    de_count = sum(1 for p in pages if p["lang"] == "de-DE")
     llms_lines = [
         "# Bamidele Aly",
         "",
@@ -464,8 +463,8 @@ def normalize_json_and_text(
         *[f"- [{p['title']}]({p['url']}): {p['description']}" for p in en_pages],
         "",
         "## Multilingual Editions",
-        f"- [Français]({BASE_URL}/fr/): Édition française complète (16 pages et articles).",
-        f"- [Deutsch]({BASE_URL}/de/): Vollständige deutsche Ausgabe (16 Seiten und Artikel).",
+        f"- [Français]({BASE_URL}/fr/): Édition française complète ({fr_count} pages et articles).",
+        f"- [Deutsch]({BASE_URL}/de/): Vollständige deutsche Ausgabe ({de_count} Seiten und Artikel).",
     ]
     llms_text = "\n".join(llms_lines) + "\n"
     for dest in (pub / "llms.txt", pub / "llms-full.txt", root / "llms.txt"):
@@ -478,6 +477,7 @@ def main() -> int:
     pub = root / "public"
     publish_404_and_prune(pub)
     copy_static_files(root, pub)
+    wire_mermaid_diagrams(pub)
     indexable_pages: list[dict[str, object]] = []
     for html_path in sorted(pub.rglob("*.html")):
         meta = normalize_html_file(html_path, pub)

@@ -614,3 +614,391 @@
     targets.forEach(function (el) { io.observe(el); });
   }
 })();
+
+/* DIAGRAM-STANDARD.md lazy MermaidJS renderer (zero cost on non-diagram pages). */
+(async function bamideleMermaidInit() {
+  "use strict";
+  var blocks = document.querySelectorAll("pre.mermaid");
+  if (!blocks.length) return;
+  blocks.forEach(function (el) {
+    el.dataset.mermaidSrc = el.textContent || "";
+  });
+
+  var SVG_NS = "http://www.w3.org/2000/svg";
+  var ICONS = {
+    chat:   ["M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"],
+    route:  ["M16 3h5v5", "M4 20L21 3", "M21 16v5h-5", "M15 15l6 6", "M4 4l5 5"],
+    cpu:    ["M9 9h6v6H9z", "M4 4h16v16H4z", "M9 1v3", "M15 1v3", "M9 20v3", "M15 20v3", "M20 9h3", "M20 14h3", "M1 9h3", "M1 14h3"],
+    shield: ["M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z", "M9 12l2 2 4-4"],
+    lock:   ["M5 11h14v10H5z", "M7 11V7a5 5 0 0 1 10 0v4"],
+    proof:  ["M12 2l3 6 6 .9-4.5 4.3 1.1 6.2L12 16.5 6.4 19.4l1.1-6.2L3 8.9 9 8z"],
+    cloud:  ["M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"],
+    db:     ["M12 3c-4.97 0-9 1.34-9 3v12c0 1.66 4.03 3 9 3s9-1.34 9-3V6c0-1.66-4.03-3-9-3z", "M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3", "M3 6c0 1.66 4.03 3 9 3s9-1.34 9-3"],
+    audit:  ["M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z", "M14 2v6h6", "M9 15l2 2 4-4"],
+    box:    ["M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z", "M3.27 6.96L12 12.01l8.73-5.05", "M12 22.08V12"],
+    layers: ["M12 2L2 7l10 5 10-5-10-5z", "M2 17l10 5 10-5", "M2 12l10 5 10-5"],
+    check:  ["M22 11.08V12a10 10 0 1 1-5.93-9.14", "M22 4L12 14.01l-3-3"],
+    heart:  ["M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"],
+    globe:  ["M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z", "M2 12h20", "M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"],
+    users:  ["M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2", "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z", "M23 21v-2a4 4 0 0 0-3-3.87", "M16 3.13a4 4 0 0 1 0 7.75"],
+    book:   ["M4 19.5A2.5 2.5 0 0 1 6.5 17H20", "M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"]
+  };
+
+  function buildIconSvg(name) {
+    var paths = ICONS[name] || ICONS.box;
+    var svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+    paths.forEach(function (d) {
+      var p = document.createElementNS(SVG_NS, "path");
+      p.setAttribute("d", d);
+      svg.appendChild(p);
+    });
+    return svg;
+  }
+
+  function injectIcons() {
+    document.querySelectorAll("pre.mermaid .gi").forEach(function (badge) {
+      if (badge.querySelector("svg")) return;
+      var cls = badge.className || "";
+      var match = cls.match(/\bico-([a-z]+)\b/);
+      badge.appendChild(buildIconSvg(match ? match[1] : "box"));
+    });
+  }
+
+  function fitCardsAndClusters() {
+    document.querySelectorAll("pre.mermaid > svg g.node").forEach(function (node) {
+      var gc = node.querySelector(".gc");
+      var foreignObj = node.querySelector("foreignObject");
+      var rect = node.querySelector("rect.basic, rect.label-container, rect");
+      if (!gc || !foreignObj || !rect) return;
+      var neededW = Math.ceil(gc.scrollWidth) + 8;
+      var foreignW = parseFloat(foreignObj.getAttribute("width") || "0");
+      var rectW = parseFloat(rect.getAttribute("width") || "0");
+      if (neededW > foreignW) {
+        var diff = neededW - foreignW;
+        foreignObj.setAttribute("width", String(neededW));
+        var lblG = foreignObj.parentElement;
+        if (lblG) {
+          var tr = lblG.getAttribute("transform") || "";
+          var m = tr.match(/translate\(\s*([-\d.]+)\s*,\s*([-\d.]+)\s*\)/);
+          if (m) {
+            lblG.setAttribute("transform", "translate(" + (parseFloat(m[1]) - diff / 2) + ", " + m[2] + ")");
+          }
+        }
+      }
+      if (neededW + 12 > rectW) {
+        var newRW = neededW + 12;
+        rect.setAttribute("width", String(newRW));
+        rect.setAttribute("x", String(-newRW / 2));
+      }
+    });
+
+    document.querySelectorAll("pre.mermaid > svg g.statediagram-state").forEach(function (st) {
+      var rect = st.querySelector("rect.basic");
+      var foreignObj = st.querySelector("foreignObject");
+      if (!rect) return;
+      var x = parseFloat(rect.getAttribute("x") || "0");
+      var y = parseFloat(rect.getAttribute("y") || "0");
+      var w = parseFloat(rect.getAttribute("width") || "0");
+      var h = parseFloat(rect.getAttribute("height") || "0");
+      if (!w || !h) return;
+      var cx = x + w / 2;
+      var lblEl = st.querySelector(".nodeLabel, span, div");
+      var neededW = lblEl ? Math.ceil(lblEl.scrollWidth) + 28 : 0;
+      var newW = Math.max(w + 34, neededW + 12);
+      rect.setAttribute("x", String(cx - newW / 2));
+      rect.setAttribute("y", String(y - 8));
+      rect.setAttribute("width", String(newW));
+      rect.setAttribute("height", String(h + 16));
+      if (foreignObj) {
+        var oldFW = parseFloat(foreignObj.getAttribute("width") || "0");
+        var newFW = Math.max(oldFW + 16, neededW);
+        var diffFW = newFW - oldFW;
+        foreignObj.setAttribute("width", String(newFW));
+        var pG = foreignObj.parentElement;
+        if (pG && diffFW > 0) {
+          var tr = pG.getAttribute("transform") || "";
+          var m = tr.match(/translate\(\s*([-\d.]+)\s*,\s*([-\d.]+)\s*\)/);
+          if (m) {
+            pG.setAttribute("transform", "translate(" + (parseFloat(m[1]) - diffFW / 2) + ", " + m[2] + ")");
+          }
+        }
+      }
+    });
+
+    document.querySelectorAll("pre.mermaid > svg path.flowchart-link, pre.mermaid > svg .edgePath path, pre.mermaid > svg path.transition, pre.mermaid > svg .transition").forEach(function (p) {
+      p.setAttribute("fill", "none");
+      p.style.setProperty("fill", "none", "important");
+      var stAttr = (p.getAttribute("style") || "").replace(/\s+/g, "");
+      if (stAttr.indexOf("stroke-width:0") !== -1 || p.classList.contains("edge-thickness-invisible")) {
+        p.style.setProperty("display", "none", "important");
+      }
+    });
+
+    document.querySelectorAll("pre.mermaid > svg g.cluster").forEach(function (cluster) {
+      var rect = cluster.querySelector("rect");
+      if (!rect) return;
+      var x = parseFloat(rect.getAttribute("x") || "0");
+      var y = parseFloat(rect.getAttribute("y") || "0");
+      var w = parseFloat(rect.getAttribute("width") || "0");
+      var h = parseFloat(rect.getAttribute("height") || "0");
+      if (!w || !h) return;
+      rect.setAttribute("x", String(x - 16));
+      rect.setAttribute("y", String(y - 14));
+      rect.setAttribute("width", String(w + 32));
+      rect.setAttribute("height", String(h + 28));
+      var lbl = cluster.querySelector(".cluster-label");
+      var foreignObj = lbl ? lbl.querySelector("foreignObject") : null;
+      var span = lbl ? lbl.querySelector("span, div, p") : null;
+      if (lbl && foreignObj && span) {
+        var textW = Math.ceil(span.scrollWidth) + 24;
+        var targetW = Math.max(parseFloat(foreignObj.getAttribute("width") || "0") + 24, textW);
+        foreignObj.setAttribute("width", String(targetW));
+        var centerX = (x - 16) + (w + 32) / 2 - targetW / 2;
+        var tr = lbl.getAttribute("transform") || "";
+        var m = tr.match(/translate\(\s*([-\d.]+)\s*,\s*([-\d.]+)\s*\)/);
+        var newY = m ? parseFloat(m[2]) - 8 : y - 6;
+        lbl.setAttribute("transform", "translate(" + centerX + ", " + newY + ")");
+      }
+    });
+  }
+
+  function polishSequence() {
+    document.querySelectorAll("pre.mermaid > svg").forEach(function (svg) {
+      var actors = Array.prototype.slice.call(svg.querySelectorAll("rect.actor"));
+      if (!actors.length) return;
+      var xs = [];
+      actors.forEach(function (r) {
+        var rx = Math.round(parseFloat(r.getAttribute("x") || "0"));
+        if (xs.indexOf(rx) === -1) xs.push(rx);
+      });
+      xs.sort(function (a, b) { return a - b; });
+      var actorTexts = Array.prototype.slice.call(svg.querySelectorAll("text.actor"));
+      actors.forEach(function (r) {
+        var rx = Math.round(parseFloat(r.getAttribute("x") || "0"));
+        r.classList.add("actor-role-" + ((xs.indexOf(rx) % 3) + 1));
+        var rw = parseFloat(r.getAttribute("width") || "0");
+        var cx = parseFloat(r.getAttribute("x") || "0") + rw / 2;
+        var txt = actorTexts.find(function (t) {
+          return Math.abs(parseFloat(t.getAttribute("x") || "0") - cx) < 24;
+        });
+        if (txt && txt.getBBox && rw > 0) {
+          var needed = Math.ceil(txt.getBBox().width) + 40;
+          if (needed > rw) {
+            r.setAttribute("width", String(needed));
+            r.setAttribute("x", String(cx - needed / 2));
+          }
+        }
+      });
+      svg.querySelectorAll("rect.rect").forEach(function (band, bIdx) {
+        band.setAttribute("rx", "12");
+        band.setAttribute("ry", "12");
+        band.classList.add("seq-band-" + ((bIdx % 4) + 1));
+      });
+    });
+  }
+
+  function isDarkMode() {
+    if (window.matchMedia && window.matchMedia("print").matches) return false;
+    var attr = document.documentElement.getAttribute("data-theme");
+    if (attr === "dark") return true;
+    if (attr === "light") return false;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+
+  function themeVars(dark) {
+    if (dark) {
+      return {
+        fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+        fontSize: "16px",
+        primaryColor: "#22252C",
+        primaryTextColor: "#F4F5F7",
+        primaryBorderColor: "#669DF6",
+        lineColor: "#B8C0CC",
+        textColor: "#F4F5F7",
+        clusterBkg: "#1E2128",
+        clusterBorder: "#5F6368",
+        actorBkg: "#172B44",
+        actorBorder: "#669DF6",
+        actorTextColor: "#F4F5F7",
+        actorLineColor: "#78909C",
+        noteBkgColor: "#22252C",
+        noteBorderColor: "#454B57",
+        noteTextColor: "#F4F5F7",
+        edgeLabelBackground: "#22252C"
+      };
+    }
+    return {
+      fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      fontSize: "15px",
+      primaryColor: "#FFFFFF",
+      primaryTextColor: "#1C1C1E",
+      primaryBorderColor: "#1A73E8",
+      lineColor: "#546E7A",
+      textColor: "#1C1C1E",
+      clusterBkg: "#F5F7FA",
+      clusterBorder: "#B0BEC5",
+      actorBkg: "#EFF5FF",
+      actorBorder: "#1A73E8",
+      actorTextColor: "#111317",
+      actorLineColor: "#90A4AE",
+      noteBkgColor: "#FFFFFF",
+      noteBorderColor: "#CFD8DC",
+      noteTextColor: "#1C1C1E",
+      edgeLabelBackground: "#FFFFFF"
+    };
+  }
+
+  function sizeSvgs() {
+    document.querySelectorAll("pre.mermaid > svg").forEach(function (svg) {
+      var vb = svg.viewBox && svg.viewBox.baseVal ? svg.viewBox.baseVal : null;
+      var x = vb ? vb.x : 0;
+      var y = vb ? vb.y : 0;
+      var w = vb ? vb.width : 0;
+      var h = vb ? vb.height : 0;
+      if (svg.getBBox) {
+        try {
+          var bb = svg.getBBox();
+          if (bb && bb.width > 0 && bb.height > 0) {
+            var minX = w > 0 ? Math.min(x, bb.x) : bb.x;
+            var maxX = w > 0 ? Math.max(x + w, bb.x + bb.width) : bb.x + bb.width;
+            x = minX;
+            w = maxX - minX;
+            if (h <= 0) {
+              y = bb.y;
+              h = bb.height;
+            }
+          }
+        } catch (e) { /* ignore detached SVG */ }
+      }
+      if (w > 0 && h > 0) {
+        var pad = 26;
+        svg.setAttribute("viewBox", (x - pad) + " " + (y - pad) + " " + (w + pad * 2) + " " + (h + pad * 2));
+      }
+      svg.removeAttribute("height");
+      svg.removeAttribute("width");
+      svg.style.width = "100%";
+      svg.style.height = "auto";
+      svg.style.maxWidth = (w > 0 && w < 520) ? (Math.max(Math.round(w * 1.2), 580) + "px") : "100%";
+    });
+  }
+
+  function dedupeSvgIds() {
+    var seen = Object.create(null);
+    document.querySelectorAll("pre.mermaid > svg").forEach(function (svg, idx) {
+      var rename = Object.create(null);
+      svg.querySelectorAll("[id]").forEach(function (node) {
+        var orig = node.getAttribute("id");
+        if (!orig) return;
+        if (!seen[orig]) { seen[orig] = true; return; }
+        var fresh = "m" + idx + "-" + orig;
+        node.setAttribute("id", fresh);
+        rename[orig] = fresh;
+      });
+      if (!Object.keys(rename).length) return;
+      svg.querySelectorAll("*").forEach(function (el) {
+        for (var i = 0; i < el.attributes.length; i++) {
+          var attr = el.attributes[i];
+          var val = attr.value;
+          if (!val) continue;
+          Object.keys(rename).forEach(function (orig) {
+            var fresh = rename[orig];
+            if (val.indexOf("url(#" + orig + ")") !== -1) {
+              val = val.split("url(#" + orig + ")").join("url(#" + fresh + ")");
+            }
+            if (val === "#" + orig) val = "#" + fresh;
+          });
+          if (val !== attr.value) attr.value = val;
+        }
+      });
+    });
+  }
+
+  try {
+    var mod = await import("https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs");
+    var mermaid = mod.default;
+
+    async function renderAll(forceLight) {
+      var dark = forceLight ? false : isDarkMode();
+      mermaid.initialize({
+        startOnLoad: false,
+        securityLevel: "antiscript",
+        theme: "base",
+        themeVariables: themeVars(dark),
+        flowchart: {
+          htmlLabels: true,
+          useMaxWidth: false,
+          curve: "basis",
+          nodeSpacing: 68,
+          rankSpacing: 90,
+          padding: 12,
+          subGraphTitleMargin: { top: 20, bottom: 30 }
+        },
+        sequence: {
+          useMaxWidth: false,
+          mirrorActors: false,
+          actorMargin: 76,
+          width: 268,
+          height: 62,
+          boxMargin: 18,
+          messageMargin: 48,
+          noteMargin: 14
+        },
+        state: {
+          useMaxWidth: false,
+          dividerMargin: 16,
+          sizeUnit: 6,
+          padding: 16
+        }
+      });
+      blocks.forEach(function (el) {
+        el.removeAttribute("data-processed");
+        var src = el.dataset.mermaidSrc || "";
+        if (dark) {
+          src = src
+            .replace(/classDef ingress[^\n]*/g, "classDef ingress fill:#182233,stroke:#669DF6,stroke-width:2px,color:#F8FAFC")
+            .replace(/classDef control[^\n]*/g, "classDef control fill:#261E15,stroke:#F6AD55,stroke-width:2px,color:#F8FAFC")
+            .replace(/classDef security[^\n]*/g, "classDef security fill:#14261D,stroke:#5BB974,stroke-width:2px,color:#F8FAFC")
+            .replace(/classDef ai[^\n]*/g, "classDef ai fill:#221931,stroke:#C58AF9,stroke-width:2px,color:#F8FAFC")
+            .replace(/classDef storage[^\n]*/g, "classDef storage fill:#1E232B,stroke:#94A3B8,stroke-width:2px,color:#F8FAFC")
+            .replace(/classDef alert[^\n]*/g, "classDef alert fill:#32181A,stroke:#F87171,stroke-width:2px,color:#F8FAFC")
+            .replace(/classDef decision[^\n]*/g, "classDef decision fill:#2B2012,stroke:#F6AD55,stroke-width:2px,color:#F8FAFC")
+            .replace(/classDef stIngress[^\n]*/g, "classDef stIngress fill:#182233,stroke:#669DF6,color:#F8FAFC")
+            .replace(/classDef stControl[^\n]*/g, "classDef stControl fill:#261E15,stroke:#F6AD55,color:#F8FAFC")
+            .replace(/classDef stSecurity[^\n]*/g, "classDef stSecurity fill:#14261D,stroke:#5BB974,color:#F8FAFC")
+            .replace(/classDef stAi[^\n]*/g, "classDef stAi fill:#221931,stroke:#C58AF9,color:#F8FAFC")
+            .replace(/classDef stStorage[^\n]*/g, "classDef stStorage fill:#1E232B,stroke:#94A3B8,color:#F8FAFC")
+            .replace(/classDef stAlert[^\n]*/g, "classDef stAlert fill:#32181A,stroke:#F87171,color:#F8FAFC");
+        }
+        el.textContent = src;
+      });
+      await mermaid.run({ querySelector: "pre.mermaid" });
+      injectIcons();
+      fitCardsAndClusters();
+      polishSequence();
+      sizeSvgs();
+      dedupeSvgIds();
+      document.documentElement.dataset.mermaidReady = "true";
+    }
+
+    await renderAll(false);
+    window.addEventListener("beforeprint", function () { renderAll(true).catch(function () {}); });
+    var obs = new MutationObserver(function (mutations) {
+      for (var i = 0; i < mutations.length; i++) {
+        if (mutations[i].attributeName === "data-theme") {
+          renderAll(false).catch(function () {});
+          break;
+        }
+      }
+    });
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    if (window.matchMedia) {
+      var mq = window.matchMedia("(prefers-color-scheme: dark)");
+      if (mq.addEventListener) mq.addEventListener("change", function () { renderAll(false).catch(function () {}); });
+    }
+  } catch (err) {
+    console.warn("mermaid load failed", err);
+  }
+})();

@@ -84,7 +84,7 @@ class QualityCheckTests(unittest.TestCase):
 
     def test_public_html_pages_excludes_templates(self) -> None:
         pages = quality_check.public_html_pages()
-        self.assertEqual(len(pages), 54)
+        self.assertEqual(len(pages), 66)
         self.assertTrue(all("tools" not in p.parts for p in pages))
 
     def test_site_inventory_parses_index(self) -> None:

@@ -21,6 +21,7 @@ path = [
   "**/*.woff2",
   "**/*.pdf",
   "**/*.gif",
+  "**/*.lock",
   "CNAME",
   "LICENSE",
   "VERSION",

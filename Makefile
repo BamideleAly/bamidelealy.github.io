@@ -25,8 +25,10 @@ brand: ## Sync brand.toml shared and locale keys into content/**/*.md
 check: lint build test fuzz quality reproducible ## Run every local and CI verification gate
 	@echo "make check: all gates passed"
 
-lint: ## Validate docs, versions, brand sync, SPDX/REUSE, Python lint/format/complexity, locks, and JS syntax
+lint: ## Validate docs, versions, plan, names, brand sync, SPDX/REUSE, Python lint/format/complexity, locks, and JS syntax
 	$(PYTHON) scripts/check_docs.py
+	$(PYTHON) scripts/check_plan.py docs/IMPLEMENTATION-PLAN.md
+	$(PYTHON) scripts/check_names.py --upstream _layouts .
 	$(PYTHON) scripts/brand_sync.py brand.toml content --check
 	$(PYTHON) scripts/check_complexity.py
 	$(PYTHON) scripts/check_lock.py

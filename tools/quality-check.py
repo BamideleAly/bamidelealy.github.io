@@ -255,8 +255,8 @@ def _check_page_refs(page: Path, parser: PageParser) -> None:
 def check_html_pages() -> None:
     """Validate structure, accessibility, navigation, and references on every HTML page."""
     pages = public_html_pages()
-    if len(pages) != 54:
-        fail(f"expected 54 compiled HTML pages in public/, found {len(pages)}")
+    if len(pages) != 66:
+        fail(f"expected 66 compiled HTML pages in public/, found {len(pages)}")
     for page in pages:
         text = page.read_text(encoding="utf-8", errors="replace")
         parser = PageParser()

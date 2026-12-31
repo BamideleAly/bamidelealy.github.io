@@ -1,0 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Bamidele Aly
+# SPDX-License-Identifier: MIT
+language: python
+sanitizers:
+  - address
